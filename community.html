@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <script>
+        window.va = window.va || function () {
+            (window.vaq = window.vaq || []).push(arguments);
+        };
+    </script>
+    <script defer src="/_vercel/insights/script.js"></script>
+
+    <title>StudioVerse Community — Roblox Discord & Group</title>
+    <meta name="description" content="Join the StudioVerse community for Roblox. Find the official Discord server and Roblox group, share creations, and connect with other builders.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://studioverse-official.vercel.app/community.html">
+    <link rel="icon" href="assets/favicon.ico">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="StudioVerse">
+    <meta property="og:title" content="StudioVerse Community — Roblox Discord & Group">
+    <meta property="og:description" content="Join the StudioVerse community for Roblox. Official Discord server and Roblox group.">
+    <meta property="og:url" content="https://studioverse-official.vercel.app/community.html">
+    <meta property="og:image" content="https://studioverse-official.vercel.app/assets/favicon.png">
+    <meta property="og:image:alt" content="StudioVerse logo">
+
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="StudioVerse Community — Roblox Discord & Group">
+    <meta name="twitter:description" content="Join the StudioVerse community for Roblox. Official Discord server and Roblox group.">
+    <meta name="twitter:image" content="https://studioverse-official.vercel.app/assets/favicon.png">
+
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/community.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body class="community-page">
+    <div class="loadingscreen"></div>
+
+    <header>
+        <img src="assets/studioviwrse.png" class="studioverse-logo">
+
+        <nav class="head-nav">
+            <a href="index.html" class="head-nav-home"><span class="head-nav-symbol"><span class="head-nav-icon" aria-hidden="true"></span></span>HOME</a>
+            <a href="wiki.html" class="head-nav-wiki">WIKI</a>
+            <a href="tutorials.html" class="head-nav-tutorials">TUTORIALS</a>
+            <a href="updates.html" class="head-nav-updates">UPDATES</a>
+            <a href="community.html" class="head-nav-community active">COMMUNITY</a>
+        </nav>
+    </header>
+
+
+    <main class="community-main">
+        <div class="community-layer community-layer-dark">
+        <div class="community-title-block">
+            <h1 class="community-title">COMMUNITY</h1>
+            <p class="community-subtitle">Official Links for the Community</p>
+        </div>
+
+        <section class="community-cards">
+            <a class="community-card discord" href="https://discord.gg/3G7cffvPqV" target="_blank" rel="noopener">
+                <div class="community-card-icon">
+                    <img src="assets/discord.png" alt="">
+                </div>
+                <h2 class="community-card-title">DISCORD SERVER</h2>
+                <p class="community-card-text">The official discord server for studioverse!</p>
+                <span class="community-card-cta">Join Discord →</span>
+            </a>
+
+            <a class="community-card roblox" href="https://www.roblox.com/communities/155844422/blankwork#!/about" target="_blank" rel="noopener">
+                <div class="community-card-icon">
+                    <img src="assets/roblox.png" alt="">
+                </div>
+                <h2 class="community-card-title">ROBLOX GROUP</h2>
+                <p class="community-card-text">The official roblox group for studioverse!</p>
+                <span class="community-card-cta">View Group →</span>
+            </a>
+        </section>
+        </div>
+    </main>
+
+
+    <footer>
+        <img src="assets/studioviwrse.png" class="studioverse-logo-footer">
+    </footer>
+
+    <script>
+        (function () {
+            const dark = document.querySelector('.community-layer-dark');
+            if (!dark) return;
+
+            const light = dark.cloneNode(true);
+            light.classList.remove('community-layer-dark');
+            light.classList.add('community-layer-light');
+            light.setAttribute('aria-hidden', 'true');
+
+            const lightHeadings = light.querySelectorAll('h1, h2');
+            const darkHeadings = dark.querySelectorAll('h1, h2');
+            lightHeadings.forEach((heading, i) => {
+                const div = document.createElement('div');
+                div.className = heading.className;
+                div.innerHTML = heading.innerHTML;
+                div.style.margin = getComputedStyle(darkHeadings[i]).margin;
+                heading.replaceWith(div);
+            });
+            light.querySelectorAll('a').forEach(link => { link.tabIndex = -1; });
+
+            dark.after(light);
+
+            const stacked = window.matchMedia('(max-width: 700px)');
+            const placeSplit = () => {
+                const cards = dark.querySelectorAll('.community-card');
+                if (!stacked.matches || cards.length < 2) {
+                    light.style.removeProperty('--split');
+                    return;
+                }
+                const top = dark.parentElement.getBoundingClientRect().top;
+                const gapStart = cards[0].getBoundingClientRect().bottom;
+                const gapEnd = cards[1].getBoundingClientRect().top;
+                light.style.setProperty('--split', ((gapStart + gapEnd) / 2 - top) + 'px');
+            };
+            placeSplit();
+            window.addEventListener('resize', placeSplit);
+            window.addEventListener('load', placeSplit);
+            if (document.fonts) document.fonts.ready.then(placeSplit);
+        })();
+
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.querySelector('.loadingscreen').remove();
+            }, 500);
+        });
+    </script>
+</body>
+
+</html>

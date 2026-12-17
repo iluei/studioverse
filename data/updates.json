@@ -1,0 +1,40 @@
+
+[
+  {
+    "date": "2026-10-09",
+    "version": "v19798",
+    "title": "Added mouse sensor, device sensor, dropdown search and more",
+    "category": "Game",
+    "username": ["coworealyes", "impastta"],
+    "body": "## Additions\n- Added **Direction** and **Euler Angle** to the Get block.\n- Added a new shape: **Flat Corner Wedge** (Shapes > Triangular).\n- Added the **Mouse Sensor**, which outputs your mouse position on screen, the 3D position it's pointing at, and its distance from the center of the screen.\n- Added the **Device Sensor**. Output 1 identifies the device you're playing on (PC, mobile, console, or VR), while Output 2 returns TRUE if it matches the device selected in its settings.\n- Added a **Reset** input to the Clone Part. Turning it on destroys every clone created by that Clone Part.\n- Added a **Keep Pulses** option to Delay. When enabled, each change is delayed independently, allowing even one-frame pulses to pass through.\n- Added a new world setting: **Reset Logic on Enter** (off by default). When enabled, every logic block returns to its starting values when someone enters your obby, preventing counts, memory, and other values from carrying over from previous visits.\n- Added a **Viewer Avatar** option to mannequins, allowing each player to see the mannequin wearing their own avatar, including clothes, accessories, colors, face, and special head meshes.\n\n## Fixes\n- Fixed an error that could occur when switching edit tools immediately after entering edit mode.\n- Applied many other minor fixes.\n\nSpecial thanks to **@cowo** (*myself*) and **@TotallyPasta** for working on this update!"
+  },
+
+  {
+    "date": "2026-10-10",
+    "version": "v19850",
+    "title": "Added Displayer block",
+    "category": "Game",
+    "username":["coworealyes"],
+    "body": "## Additions\n- Added the **Displayer** block, which draws pixels on a **6×6 display** using X and Y coordinates.\n- **X** controls the horizontal position, while **Y** controls the vertical position. Both coordinates range from `0` to `6`.\n- Set the **Draw** input to `true` to draw a pixel at the specified coordinates.\n- Use the **Erase** input to erase the pixel at the specified coordinates.\n- The **Color** input determines the pixel's color.\n\n## Notes\n- The **Luau block** is the recommended way to use the Displayer block.\n- I think I'll start working on StudioVerse again!\n\n## Sneak Peek\n- The next logic update may introduce a feature that allows the **Luau block to create GUIs/UI** 👀"
+  },
+
+  
+  {
+    "date": "2026-10-31",
+    "version": "v20591",
+    "title": "The long awaited update is here — NPCs and Presets!",
+    "category": "Game",
+    "username": ["coworealyes"],
+    "body": "## NPCs... and Presets!\n\n## Additions\n- Added **4 new logic blocks**.\n- **NPC Parts** released as SV+.\n- Some skyboxes are now SV+.\n- **Presets** are now available!\n- Screen is now resizable.\n- Tokens are now earnable and can be used to purchase presets.\n- **Physics Enabler** released.\n- Gifting is now available for Developer Products and Game Passes.\n- Added `Landed` to the Event logic block.\n- Introduced a new logic type: **Vector2**.\n- Actuator now supports **Transparency** and **Color3** editing.\n- And so much more!\n\n## Known Issues\n- Saving currently doesn't work for some reason. A patch will be released soon.\n- Expect bugs. Patches will be released gradually as issues are reported.\n\n## IMPORTANT\n**THIS IS ONLY PART 1 OF THE UPDATE!**"
+  },
+
+  
+  {
+    "date": "2026-11-05",
+    "version": "v21097",
+    "title": "Coding Update & Logic Update",
+    "category": "Game",
+    "username": ["coworealyes"],
+    "body": "## Additions\n- Added the **Code Editor**.\n  - You can now write code without leaving the game or using a different website.\n- Added syntax coloring to buffers.\n\n## Fixes & Improvements\n- Fixed the Get block's camera position updating.\n  - It now returns the position of your camera within your plot.\n- Updated the Luau block's model and renamed it to **LuaSv**.\n\n![LuaSv Block](https://media.discordapp.net/attachments/1522499850250354780/1567967712737493053/Screenshot_2026-11-05_214221.png?ex=6aeec3fa&is=6aed727a&hm=be062348ac838fb14adccb03d4b223cfd3f24f16cdcf707d0536f48272f681f8&=&format=webp&quality=lossless&width=512&height=444)\n\n## Major Changes\n- LuaSv now saves its code in a **StringValue**, which is expected to resolve previous saving issues."
+  }
+]

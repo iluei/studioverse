@@ -1,0 +1,491 @@
+/* skibidi toilet */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.community-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.community-main {
+    flex: 1;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.community-layer {
+    padding: 6vh 0;
+}
+
+.community-layer-dark {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.community-layer-dark::before {
+    content: "";
+    position: absolute;
+    inset: -20% 50% -20% 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background: url("../assets/discord-bg.webp") center top / 100% auto no-repeat;
+    transform: rotate(-9deg);
+    filter: blur(4px) brightness(1.5) saturate(1.2);
+    opacity: 0.38;
+
+    -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 45%, #000 35%, transparent 100%);
+    mask-image: radial-gradient(ellipse 75% 70% at 50% 45%, #000 35%, transparent 100%);
+}
+
+.community-layer-light {
+    position: absolute;
+    inset: 0;
+    clip-path: polygon(50% 0%,
+        50% 6.25%,
+        50% 12.5%,
+        50% 18.75%,
+        50% 25%,
+        50% 31.25%,
+        50% 37.5%,
+        50% 43.75%,
+        50% 50%,
+        50% 56.25%,
+        50% 62.5%,
+        50% 68.75%,
+        50% 75%,
+        50% 81.25%,
+        50% 87.5%,
+        50% 93.75%,
+        50% 100%,
+        100% 100%,
+        100% 0);
+    transition: clip-path 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+
+    --primarytext: #2b2b30;
+    --secondarytext: #50555f;
+    --cardnpanels: #ffffff;
+    --subtlebordercolor: rgba(20, 30, 50, 0.10);
+    --bordercolor: rgba(20, 30, 50, 0.22);
+    --header-footer: #ffffff;
+    --light-accent: #6a3cff;
+
+    background: linear-gradient(180deg, #a8c8e2 0%, #669edd 100%);
+}
+
+@media (min-width: 701px) {
+    .community-layer-light {
+        animation: community-divider-idle 7s ease-in-out infinite;
+    }
+}
+
+@keyframes community-divider-idle {
+    0%, 100% {
+        clip-path: polygon(50% 0%,
+            50.6% 6.25%, 51% 12.5%, 50.6% 18.75%, 49.6% 25%,
+            49% 31.25%, 49.4% 37.5%, 50.3% 43.75%, 50.8% 50%,
+            50.4% 56.25%, 49.6% 62.5%, 49.1% 68.75%, 49.5% 75%,
+            50.3% 81.25%, 50.8% 87.5%, 50.4% 93.75%, 50% 100%,
+            100% 100%, 100% 0);
+    }
+    50% {
+        clip-path: polygon(50% 0%,
+            49.4% 6.25%, 49% 12.5%, 49.4% 18.75%, 50.4% 25%,
+            51% 31.25%, 50.6% 37.5%, 49.7% 43.75%, 49.2% 50%,
+            49.6% 56.25%, 50.4% 62.5%, 50.9% 68.75%, 50.5% 75%,
+            49.7% 81.25%, 49.2% 87.5%, 49.6% 93.75%, 50% 100%,
+            100% 100%, 100% 0);
+    }
+}
+
+@media (min-width: 701px) {
+    .community-main.push-roblox .community-layer-light {
+        animation: community-divider-roblox 1.6s ease-in-out infinite;
+    }
+
+    .community-main.push-discord .community-layer-light {
+        animation: community-divider-discord 1.6s ease-in-out infinite;
+    }
+}
+
+@keyframes community-divider-roblox {
+    0%, 100% {
+        clip-path: polygon(50% 0%,
+            calc(50% - 1.75%) 6.25%, calc(50% - 3.443%) 12.5%, calc(50% - 5%) 18.75%, calc(50% - 6.364%) 25%,
+            calc(50% - 7.483%) 31.25%, calc(50% - 8.315%) 37.5%, calc(50% - 8.827%) 43.75%, calc(50% - 9%) 50%,
+            calc(50% - 8.827%) 56.25%, calc(50% - 8.315%) 62.5%, calc(50% - 7.483%) 68.75%, calc(50% - 6.364%) 75%,
+            calc(50% - 5%) 81.25%, calc(50% - 3.443%) 87.5%, calc(50% - 1.75%) 93.75%, 50% 100%,
+            100% 100%, 100% 0);
+    }
+    50% {
+        clip-path: polygon(50% 0%,
+            calc(50% - 2.8%) 6.25%, calc(50% - 5.5%) 12.5%, calc(50% - 8%) 18.75%, calc(50% - 10.2%) 25%,
+            calc(50% - 12%) 31.25%, calc(50% - 13.3%) 37.5%, calc(50% - 14.1%) 43.75%, calc(50% - 14.4%) 50%,
+            calc(50% - 14.1%) 56.25%, calc(50% - 13.3%) 62.5%, calc(50% - 12%) 68.75%, calc(50% - 10.2%) 75%,
+            calc(50% - 8%) 81.25%, calc(50% - 5.5%) 87.5%, calc(50% - 2.8%) 93.75%, 50% 100%,
+            100% 100%, 100% 0);
+    }
+}
+
+@keyframes community-divider-discord {
+    0%, 100% {
+        clip-path: polygon(50% 0%,
+            calc(50% + 1.75%) 6.25%, calc(50% + 3.443%) 12.5%, calc(50% + 5%) 18.75%, calc(50% + 6.364%) 25%,
+            calc(50% + 7.483%) 31.25%, calc(50% + 8.315%) 37.5%, calc(50% + 8.827%) 43.75%, calc(50% + 9%) 50%,
+            calc(50% + 8.827%) 56.25%, calc(50% + 8.315%) 62.5%, calc(50% + 7.483%) 68.75%, calc(50% + 6.364%) 75%,
+            calc(50% + 5%) 81.25%, calc(50% + 3.443%) 87.5%, calc(50% + 1.75%) 93.75%, 50% 100%,
+            100% 100%, 100% 0);
+    }
+    50% {
+        clip-path: polygon(50% 0%,
+            calc(50% + 2.8%) 6.25%, calc(50% + 5.5%) 12.5%, calc(50% + 8%) 18.75%, calc(50% + 10.2%) 25%,
+            calc(50% + 12%) 31.25%, calc(50% + 13.3%) 37.5%, calc(50% + 14.1%) 43.75%, calc(50% + 14.4%) 50%,
+            calc(50% + 14.1%) 56.25%, calc(50% + 13.3%) 62.5%, calc(50% + 12%) 68.75%, calc(50% + 10.2%) 75%,
+            calc(50% + 8%) 81.25%, calc(50% + 5.5%) 87.5%, calc(50% + 2.8%) 93.75%, 50% 100%,
+            100% 100%, 100% 0);
+    }
+}
+
+.community-layer-light .community-card {
+    box-shadow: 0 1px 3px rgba(20, 30, 50, 0.10);
+}
+
+.community-layer-light .community-card::before {
+    display: none;
+}
+
+.community-layer-light .community-subtitle {
+    color: var(--primarytext);
+}
+
+.community-layer-light .community-card-icon {
+    background: #eef3fa;
+    border-color: rgba(20, 30, 50, 0.08);
+}
+
+.community-layer-light .community-card-icon img {
+    filter: invert(1);
+}
+
+.community-layer-light .community-card-cta {
+    color: var(--light-accent);
+    background-color: #ffffff;
+    border-color: var(--light-accent);
+}
+
+.community-layer-light .community-card:hover .community-card-cta,
+.community-layer-light .community-card:focus-visible .community-card-cta {
+    background-color: var(--light-accent);
+    border-color: var(--light-accent);
+    color: #ffffff;
+}
+
+/* star wars intro */
+
+@keyframes community-divider-idle-mobile {
+    0%, 100% {
+        clip-path: polygon(0% var(--split, 50%),
+            6.25% calc(var(--split, 50%) + 1%),
+            12.5% calc(var(--split, 50%) + 2%),
+            18.75% calc(var(--split, 50%) + 1%),
+            25% calc(var(--split, 50%) - 1%),
+            31.25% calc(var(--split, 50%) - 2%),
+            37.5% calc(var(--split, 50%) - 1%),
+            43.75% calc(var(--split, 50%) + 1%),
+            50% calc(var(--split, 50%) + 1.6%),
+            56.25% calc(var(--split, 50%) + 1%),
+            62.5% calc(var(--split, 50%) - 1%),
+            68.75% calc(var(--split, 50%) - 2%),
+            75% calc(var(--split, 50%) - 1%),
+            81.25% calc(var(--split, 50%) + 1%),
+            87.5% calc(var(--split, 50%) + 1.6%),
+            93.75% calc(var(--split, 50%) + 1%),
+            100% var(--split, 50%),
+            100% 100%,
+            0 100%);
+    }
+    50% {
+        clip-path: polygon(0% var(--split, 50%),
+            6.25% calc(var(--split, 50%) - 1%),
+            12.5% calc(var(--split, 50%) - 2%),
+            18.75% calc(var(--split, 50%) - 1%),
+            25% calc(var(--split, 50%) + 1%),
+            31.25% calc(var(--split, 50%) + 2%),
+            37.5% calc(var(--split, 50%) + 1%),
+            43.75% calc(var(--split, 50%) - 1%),
+            50% calc(var(--split, 50%) - 1.6%),
+            56.25% calc(var(--split, 50%) - 1%),
+            62.5% calc(var(--split, 50%) + 1%),
+            68.75% calc(var(--split, 50%) + 2%),
+            75% calc(var(--split, 50%) + 1%),
+            81.25% calc(var(--split, 50%) - 1%),
+            87.5% calc(var(--split, 50%) - 1.6%),
+            93.75% calc(var(--split, 50%) - 1%),
+            100% var(--split, 50%),
+            100% 100%,
+            0 100%);
+    }
+}
+
+@media (max-width: 700px) {
+    .community-layer-light {
+        animation: community-divider-idle-mobile 6s ease-in-out infinite;
+    }
+
+    .community-main.push-roblox .community-layer-light {
+        clip-path: polygon(0% var(--split, 50%),
+            6.25% calc(var(--split, 50%) - 1.37%),
+            12.5% calc(var(--split, 50%) - 2.679%),
+            18.75% calc(var(--split, 50%) - 3.889%),
+            25% calc(var(--split, 50%) - 4.95%),
+            31.25% calc(var(--split, 50%) - 5.82%),
+            37.5% calc(var(--split, 50%) - 6.467%),
+            43.75% calc(var(--split, 50%) - 6.865%),
+            50% calc(var(--split, 50%) - 7%),
+            56.25% calc(var(--split, 50%) - 6.865%),
+            62.5% calc(var(--split, 50%) - 6.467%),
+            68.75% calc(var(--split, 50%) - 5.82%),
+            75% calc(var(--split, 50%) - 4.95%),
+            81.25% calc(var(--split, 50%) - 3.889%),
+            87.5% calc(var(--split, 50%) - 2.679%),
+            93.75% calc(var(--split, 50%) - 1.37%),
+            100% var(--split, 50%),
+            100% 100%,
+            0 100%);
+    }
+
+    .community-main.push-discord .community-layer-light {
+        clip-path: polygon(0% var(--split, 50%),
+            6.25% calc(var(--split, 50%) + 0.78%),
+            12.5% calc(var(--split, 50%) + 1.531%),
+            18.75% calc(var(--split, 50%) + 2.222%),
+            25% calc(var(--split, 50%) + 2.828%),
+            31.25% calc(var(--split, 50%) + 3.326%),
+            37.5% calc(var(--split, 50%) + 3.696%),
+            43.75% calc(var(--split, 50%) + 3.923%),
+            50% calc(var(--split, 50%) + 4%),
+            56.25% calc(var(--split, 50%) + 3.923%),
+            62.5% calc(var(--split, 50%) + 3.696%),
+            68.75% calc(var(--split, 50%) + 3.326%),
+            75% calc(var(--split, 50%) + 2.828%),
+            81.25% calc(var(--split, 50%) + 2.222%),
+            87.5% calc(var(--split, 50%) + 1.531%),
+            93.75% calc(var(--split, 50%) + 0.78%),
+            100% var(--split, 50%),
+            100% 100%,
+            0 100%);
+    }
+
+    .community-layer-dark::before {
+        inset: -10%;
+        background-size: cover;
+    }
+}
+
+
+
+.community-title-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+
+    padding: 0 4vw;
+    margin-bottom: clamp(28px, 5vh, 56px);
+}
+
+.community-title {
+    font-family: 'Press Start 2P', cursive;
+    font-weight: 800;
+    font-size: clamp(1.5rem, 2.4vw, 2.4rem);
+    letter-spacing: 0.08em;
+    color: var(--primarytext);
+}
+
+.community-subtitle {
+    max-width: 46ch;
+    margin-top: 1.2vh;
+
+    font-family: "Inter", sans-serif;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--secondarytext);
+}
+
+
+
+.community-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: clamp(14px, 2vw, 28px);
+
+    width: 100%;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 4vw;
+}
+
+.community-card {
+    --glow: rgba(127, 168, 255, 0.16);
+
+    position: relative;
+    display: flex;
+    flex-direction: column;
+
+    overflow: hidden;
+    text-decoration: none;
+
+    background-color: var(--cardnpanels);
+    border: 1px solid var(--subtlebordercolor);
+    border-radius: 12px;
+
+    padding: clamp(22px, 2.4vw, 34px);
+
+    transition: border-color 0.3s ease, transform 0.2s ease;
+}
+
+
+.community-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+
+    background: radial-gradient(circle at 0% 0%, var(--glow), transparent 65%);
+    opacity: 0.75;
+    transition: opacity 0.3s ease;
+}
+
+.community-card > * {
+    position: relative;
+}
+
+.community-card.discord {
+    --glow: rgba(88, 101, 242, 0.22);
+}
+
+.community-card.roblox {
+    --glow: rgba(226, 35, 26, 0.16);
+}
+
+.community-card:hover {
+    border-color: var(--bordercolor);
+}
+
+.community-card:hover::before {
+    opacity: 1;
+}
+
+@media (hover: hover) {
+    .community-card:hover {
+        transform: translateY(-4px);
+    }
+}
+
+.community-card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 64px;
+    height: 64px;
+    margin-bottom: 22px;
+
+    background: linear-gradient(145deg, #10151b, #05070a);
+    border: 1px solid var(--subtlebordercolor);
+    border-radius: 14px;
+}
+
+.community-card-icon img {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+}
+
+.community-card-title {
+    font-family: "Montserrat", sans-serif;
+    font-weight: 700;
+    font-size: clamp(1.05rem, 1.4vw, 1.35rem);
+    letter-spacing: 0.04em;
+    color: var(--primarytext);
+
+    margin-bottom: 10px;
+}
+
+.community-card-text {
+    flex: 1;
+
+    font-family: Verdana;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--secondarytext);
+
+    margin-bottom: 28px;
+}
+
+.community-card-cta {
+    align-self: flex-start;
+
+    font-family: "Inter";
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--primarytext);
+
+    padding: 10px 18px;
+
+    background-color: var(--header-footer);
+    border: 2px solid var(--subtlebordercolor);
+    border-radius: 5px;
+
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.community-card:hover .community-card-cta,
+.community-card:focus-visible .community-card-cta {
+    background-color: var(--primarytext);
+    color: var(--header-footer);
+    border-color: var(--primarytext);
+}
+
+
+
+@media (max-width: 700px) {
+    .community-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .community-card-icon {
+        width: 56px;
+        height: 56px;
+        margin-bottom: 18px;
+    }
+
+    .community-card-cta {
+        align-self: stretch;
+        text-align: center;
+    }
+}

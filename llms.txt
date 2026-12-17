@@ -1,0 +1,33 @@
+
+# StudioVerse Official Wiki
+
+The official website and wiki for StudioVerse.
+
+## How to access wiki entries
+
+Individual wiki entries are accessible through the item page using
+the item's unique ID as the `id` query parameter.
+
+URL template:
+https://studioverse-official.vercel.app/item.html?id={id}
+
+For example, the Luau wiki entry is available at:
+https://studioverse-official.vercel.app/item.html?id=luau
+
+Wiki entry IDs and their associated information are stored in:
+https://studioverse-official.vercel.app/data/wikiinfo.json
+
+Use the `id` field in each JSON entry to construct its corresponding
+wiki page URL. Do not guess IDs; use the IDs present in the data.
+
+## Main pages
+
+- [Wiki index](https://studioverse-official.vercel.app/wiki.html)
+- [Tutorials](https://studioverse-official.vercel.app/tutorials.html)
+- [Updates](https://studioverse-official.vercel.app/updates.html)
+- [Community](https://studioverse-official.vercel.app/community.html)
+- [Homepage](https://studioverse-official.vercel.app/)
+
+## Sitemap
+
+https://studioverse-official.vercel.app/sitemap.xml

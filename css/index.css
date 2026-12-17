@@ -1,0 +1,565 @@
+/* avici des */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+
+
+/* variables */
+:root {
+    --header-footer: #080C0F;
+    --bgmaincolor: #070B0E;
+
+    --cardnpanels: #0A0E12;
+    --bordercolor: #45505e;
+    --subtlebordercolor: #1B222D;
+
+    --primarytext: #f0f3f8e3;
+    --secondarytext: #a5b0bfef;
+
+    --accent: #7FA8FF;
+}
+
+
+html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    background-color: var(--bgmaincolor);
+    font-family: "Inter", sans-serif;
+}
+
+a {
+    color: inherit;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+}
+
+
+
+
+.loadingscreen {
+    position: fixed;
+    inset: 0;
+
+    z-index: 10000;
+    background: var(--bgmaincolor);
+
+    animation: fade 0.5s ease-in-out;
+    animation-fill-mode: forwards;
+}
+
+@keyframes fade {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+        pointer-events: none;
+    }
+}
+
+
+header {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+
+    border-bottom: 2px solid var(--subtlebordercolor);
+    background-color: var(--header-footer);
+
+    padding-right: 3.5vw;
+}
+
+.studioverse-logo {
+    width: 13%;
+    min-width: 130px;
+
+    margin-bottom: 1.5vh;
+    margin-top: 1.5vh;
+    margin-left: 3.5vw;
+    margin-right: 5vw;
+}
+
+.head-nav-symbol {
+    margin-right: 6px;
+}
+
+.head-nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 3.3vw;
+
+    grid-column: 2;
+}
+
+.head-nav a {
+    text-decoration: none;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 550;
+    font-size: clamp(0.75rem, 0.9vw, 1rem);
+
+    padding-bottom: 6px;
+    margin-top: 1px;
+
+    color: var(--secondarytext);
+    border-bottom: 2px solid transparent;
+    transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.head-nav a.active,
+.head-nav a:hover {
+    color: var(--primarytext);
+    cursor: pointer;
+
+    border-bottom: 2px solid var(--primarytext);
+}
+
+.head-nav-icon {
+    display: inline-block;
+    width: 0.65rem;
+    height: 0.65rem;
+    vertical-align: -0.05em;
+
+    background-color: currentColor;
+    -webkit-mask: url("../assets/home.svg") center / contain no-repeat;
+    mask: url("../assets/home.svg") center / contain no-repeat;
+}
+
+.hero-banner {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    overflow: hidden;
+    border-bottom: 2px solid var(--subtlebordercolor);
+
+    padding: 6vh 4vw;
+    min-height: 60vh;
+}
+
+.hero-banner-logo {
+    width: 35%;
+    margin-bottom: 2vh;
+}
+
+.hero-banner-header {
+    font-family: "Inter", sans-serif;
+    font-weight: 700;
+    font-size: clamp(1.1rem, 1.6vw, 1.6rem);
+    color: var(--primarytext);
+
+    margin-bottom: 1vh;
+}
+
+.hero-banner-text {
+    font-family: "Inter", sans-serif;
+    font-weight: 400;
+    font-size: clamp(0.85rem, 1vw, 1rem);
+    line-height: 1.6;
+    color: var(--secondarytext);
+
+    max-width: 42ch;
+
+    margin-bottom: 3.5vh;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.hero-banner-playbutton {
+    display: flex;
+    align-items: center;
+    width: fit-content;
+
+    font-family: "Montserrat", sans-serif;
+    font-weight: 550;
+    font-size: clamp(0.8rem, 0.9vw, 0.9rem);
+    color: var(--primarytext);
+    text-decoration: none;
+
+    padding: 11px 20px;
+
+    border: 2px solid var(--subtlebordercolor);
+    border-radius: 5px;
+    background-color: var(--cardnpanels);
+
+    transition: border-color 0.3s ease, transform 0.15s ease;
+}
+
+.hero-banner-playbutton span {
+    margin-right: 8px;
+    display: inline-flex;
+    align-items: center;
+}
+
+.btn-icon {
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+}
+
+.hero-banner-playbutton:hover {
+    cursor: pointer;
+    border-color: var(--bordercolor);
+}
+
+.hero-banner-playbutton:active {
+    transform: scale(0.97);
+}
+
+.hero-banner-playbutton.primary {
+    background-color: var(--primarytext);
+    color: var(--header-footer);
+    border-color: var(--primarytext);
+}
+
+.hero-banner-playbutton.primary:hover {
+    opacity: 0.9;
+    border-color: var(--primarytext);
+}
+
+
+
+.hero-video {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+
+    opacity: 0;
+    transition: opacity 1.2s ease;
+}
+
+.hero-video.is-playing {
+    opacity: 1;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+
+    background:
+        linear-gradient(to bottom, transparent 60%, var(--bgmaincolor) 100%),
+        linear-gradient(90deg, rgba(7, 11, 14, 0.92) 0%, rgba(7, 11, 14, 0.7) 40%, rgba(7, 11, 14, 0.25) 100%);
+}
+
+.hero-banner > :not(.hero-video):not(.hero-overlay) {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-banner-logo {
+    filter: drop-shadow(0 4px 18px rgba(0, 0, 0, 0.55));
+}
+
+.hero-banner-header,
+.hero-banner-text {
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+}
+
+@media (min-width: 1000px) {
+    .hero-banner {
+        min-height: 68vh;
+    }
+}
+
+@media (max-width: 700px) {
+    .hero-overlay {
+        background:
+            linear-gradient(to bottom, transparent 70%, var(--bgmaincolor) 100%),
+            rgba(7, 11, 14, 0.72);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-video {
+        display: none;
+    }
+}
+
+
+
+
+.carousel {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+
+    justify-content: center;
+    gap: clamp(12px, 1.5vw, 24px);
+
+    padding: 4vh 4vw;
+}
+
+.carousel a {
+    text-decoration: none;
+    display: flex;
+}
+
+.carousel > a > div {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+
+    border: 1px solid var(--subtlebordercolor);
+    border-radius: 8px;
+    background-color: var(--cardnpanels);
+
+    width: 22vw;
+    padding: 1.6vw;
+
+    transition: border-color 0.3s ease, transform 0.2s ease;
+}
+
+.carousel > a:hover > div {
+    border-color: var(--bordercolor);
+    transform: translateY(-3px);
+}
+
+.carousel-icons {
+    width: 15%;
+    margin-bottom: 1.4vh;
+}
+
+.carousel-icons-hat {
+    width: 12%;
+    margin-bottom: 1.4vh;
+}
+
+.card-headers {
+    font-family: "Montserrat", sans-serif;
+    font-weight: 700;
+    font-size: clamp(0.85rem, 1.1vw, 1.1rem);
+    letter-spacing: 0.04em;
+    color: var(--primarytext);
+
+    margin-bottom: 0.8vh;
+}
+
+.card-description {
+    font-family: "Inter", sans-serif;
+    font-weight: 400;
+    font-size: clamp(0.75rem, 0.85vw, 0.85rem);
+    line-height: 1.5;
+    color: var(--secondarytext);
+
+    margin-bottom: 1.2vh;
+}
+
+.card-link {
+    font-family: "Montserrat", sans-serif;
+    font-weight: 600;
+    font-size: 0.78rem;
+    color: var(--primarytext);
+    margin-top: auto;
+}
+
+
+
+
+footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-top: 2px solid var(--subtlebordercolor);
+    background-color: var(--header-footer);
+    padding: 0 3.5vw;
+    min-height: 7vh;
+}
+
+.studioverse-logo-footer {
+    width: 8%;
+    min-width: 90px;
+
+    margin: 1.2vh 0;
+}
+
+
+
+
+/* tablets and below */
+@media (max-width: 999px) {
+    .hero-banner-logo {
+        width: 60%;
+    }
+    .hero-banner-text {
+        max-width: 100%;
+    }
+
+    .carousel {
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+    .carousel > a {
+        flex: 1 1 calc(50% - 16px);
+        min-width: 0;
+    }
+    .carousel > a > div {
+        width: 100%;
+        padding: 20px;
+    }
+    .carousel-icons {
+        width: 40px;
+    }
+    .carousel-icons-hat {
+        width: 40px;
+    }
+    .card-description {
+        font-size: 0.9rem;
+    }
+}
+
+/* phones */
+@media (max-width: 700px) {
+    header {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        padding: 0 4vw;
+    }
+    .studioverse-logo {
+        width: 40%;
+        min-width: 130px;
+        max-width: 200px;
+
+        margin: 1.5vh 0 0.5vh;
+    }
+    .head-nav {
+        grid-column: 1;
+        flex-wrap: nowrap;
+        justify-content: safe center;
+        gap: 4px 6vw;
+
+        width: 100%;
+        min-width: 0;
+        overflow-x: auto;
+        padding-bottom: 0.8vh;
+
+        scrollbar-width: none;
+    }
+
+    .head-nav::-webkit-scrollbar {
+        display: none;
+    }
+
+    .head-nav a {
+        flex-shrink: 0;
+        white-space: nowrap;
+        font-size: 0.8rem;
+        padding: 8px 0 6px;
+    }
+
+    .hero-banner {
+        padding: 5vh 5vw;
+        min-height: 50vh;
+    }
+    .hero-banner-logo {
+        width: 85%;
+    }
+    .hero-actions {
+        flex-direction: column;
+    }
+    .hero-banner-playbutton {
+        justify-content: center;
+        width: 100%;
+    }
+
+    .carousel {
+        padding: 3vh 5vw;
+    }
+}
+
+/* small ass phones: one card per row */
+@media (max-width: 600px) {
+    .carousel > a {
+        flex-basis: 100%;
+    }
+}
+
+:root {
+    --sb-accent: var(--accent, #7FA8FF);
+}
+
+::-webkit-scrollbar {
+    width: 16px;
+    height: 16px;
+    background-color: var(--bgmaincolor, #070B0E);
+}
+
+::-webkit-scrollbar-track {
+    background-color: var(--cardnpanels, #0A0E12);
+    border-left: 1px solid var(--subtlebordercolor, #1B222D);
+}
+
+::-webkit-scrollbar-track:horizontal {
+    border-left: 0;
+    border-top: 1px solid var(--subtlebordercolor, #1B222D);
+}
+
+::-webkit-scrollbar-thumb {
+    min-height: 60px;
+    background: url("../assets/hammer.webp") center / 18px 18px no-repeat;
+}
+
+::-webkit-scrollbar-thumb:horizontal {
+    min-width: 60px;
+    background: url("../assets/hammer.webp") center / 18px 18px no-repeat;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background-size: 21px 21px;
+}
+
+::-webkit-scrollbar-thumb:active {
+    background-size: 16px 16px;
+}
+
+::-webkit-scrollbar-button {
+    display: none;
+}
+
+::-webkit-scrollbar-corner {
+    background-color: var(--bgmaincolor, #070B0E);
+}
+
+@supports not selector(::-webkit-scrollbar) {
+    html {
+        scrollbar-width: thin;
+        scrollbar-color: var(--sb-accent) var(--bgmaincolor, #070B0E);
+    }
+}

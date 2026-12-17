@@ -1,0 +1,265 @@
+[
+    { "name": "Plots", "main-category": "plot", "category": "plots", "id": "plot" },
+    { "name": "World", "main-category": "plot", "category": "configurations", "id": "world" },
+    { "name": "Lighting", "main-category": "plot", "category": "configurations", "id": "lighting" },
+    { "name": "Camera (Config)", "main-category": "plot", "category": "configurations", "id": "camera-config" },
+    { "name": "Character", "main-category": "plot", "category": "configurations", "id": "character" },
+    { "name": "Most Liked Plots", "main-category": "plot", "category": "plots", "id": "most-liked-plots" },
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    { "name": "Ball", "main-category": "parts", "category": "parts", "id": "ball" },
+    { "name": "Corner Wedge", "main-category": "parts", "category": "parts", "id": "corner-wedge" },
+    { "name": "Cylinder", "main-category": "parts", "category": "parts", "id": "cylinder" },
+    { "name": "Part", "main-category": "parts", "category": "parts", "id": "part" },
+    { "name": "Truss", "main-category": "parts", "category": "parts", "id": "truss" },
+    { "name": "Wedge", "main-category": "parts", "category": "parts", "id": "wedge" },
+
+
+
+
+
+
+
+
+
+
+    { "name": "Balls", "main-category": "parts", "category": "shapes", "id": "balls" },
+    { "name": "Body", "main-category": "parts", "category": "shapes", "id": "body" },
+    { "name": "Cylinders", "main-category": "parts", "category": "shapes", "id": "cylinders" },
+    { "name": "Frustums", "main-category": "parts", "category": "shapes", "id": "frustums" },
+    { "name": "Half Toruses", "main-category": "parts", "category": "shapes", "id": "half-toruses" },
+    { "name": "ICO", "main-category": "parts", "category": "shapes", "id": "ico" },
+    { "name": "Inverted", "main-category": "parts", "category": "shapes", "id": "inverted" },
+    { "name": "Inverted Ramp", "main-category": "parts", "category": "shapes", "id": "inverted-ramp" },
+    { "name": "Other", "main-category": "parts", "category": "shapes", "id": "other" },
+    { "name": "Prisms", "main-category": "parts", "category": "shapes", "id": "prisms" },
+    { "name": "Quarter Toruses", "main-category": "parts", "category": "shapes", "id": "quarter-toruses" },
+    { "name": "Ramps", "main-category": "parts", "category": "shapes", "id": "ramps" },
+    { "name": "Smooth Frustums", "main-category": "parts", "category": "shapes", "id": "smooth-frustums" },
+    { "name": "Smooth Half Toruses", "main-category": "parts", "category": "shapes", "id": "smooth-half-toruses" },
+    { "name": "Smooth Quarter Toruses", "main-category": "parts", "category": "shapes", "id": "smooth-quarter-toruses" },
+    { "name": "Smooth Toruses", "main-category": "parts", "category": "shapes", "id": "smooth-toruses" },
+    { "name": "Toruses", "main-category": "parts", "category": "shapes", "id": "toruses" },
+    { "name": "Triangular", "main-category": "parts", "category": "shapes", "id": "triangular" },
+    { "name": "UV", "main-category": "parts", "category": "shapes", "id": "uv" },
+
+
+
+
+
+
+
+
+
+
+
+
+
+    { "name": "Beans", "main-category": "parts", "category": "meshes", "id": "beans" },
+    { "name": "Bloxy Cola", "main-category": "parts", "category": "meshes", "id": "bloxy-cola" },
+    { "name": "Boombox", "main-category": "parts", "category": "meshes", "id": "boombox" },
+    { "name": "Burger", "main-category": "parts", "category": "meshes", "id": "burger" },
+    { "name": "Cake", "main-category": "parts", "category": "meshes", "id": "cake" },
+    { "name": "Duck", "main-category": "parts", "category": "meshes", "id": "duck" },
+    { "name": "Evil Duck", "main-category": "parts", "category": "meshes", "id": "evil-duck" },
+    { "name": "Flashlight", "main-category": "parts", "category": "meshes", "id": "flashlight" },
+    { "name": "Hyperlaser", "main-category": "parts", "category": "meshes", "id": "hyperlaser" },
+    { "name": "Paintball Gun", "main-category": "parts", "category": "meshes", "id": "paintball-gun" },
+    { "name": "Present", "main-category": "parts", "category": "meshes", "id": "present" },
+    { "name": "Rocket Launcher", "main-category": "parts", "category": "meshes", "id": "rocket-launcher" },
+    { "name": "Sword", "main-category": "parts", "category": "meshes", "id": "sword" },
+    { "name": "Teddy", "main-category": "parts", "category": "meshes", "id": "teddy" },
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    { "name": "Button", "main-category": "parts", "category": "advanced", "id": "button" },
+    { "name": "Camera", "main-category": "parts", "category": "advanced", "id": "camera" },
+    { "name": "Chat", "main-category": "parts", "category": "advanced", "id": "chat" },
+    { "name": "Checkpoint", "main-category": "parts", "category": "advanced", "id": "checkpoint" },
+    { "name": "Clone", "main-category": "parts", "category": "advanced", "id": "clone" },
+    { "name": "Configuration", "main-category": "parts", "category": "advanced", "id": "configuration" },
+    { "name": "Conveyor", "main-category": "parts", "category": "advanced", "id": "conveyor" },
+    { "name": "Deactivator", "main-category": "parts", "category": "advanced", "id": "deactivator" },
+    { "name": "Fading", "main-category": "parts", "category": "advanced", "id": "fading" },
+    { "name": "Gear", "main-category": "parts", "category": "advanced", "id": "gear" },
+    { "name": "Gear Remover", "main-category": "parts", "category": "advanced", "id": "gear-remover" },
+    { "name": "Heal", "main-category": "parts", "category": "advanced", "id": "heal" },
+    { "name": "Hint", "main-category": "parts", "category": "advanced", "id": "hint" },
+    { "name": "Image", "main-category": "parts", "category": "advanced", "id": "image" },
+    { "name": "Jump", "main-category": "parts", "category": "advanced", "id": "jump" },
+    { "name": "Killbrick", "main-category": "parts", "category": "advanced", "id": "killbrick" },
+    { "name": "Message", "main-category": "parts", "category": "advanced", "id": "message" },
+    { "name": "Morph", "main-category": "parts", "category": "advanced", "id": "morph" },
+    { "name": "Music", "main-category": "parts", "category": "advanced", "id": "music" },
+    { "name": "Music Zone", "main-category": "parts", "category": "advanced", "id": "music-zone" },
+    { "name": "Pressure Plate", "main-category": "parts", "category": "advanced", "id": "pressure-plate" },
+    { "name": "Respawn", "main-category": "parts", "category": "advanced", "id": "respawn" },
+    { "name": "Seat", "main-category": "parts", "category": "advanced", "id": "seat" },
+    { "name": "Sit", "main-category": "parts", "category": "advanced", "id": "sit" },
+    { "name": "Teleport", "main-category": "parts", "category": "advanced", "id": "teleport" },
+    { "name": "Text", "main-category": "parts", "category": "advanced", "id": "text" },
+    { "name": "Timed", "main-category": "parts", "category": "advanced", "id": "timed" },
+
+
+
+
+
+
+
+
+
+
+
+    { "name": "4b Equals", "main-category": "parts", "category": "logic", "id": "4b-equals" },
+    { "name": "AND", "main-category": "parts", "category": "logic", "id": "and" },
+    { "name": "Add", "main-category": "parts", "category": "logic", "id": "add" },
+    { "name": "Buffer", "main-category": "parts", "category": "logic", "id": "buffer" },
+    { "name": "CFrame Combiner", "main-category": "parts", "category": "logic", "id": "cframe-combiner" },
+    { "name": "CFrame From", "main-category": "parts", "category": "logic", "id": "cframe-from" },
+    { "name": "CFrame Splitter", "main-category": "parts", "category": "logic", "id": "cframe-splitter" },
+    { "name": "CFrame To", "main-category": "parts", "category": "logic", "id": "cframe-to" },
+    { "name": "Clamp", "main-category": "parts", "category": "logic", "id": "clamp" },
+    { "name": "Color3 Combiner", "main-category": "parts", "category": "logic", "id": "color3-combiner" },
+    { "name": "Color3 Splitter", "main-category": "parts", "category": "logic", "id": "color3-splitter" },
+    { "name": "Constant", "main-category": "parts", "category": "logic", "id": "constant" },
+    { "name": "Cos", "main-category": "parts", "category": "logic", "id": "cos" },
+    { "name": "Count", "main-category": "parts", "category": "logic", "id": "count" },
+    { "name": "DEMUX 2x1", "main-category": "parts", "category": "logic", "id": "demux-2x1" },
+    { "name": "DEMUX 4x2", "main-category": "parts", "category": "logic", "id": "demux-4x2" },
+    { "name": "Delay", "main-category": "parts", "category": "logic", "id": "delay" },
+    { "name": "Delta time", "main-category": "parts", "category": "logic", "id": "delta-time" },
+    { "name": "Divide", "main-category": "parts", "category": "logic", "id": "divide" },
+    { "name": "Equals", "main-category": "parts", "category": "logic", "id": "equals" },
+    { "name": "Equals greater", "main-category": "parts", "category": "logic", "id": "equals-greater" },
+    { "name": "Equals less", "main-category": "parts", "category": "logic", "id": "equals-less" },
+    { "name": "Event", "main-category": "parts", "category": "logic", "id": "event" },
+    { "name": "Get", "main-category": "parts", "category": "logic", "id": "get" },
+    { "name": "Greater Than", "main-category": "parts", "category": "logic", "id": "greater-than" },
+    { "name": "Gui Image", "main-category": "parts", "category": "logic", "id": "gui-image" },
+    { "name": "Gui Text", "main-category": "parts", "category": "logic", "id": "gui-text" },
+    { "name": "Impulse Timer", "main-category": "parts", "category": "logic", "id": "impulse-timer" },
+    { "name": "Key Sensor", "main-category": "parts", "category": "logic", "id": "key-sensor" },
+    { "name": "Lamp", "main-category": "parts", "category": "logic", "id": "lamp" },
+    { "name": "Laser Pointer", "main-category": "parts", "category": "logic", "id": "laser-pointer" },
+    { "name": "Less Than", "main-category": "parts", "category": "logic", "id": "less-than" },
+    { "name": "Logic Button", "main-category": "parts", "category": "logic", "id": "logic-button" },
+    { "name": "MUX 2x1", "main-category": "parts", "category": "logic", "id": "mux-2x1" },
+    { "name": "MUX 4x2", "main-category": "parts", "category": "logic", "id": "mux-4x2" },
+    { "name": "Math", "main-category": "parts", "category": "logic", "id": "math" },
+    { "name": "Memory", "main-category": "parts", "category": "logic", "id": "memory" },
+    { "name": "Multiply", "main-category": "parts", "category": "logic", "id": "multiply" },
+    { "name": "NAND", "main-category": "parts", "category": "logic", "id": "nand" },
+    { "name": "NOR", "main-category": "parts", "category": "logic", "id": "nor" },
+    { "name": "NOT", "main-category": "parts", "category": "logic", "id": "not" },
+    { "name": "Negative", "main-category": "parts", "category": "logic", "id": "negative" },
+    { "name": "Not Equals", "main-category": "parts", "category": "logic", "id": "not-equals" },
+    { "name": "Num Converter", "main-category": "parts", "category": "logic", "id": "num-converter" },
+    { "name": "Num To Bool", "main-category": "parts", "category": "logic", "id": "num-to-bool" },
+    { "name": "OR", "main-category": "parts", "category": "logic", "id": "or" },
+    { "name": "Power", "main-category": "parts", "category": "logic", "id": "power" },
+    { "name": "Proximity Sensor", "main-category": "parts", "category": "logic", "id": "proximity-sensor" },
+    { "name": "Random", "main-category": "parts", "category": "logic", "id": "random" },
+    { "name": "Screen", "main-category": "parts", "category": "logic", "id": "screen" },
+    { "name": "Sin", "main-category": "parts", "category": "logic", "id": "sin" },
+    { "name": "String", "main-category": "parts", "category": "logic", "id": "string" },
+    { "name": "Subtract", "main-category": "parts", "category": "logic", "id": "subtract" },
+    { "name": "Switch", "main-category": "parts", "category": "logic", "id": "switch" },
+    { "name": "Tan", "main-category": "parts", "category": "logic", "id": "tan" },
+    { "name": "To Number", "main-category": "parts", "category": "logic", "id": "to-number" },
+    { "name": "To String", "main-category": "parts", "category": "logic", "id": "to-string" },
+    { "name": "Vector3 Combiner", "main-category": "parts", "category": "logic", "id": "vector3-combiner" },
+    { "name": "Vector3 Splitter", "main-category": "parts", "category": "logic", "id": "vector3-splitter" },
+    { "name": "Vector3 To", "main-category": "parts", "category": "logic", "id": "vector3-to" },
+    { "name": "XNOR", "main-category": "parts", "category": "logic", "id": "xnor" },
+    { "name": "XOR", "main-category": "parts", "category": "logic", "id": "xor" },
+
+
+
+
+
+
+    { "name": "Actuator", "main-category": "parts", "category": "complex-logic", "id": "actuator" },
+    { "name": "LuaSV", "main-category": "parts", "category": "complex-logic", "id": "luau" },
+    { "name": "RAM", "main-category": "parts", "category": "complex-logic", "id": "ram" },
+    { "name": "Remote", "main-category": "parts", "category": "complex-logic", "id": "remote" },
+
+
+
+
+
+
+
+
+
+
+
+    { "name": "Move Part", "main-category": "parts", "category": "mechanical", "id": "move-part" },
+    { "name": "Physics Part", "main-category": "parts", "category": "mechanical", "id": "physics-part" },
+    { "name": "Spin Part", "main-category": "parts", "category": "mechanical", "id": "spin-part" },
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    { "name": "Avatar Model", "main-category": "parts", "category": "rigs", "id": "avatar-model" },
+    { "name": "Mannequin", "main-category": "parts", "category": "rigs", "id": "mannequin" },
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    { "name": "Major Hacking Incidents", "main-category": "miscellaneous", "category": "events", "id": "major-hacking-incidents" },
+    { "name": "StudioVerse Day", "main-category": "miscellaneous", "category": "events", "id": "studioverse-day" },
+    { "name": "Subspace Furry Incident", "main-category": "miscellaneous", "category": "events", "id": "subspace-furry-incident" },
+    { "name": "StudioVersia ARMY Corp.", "main-category": "miscellaneous", "category": "groups", "id": "studioversia-army-corp" },
+    { "name": "Liminark", "main-category": "miscellaneous", "category": "groups", "id": "liminark" },
+    { "name": "Studioverse Overview", "main-category": "miscellaneous", "category": "groups", "id": "studioverse"}
+]

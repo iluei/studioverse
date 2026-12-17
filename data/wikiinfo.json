@@ -1,0 +1,941 @@
+[
+    {
+        "id": "studioverse",
+        "name": "StudioVerse Overview",
+        "description": "StudioVerse (often shortened to SV) is a Roblox sandbox game where imagination is the only limit. Players build and create anything they can dream of. You get your own plot to build on, with building parts, logic blocks like gates, Delay and RAM, and scripting through the LuaSV block.",
+        "Release": "The Roblox page is titled StudioVerse Early Access. It was released on Roblox on May 28, 2026, by the developer yeelaz and blud under the liminark group. It is inspired by Obby Creator.",
+        "Genre": "Simulation, with a sandbox focus. Its tags include build, sandbox, create, engineer, logic, mobile, and lite.",
+        "Cost": "The game is free to play. Exclusive content in game is free until the upcoming full release.",
+        "Community": "StudioVerse has an official Discord server. Fan-made wikis exist too, but some of them are outdated.",
+        "Links": "Official website and wiki: https://studioverse-official.vercel.app/\nPlay StudioVerse on Roblox: https://www.roblox.com/games/81344427807301/StudioVerse-Early-Access"
+    },
+
+    {
+        "id": "part",
+        "name": "Part",
+        "description": "A Part is the basic rectangular building block in SV. You can place and customize it to build the structure of your plot."
+    },
+
+    {
+        "id": "ball",
+        "name": "Ball",
+        "description": "A Ball is a Basic Part in SV that has a round, spherical shape."
+    },
+
+    {
+        "id": "corner-wedge",
+        "name": "Corner Wedge",
+        "description": "A Corner Wedge is a Basic Part in SV with two sloped sides, instead of the one slope a normal Wedge has."
+    },
+
+    {
+        "id": "cylinder",
+        "name": "Cylinder",
+        "description": "A Cylinder is a Basic Part in Studioverse with a cylindrical shape."
+    },
+
+    {
+        "id": "wedge",
+        "name": "Wedge",
+        "description": "The Wedge is a basic building part with a triangular shape. It can be used to create slopes, angled surfaces, roofs, ramps, and other custom structures."
+    },
+
+    {
+        "id": "truss",
+        "name": "Truss",
+        "description": "The Truss is a specialized climbable building part that allows player avatars to climb straight up and down its surface like a ladder. It can be used to create supports, towers, bridges, ladders, and other structural builds."
+    },
+
+    
+    
+    {
+    "id": "luau",
+    "name": "LuaSV",
+    "description": "The LuaSV block is a powerful programmable advanced logic block designed for creating complex behaviors and systems.\nInstead of combining multiple blocks to perform a task, you can use a script to handle the logic within a single block.\nFor example, you could create a counter that increments every second, changes its behavior based on its current value, and displays different text, all from one LuaSV block.\n\nLuaSV also supports UI designing, code editing, and plot editing through its built-in functions.",
+    "img": 1,
+    "description 2": "LuaSV's wire debug view with a player position program",
+    "Nodes": "There are a total of 14 Nodes within this block.",
+    "Nodes 1": "Value 1 - 7, Type: Any",
+    "Nodes 2": "Output 1 - 7, Type: Any",
+    "Nodes 3": "Code: This is where you write or edit your LuaSV code. You can use the built-in Code Editor in the toolbar to write and edit scripts directly within the game.",
+
+    "Getting Inputs": "Inputs 1–7 can be read using getinput(index).",
+    "code": "local value = getinput(3)\n-- This example gets the value of input 3",
+    "Getting Inputs 2": "The index corresponds to the input you want to read, from 1 through 7.",
+
+    "Setting Inputs": "Inputs 1–7 can also be modified using setinput(index, value).",
+    "code2": "setinput(1, \"hello world!\")\n-- This example sets input 1 to \"hello world!\"",
+    "Setting Inputs 2": "This allows the script to send values back into the inputs of the LuaSV block.",
+
+    "Setting Outputs": "Outputs can be controlled using setoutput(index, value).",
+    "code3": "setoutput(7, true)\n-- This example sets output 7 to true",
+    "Setting Outputs 2": "The value can be changed dynamically depending on your script's logic.",
+
+    "UI Designing": "LuaSV supports UI designing through built-in functions, allowing you to create, customize, edit, and interact with UI elements directly through code.",
+
+    "UI Appearance": "UIAppearance() allows you to configure the appearance and properties of UI elements.",
+    "code5": "UIAppearance(name, max amount, ui appearance type, Property name, Property1, Property2)\n-- Configures the appearance of a UI element using the specified properties.",
+    "UI Appearance 2": "You can specify the UI element's name, maximum amount, appearance type, and the properties you want to configure.",
+
+    "Creating UI": "CreateUI() allows you to create UI elements through LuaSV.",
+    "code6": "CreateUI(ui type, max amount, name, pos x, pos y, rotation, color3)\n-- Creates a UI element with the specified type, name, position, rotation, and color.",
+    "Creating UI 2": "The function accepts the UI type, maximum amount, name, X and Y positions, rotation, and Color3 value.",
+
+    "Editing UI": "EditUI() allows you to modify an existing UI element.",
+    "code7": "EditUI(name, pos x, pos y, rotation, color3, Text/ID)\n-- Edits an existing UI element using its name.",
+    "Editing UI 2": "You can modify the element's position, rotation, color, and text or ID.",
+
+    "UI Trigger": "UITrigger() allows your script to interact with UI triggers, such as detecting clicks and controlling UI visibility.",
+    "code8": "local Value = UITrigger(Clicked)\n-- Retrieves a value from a UI trigger.",
+    "UI Trigger 2": "The function can be used with Clicked and Hide/Show UI name parameters to handle UI interactions and visibility.",
+
+    "Plot Editing": "LuaSV also supports plot editing through built-in functions. These allow you to create, modify, apply effects to, and delete parts through code.",
+
+    "Creating Instances": "instance.new() allows you to create a new part within your plot.",
+    "code9": "instance.new(part name, part type, pos x, pos y, pos z)\n-- Creates a part with the specified name, type, and position.",
+    "Creating Instances 2": "You can specify the part's name, type, and X, Y, and Z coordinates.",
+
+    "Editing Instances": "editinstance() allows you to modify an existing part in your plot.",
+    "code10": "editinstance(part name, color3, size x, size y, size z, pos x, pos y, pos z, rotation x, rotation y, rotation z)\n-- Modifies an existing part using its name.",
+    "Editing Instances 2": "You can change the part's Color3, size, position, and rotation along the X, Y, and Z axes.",
+    
+    "Applying Effects": "applyeffect() allows you to apply an effect to an existing part.",
+    "code11": "applyeffect(part name, effect)\n-- Applies the specified effect to the named part.",
+    "Applying Effects 2": "The function requires the name of the target part and the effect you want to apply.",
+
+    "Deleting Instances": "instance.del() allows you to delete an existing part from your plot.",
+    "code12": "instance.del(part name)\n-- Deletes the part with the specified name.",
+    "Deleting Instances 2": "Specify the name of the part you want to delete.",
+
+    "Code Editor": "LuaSV includes a built-in Code Editor, allowing you to write and edit scripts without leaving the game or using an external website. The editor also provides coding tips to help users.",
+
+    "Example": "The following example creates a counter that increases every second. It outputs the current count and displays different messages when the count reaches 5 and 10.",
+    "code4": [
+        "local count = getinput(2) or 0",
+        "",
+        "while true do",
+        "    task.wait(1)",
+        "",
+        "    count = count + 1",
+        "",
+        "    setoutput(1, count)",
+        "    setinput(2, count)",
+        "",
+        "    if count >= 10 then",
+        "        print(\"Count is 10 or higher\")",
+        "        setoutput(2, \"Count is 10 or higher\")",
+        "    elseif count >= 5 then",
+        "        print(\"Count is 5 or higher\")",
+        "        setoutput(2, \"Count is 5 or higher\")",
+        "    end",
+        "end"
+    ],
+
+    "End": "The LuaSV block is one of the most complex and flexible blocks available, providing significantly more control than conventional logic blocks. It can be used to create custom systems, automate behaviors, manipulate values, design user interfaces, and edit plots. Its built-in Code Editor makes scripting more accessible without requiring external editing tools."
+    },
+
+    {
+        "id": "plot",
+        "name": "Plots",
+        "description": "A plot is a 500 × 500 × 500 stud area of land that belongs to you or another player and can be freely edited.",
+        "description 2": "You can place objects from the Insert Tab anywhere within your plot, allowing you to create anything from large builds to complete obbies.",
+        "img": 1,
+        "description 3": "(example of a build battle winning plot, by Kxyuum)",
+        "description 4": "Each plot has a default limit of 3,000 parts. If you need to place more than 3,000 parts, you can purchase additional part capacity using Robux through the Transactions area.",
+        "description 5": "You can also access and edit other players’ plots if they give you permission."
+    },
+
+    {
+        "id": "studioversia-army-corp",
+        "name": "StudioVersia Army Corp.",
+        "description": "The StudioVersia ARMY corp is a group based on the british army in Studioverse\nHowever it is a fictional army it is well-known\nBeing the first army and country in Studioverse\nSimulating battles war's and events!",
+        "img": 1
+    },
+
+    {
+        "id": "count",
+        "name": "Count",
+        "description": "The Count block is a part that can increase or decrease a stored number while it is enabled. It can be paused and resumed, and can be reset back to its starting value.",
+        "Nodes": "The Count block has 4 inputs and 1 output.",
+        "Nodes 1": "- Starting Value is the value it counts at,\n- Value is how much the number increases or decreases,\n- Step enables the counting when true and pauses when false,\n- Reset returns the value to the starting value when true each frame.",
+        "End": "Note: The count block steps at around 60 times per second which makes it not frame dependent and can skip some steps."
+    },
+
+    {
+        "id": "memory",
+        "name": "Memory",
+        "description": "The Memory block is a block that can store one value of any data type and hold it until its changed or reset.",
+        "Nodes": "The Memory block has 3 inputs and 1 output.",
+        "Nodes 1": "- Value is the value to store when Set is true,\n- Set is a boolean that when true, stores the current value,\n- Reset is a boolean that clears the value to false no matter what type it was when true.",
+        "End": "The block is useful for when you want to store data that can be changed at any time.",
+        "End 1": "Note: The memory block is affected by framerate, when set is true the value is delayed for exactly 1 frame before setting the actual value."
+    },
+
+    {
+        "id": "and",
+        "name": "AND",
+        "description": "The AND block is a logic gate that only outputs true if both inputs are true.",
+        "description 2": "For example, if input B is true, and input A is false, the AND block will output false.\n\nIf input A is true, and input B is false, the AND block will still output false.\n\nHowever, if both inputs A AND B are true, the AND block will now output true.",
+        "img": 1
+    },
+
+    {
+        "id": "hint",
+        "name": "Hint",
+        "description": "The Hint part is a Advanced Part in sv that functions similarly as roblox's classic Hint Message",
+        "description 2": "When you're activating a hint part, text with a black background appears on the top of your screen",
+        "img": 1,
+        "description 3": "It can be activated through a (/item.html?id=button)[Button] or a (/item.html?id=pressure-plate)[Pressure Plate] with \"activate\" mode on, through prompt (in it's attachments) and \"true\" logic output",
+        "description 4": "You can change it's duration, activation type (gear activated/touch activated), click distance (studs), and text (text that appears on your screen) in attributes."
+    },
+
+    {
+        "id": "actuator",
+        "name": "Actuator",
+        "description": "The Actuator is a part in the Complex Logic category. It allows you to control other parts by assigning them an ID. Any part with the same ID as the Actuator can be controlled by it.",
+        "img": 1,
+        "description 2": "The Clicks Per Second (CPS) determines how quickly the Actuator updates or moves the controlled part. You can think of it as the Actuator's update rate, similar to ticks per second.",
+        "How it works": "The Actuator controls a part linked to it by its Part ID. It can smoothly move, rotate, or resize that part in the world. When it is triggered, it transitions the target part to match the Vector3 value you give it.",
+        "Controlling Parts": "To control a part with an Actuator, first find the part's DATA tab and enter the same ID that you assigned to the Actuator.",
+        "img 2": 2,
+        "Controlling Parts 2": "Once the IDs match, the Actuator can control that part. Actuators have many different uses, such as making a part follow a player, move to a specific position, or rotate. Most of their functionality revolves around moving and rotating parts.",
+        "Nodes": "The Actuator has 6 inputs and 1 output.",
+        "Nodes 1": "- ID is a String. It is the Part ID of the object you want to control, which can be found in the target part's Data settings,\n- Value is a Vector3. It holds the coordinates, rotation angles, or size dimensions you want to apply,\n- Type is a Number. It chooses which property to change: Position, Rotation, or Size,\n- CPS is a Number. It stands for Cycles Per Second and controls how fast or smooth the transformation updates,\n- Mode is a Number. It decides whether the Value is set directly or applied relative to the current state,\n- Axis is a Number. It decides whether the Actuator uses world directions or the part's own directions,\n- Set is a Boolean. It is the main trigger input. Set it to True to start modifying, and False to stop,\n- Output1 is a Vector3. It sends out the part's updated transform data.",
+        "Simple Example/Tutorial": "To make a part follow you, simply add a (/item.html?id=proximity-sensor)[Proximity Sensor], and change its settings to your liking. Then wire output 2 to (/item.html?id=cframe-splitter)[Cframe Splitter]’s Value. Then use (/item.html?id=cframe-splitter)[Cframe Splitter]’s position, and wire it to the actuator's value node. Give the actuator an id, give the part the same id, and then you have a part following you.",
+        "img 3": 3,
+        "Simple Example/Tutorial 2": "There are many more, but this was a simple one to help you understand the actuator.",
+        "Properties": "ID: The identifier assigned to the Actuator. Any part with the same ID in its DATA tab can be controlled by the Actuator.",
+        "Properties 2": "Value: The Vector3 coordinates, rotation angles, or size dimensions you want to apply to the controlled part.",
+        "Properties 3": "Type: Determines what aspect of the controlled part the Actuator modifies, such as its position, rotation, or size. It is chosen with a number (see Type Numbers below).",
+        "Properties 4": "Clicks Per Second (CPS): Determines how frequently the Actuator updates its target. A higher CPS makes the Actuator update more often, resulting in smoother and faster movement.",
+        "Properties 5": "Mode: Determines how the Actuator applies the given value to the controlled part. It is chosen with a number (see Mode Numbers below).",
+        "Properties 6": "Axis: Determines which coordinate system the Actuator uses when applying movement or rotation. It is chosen with a number (see Axis Numbers below).",
+        "Properties 7": "Set: A Boolean that works as the main trigger. When it is True, the Actuator starts modifying the part. When it is False, it stops.",
+        "Reference Chart": "Some settings are chosen by number. Use this chart to know which number does what.",
+        "Type Numbers": "- 1 = Position (moves the part in space),\n- 2 = Rotation (tilts or turns the part),\n- 3 = Size (grows or shrinks the part)",
+        "Mode Numbers": "- 1 = Set (teleports the part directly to the target Value),\n- 2 = Change (moves the part relative to its current position)",
+        "Axis Numbers": "- 1 = Global (uses fixed world cardinal directions),\n- 2 = Local (uses the part's own facing direction)",
+        "Reference Example": "To move a part 5 studs upward from where it is now, set Type to 1 (Position), Mode to 2 (Change), Axis to 1 (Global), and Value to (0, 5, 0). Then set Set to True to start. To instead send the part to an exact spot, set Mode to 1 (Set) and Value to the position you want.",
+        "end": "Overall, the Actuator is the main block for moving, rotating, and resizing parts with logic. Match the part's ID, choose a Type, Mode, and Axis, give it a Value, and turn Set on."
+    },
+
+    {
+        "id": "nand",
+        "name": "NAND",
+        "description": "A NAND gate is the inverse of an (/item.html?id=and)[AND] gate. It returns true only when both A AND B inputs are NOT true. This logic gate can make every other logic gate from itself, so you could call this a universal logic gate.",
+        "img": 1
+    },
+
+    {
+        "id": "or",
+        "name": "OR",
+        "description": "An OR gate returns true only if one OR the other is true. For example, if input B is true, the OR gate is true. If input A is true, the OR gate is true. The OR gate returns true if both are true as well.",
+        "img": 1
+    },
+    
+    {
+        "id": "not",
+        "name": "NOT",
+        "description": "Simply put, the NOT gate inverses the input it is given. For example, if input A is true, the NOT gate is false. Same works vice-versa.",
+        "img": 1
+    },
+
+    {
+        "id": "nor",
+        "name": "NOR",
+        "description": "The NOR gate is the inverse of the (/item.html?id=or)[OR] gate. It will output true only if one OR the other is NOT true. It will turn false when both are true as well.",
+        "img": 1
+    },
+
+    {
+        "id": "xor",
+        "name": "XOR",
+        "description": "The XOR, also known as the exclusive OR, is like the (/item.html?id=or)[OR] gate, except that is strictly one OR the other. Both inputs can not be true, it is only one or the other.",
+        "img": 1
+    },
+
+    {
+        "id": "xnor",
+        "name": "XNOR",
+        "description": "Inverses the (/item.html?id=xor)[XOR] gate. Now, if both inputs are either false or true, the XNOR returns true. All other cases receive false.",
+        "img": 1
+    },
+
+    {
+        "id": "vector3-splitter",
+        "name": "VECTOR3 SPLITTER",
+        "description": "A Vector3 Splitter splits a Vector3 value into its respective X, Y, and Z values. For example, if you would like to split the vector3 value (10, 5, 3) and find its Z value, you can use a Vector3 split to split it into it's X, Y, and Z values and grab the Z output. This can be useful for many things like checking a player's Y position.",
+        "img": 1
+    },
+
+    {
+        "id": "vector3-combiner",
+        "name": "VECTOR3 COMBINER",
+        "description": "The Vector3 Comb (aka Vector3 Combiner) combines 3 numerical values to create a Vector3 value. For example, you could combine numerical values 3, 5, and 6 into a Vector3 value (3, 5, 6).",
+        "img": 1
+    },
+
+    {
+        "id": "constant",
+        "name": "Constant",
+        "description": "The Constant Logic block is found in the Logic category. Constant has six modes: Boolean, Number, String, Color3, CFrame, and Vector3.",
+        "modes": "Boolean - the default mode of Constant. It provides a toggleable true or false value, changing the output to match the selected value.",
+        "modes2": "Number - allows you to set the output to a specific numerical value. The value can also be affected by Count blocks.",
+        "modes3": "String - sets the output to a piece of text. It can be used for logging or displaying certain variables.",
+        "modes4": "Color3 - allows you to set the output to an RGB color value. This can be useful when working with Screens.",
+        "modes5": "CFrame - allows you to set position and rotation values. It is primarily oriented toward positioning objects.",
+        "modes6": "Vector3 - uses the same X, Y, and Z layout as CFrame. It can represent position, rotation, and size, and is commonly used in actuator builds."
+    },
+    
+    {
+        "id": "random",
+        "name": "Random",
+        "description": "The Random Logic part selects a random integer between a set minimum and maximum when activated through a Boolean input. The minimum and maximum values can be provided through external Number inputs or configured through its properties.",
+        "img": 2,
+        "inputs": "Minimum and Maximum can be altered or set through external Number inputs. The random number is generated when Random is activated through an external Boolean input or through its Set property.",
+        "example": "Random can be used for systems such as dice, random player selection machines, and other builds that require a randomly selected number.",
+        "attributes": "Minimum - determines the lowest number that can be chosen.",
+        "attributes2": "Maximum - determines the highest number that can be chosen.",
+        "attributes3": "Set - is a Boolean value that, when enabled, generates and sets a new random number."
+    },
+
+    {
+        "id": "remote",
+        "name": "Remote",
+        "description": "The Remote is a Complex Logic part that works similarly to a RemoteEvent in Roblox Studio. It acts as a communication bridge between the client and server, allowing client-sided and server-sided systems to communicate. It can be used for systems such as round-based systems in asymmetrical games, leaderboards, and other client-server interactions.",
+        "img": 1,
+        "attributes": "Channel - organizes Remote communication and helps prevent conflicts between different Remote setups, similar to how an Actuator ID separates different actuators.",
+        "attributes2": "Type - determines whether the payload is outputted to the Server or Client.",
+        "attributes3": "Payload - is the data sent through the Remote. This can contain values such as a button input, an intermission timer, or other information that needs to be communicated between the client and server.",
+        "attributes4": "Target - determines which client or server recipient the Remote communicates with.",
+        "attributes5": "Cooldown - controls the delay between Remote activations, limiting how frequently the Remote can be triggered.",
+        "attributes6": "Fire - fires the Remote."
+    },
+
+    {
+        "id": "prisms",
+        "name": "Prisms",
+        "description": "Prisms are 3D shapes with two identical, parallel faces connected by flat side faces.",
+        "Decagon": "The Decagon is a prism with 10 straight sides and 10 angles.",
+        "Hexagon": "The Hexagon is a prism with 6 straight sides and 6 angles.",
+        "Hollow Hexagon": "The Hollow Hexagon is a prism that resembles a Hexagon with an empty center.",
+        "Hollow Octagon": "The Hollow Octagon is a prism that resembles an Octagon with an empty center.",
+        "Nonagon": "The Nonagon is a prism with 9 straight sides and 9 angles.",
+        "Octagon": "The Octagon is a prism with 8 straight sides and 8 angles.",
+        "Pentagon": "The Pentagon is a prism with 5 straight sides and 5 angles."
+    },
+
+    {
+        "id": "mux-2x1",
+        "name": "MUX 2x1",
+        "description": "The MUX 2:1 is a Logic block that allows choosing between two inputs using the Select setting. If Select is false, it outputs the first input. If Select is true, it outputs the second input.",
+        "attributes3": "Select - determines which input is outputted. If false, the first input is outputted. If true, the second input is outputted."
+    },
+
+    {
+        "id": "mux-4x2",
+        "name": "MUX 4x2",
+        "description": "The MUX 4:2 is a Logic block that allows choosing between four inputs using the SelectA and SelectB settings. The selected input is determined by the combination of SelectA and SelectB.",
+        "attributes": "SelectA - determines the first part of the input selection.",
+        "attributes2": "SelectB - determines the second part of the input selection.",
+        "attributes3": "Selection - if SelectA and SelectB are false, the first input is outputted. If SelectA is false and SelectB is true, the second input is outputted. If SelectA is true and SelectB is false, the third input is outputted. If SelectA and SelectB are true, the fourth input is outputted."
+    },
+
+    {
+        "id": "beans",
+        "name": "Beans",
+        "description": "Beans is a mesh based on the Roblox (https://roblox.fandom.com/wiki/Catalog:Tom%27s_Beans)[Tom's Beans] item. It can be used as a decorative object or incorporated into custom builds."
+    },
+
+    {
+        "id": "bloxy-cola",
+        "name": "Bloxy Cola",
+        "description": "Bloxy Cola is a mesh based on the Roblox (https://roblox.fandom.com/wiki/Catalog:Bloxy_Cola)[Bloxy Cola] item. It can be used as a decorative object or incorporated into custom builds."
+    },
+
+    {
+        "id": "screen",
+        "name": "Screen",
+        "description": "The Screen Logic part displays different types of values, including Booleans, Vector3s, CFrames, numbers, strings, and Senders. Its background color can be customized through its attributes or an external Color3 value.",
+        "img": 1,
+        "inputs": "Value - determines what the Screen displays. Color - determines the background color of the Screen.",
+        "attributes": "Value - determines the value that the Screen displays.",
+        "attributes2": "Color - determines the background color of the Screen."
+    },
+
+    {
+        "id": "delay",
+        "name": "Delay",
+        "description": "The Delay block is a Logic block that waits for a specific amount of time before outputting a value. It keeps outputting the most recently output value until the input has remained unchanged for the specified delay time.",
+        "Value": "The value that will be delayed.",
+        "Seconds": "The amount of time, in seconds, that the input must remain unchanged before it is outputted.",
+        "Output1": "Outputs the delayed value.",
+        "Logic": "The Delay block keeps outputting its most recently output value. When the input remains unchanged for the specified number of seconds, the block begins outputting the new input. If the input changes again before the delay finishes, the timer resets. Because of this, short signals cannot be delayed for a long period without chaining multiple Delay blocks.",
+        "Timing": "The delay timing is based on the game's heartbeat, meaning the actual delay is aligned to the nearest valid frame interval. For example, at 50 FPS, each frame is 0.02 seconds, so a delay cannot wait exactly 0.01 seconds. Values smaller than one frame, such as 0.0001 seconds, will wait for one frame, making Delay useful for generating one-frame pulses or waiting exactly one frame before performing an action. The timing depends on the current framerate, such as 100, 200, 300 FPS, and so on."
+    },
+
+    {
+        "id": "chat",
+        "name": "Chat",
+        "description": "The Chat part is an Advanced part that activates when a specific phrase is said. It can be useful for quiz games, puzzle games, and many other systems. The Chat part has a limit of 100 and appears as a rectangular, light blue object.",
+        "img": 1,
+        "attributes": "Message - the specific phrase the player must say to activate the part.",
+        "attributes2": "Exact Word - a Boolean property that determines whether the message must match the exact capitalization. For example, if Message is set to Hello and Exact Word is enabled, saying hello will not activate the part.",
+        "attributes3": "Hidden Time - determines how long the Chat part remains hidden after being activated.",
+        "attributes4": "Hidden Transparency - determines the transparency of the Chat part while it is hidden.",
+        "attributes5": "Invert - inverts the effect of the Chat part. When enabled, Hidden Time determines how long the part remains visible instead."
+    },
+
+    {
+        "id": "add",
+        "name": "Add",
+        "description": "The Add block is a Logic block that performs the sum of two given inputs. For example, it can add 3 and 8 to return 11. The Add block can also add Vector3 inputs, making it useful for simple calculations in games, upgrade trees, and incrementals.",
+        "demonstration": "The Add block can be demonstrated by connecting two Constants to its inputs. For example, if the inputs are 9 and 5, the Add block returns 14 because 9 + 5 = 14. The same process works with Vector3 values. The Add block adds each individual X, Y, and Z property together to create a new Vector3 value. For example, (5, 7, 5) + (3, 3, 4) = (8, 10, 9).",
+        "img": 1,
+        "img2": 2
+    },
+
+    {
+        "id": "ram",
+        "name": "RAM",
+        "description": "The RAM (also known as Random Access Memory) is a Complex Logic part that stores lots of information and data. It is a rectangular, greenish part with small designs on top and yellow bits on the side that represent gold fingers. The RAM block can be used for making computers, storing and holding useful data in games, and many more systems.",
+        "attributes": "Write - determines whether the RAM can write to the specified address.",
+        "attributes2": "Write Address - determines the address that the write operation is linked to. This helps organize communication and prevent conflicts between multiple RAM parts, working similarly to an Actuator's ID property or a Remote's Channel property.",
+        "attributes3": "Value - determines the value that will be written into the specified write address.",
+        "attributes4": "Read - determines whether the RAM reads the value from the specified read address.",
+        "attributes5": "Read Address - determines the address that the read operation is linked to. It works similarly to the Write Address.",
+        "attributes6": "Clear - determines whether the value stored at the specified address is cleared.",
+        "attributes7": "Output - outputs the value retrieved from the specified read address.",
+        "img": 1,
+        "example": "For example, if 1000 is written into Write Address 1, the RAM stores the value 1000 at Address 1.",
+        "img2": 2,
+        "example2": "The RAM can then read the value stored at Address 1 by setting Read to true and Read Address to 1.",
+        "img3": 3,
+        "conclusion": "Overall, the RAM block is useful for making computers and storing data. It can read and write values using addresses, allowing multiple types of information to be stored and retrieved."
+    },
+
+    {
+        "id": "body",
+        "name": "Body",
+        "description": "These are Roblox avatar body parts that can be used to build custom characters or for other creative purposes."
+    },
+
+    {
+        "id": "event",
+        "name": "Event",
+        "description": "The Event block is a part in the Logic category. It has 12 modes and one output node. Its modes are Climbing, Damage, Died, Fall, Heal, Jump, Ragdoll, Respawn, Run, Seated, Sit, and Swimming.",
+        "function": "The Event block detects when a player performs the action selected in its mode and outputs a TRUE signal. For example, when set to Swimming, it outputs TRUE when the player is swimming.",
+        "notes": "The TRUE signal only remains active while the selected action is being performed. It does not continuously repeat or loop unless the action occurs again."
+    },
+
+    {
+        "id": "cframe-splitter",
+        "name": "CFrame Splitter",
+        "description": "The CFrame Splitter is a small, orange Logic block that splits a CFrame into its Position and Orientation values. It is useful when you need the Position or Orientation of a CFrame without using the other value.",
+        "example": "A Proximity Sensor's CFrame can be wired into the CFrame Splitter, with its outputs connected to Screens. The CFrame Splitter can then be used to easily retrieve the player's Position without needing any extra processing.",
+        "img": 1,
+        "end": "Overall, the CFrame Splitter is useful for obtaining the Position or Orientation of a specified CFrame. While it may not be needed often, it can be useful for physical projects involving Actuators and other systems that work with CFrames."
+    },
+
+    {
+        "id": "character",
+        "name": "Character",
+        "description": "The Character editor is an editor mainly focused on configuring the player. It allows you to change settings such as WalkSpeed, JumpPower, MaxSlopeAngle, and many other player properties. The Character editor is most useful for games that rely on player movement or specific player configurations.",
+        "movement": "WalkSpeed - determines how fast the player can walk.",
+        "movement2": "JumpPower - determines how high the player can jump.",
+        "movement3": "MaxSlopeAngle - determines the maximum angle the player can walk against.",
+        "humanoid": "MaxHealth - determines the maximum health of the humanoid.",
+        "humanoid2": "Healing Enabled - determines whether the player can heal.",
+        "humanoid3": "First Person Body - determines whether the player can see their body while in first person.",
+        "humanoid4": "Health Distance - determines how far away the player can see other players' health.",
+        "humanoid5": "Name Distance - determines how far away the player can see other players' names.",
+        "humanoid6": "Fly Enabled - determines whether flying is enabled.",
+        "humanoid7": "Hide Players - determines whether other players are hidden.",
+        "humanoid8": "Disable Emotes - determines whether emotes are disabled.",
+        "humanoid9": "Disable Swimming - determines whether swimming is disabled.",
+        "humanoid10": "Disable Respawning - determines whether respawning is disabled.",
+        "humanoid11": "Disable Player Collision - determines whether player collision is disabled.",
+        "humanoid12": "Respawn Time - determines how long the player must wait before respawning after dying.",
+        "sounds": "The Sound settings determine whether specific character sounds are enabled or disabled. For example, disabling the Running sound prevents the player from hearing their own running sounds.",
+        "img": 1,
+        "end": "Overall, the Character editor provides a wide variety of options for configuring the player. It can be used to increase WalkSpeed or JumpPower, disable emotes, turn off character sounds, and more. Disabling sounds also allows you to create your own running, swimming, or other character sound effects."
+    },
+
+    {
+        "id": "divide",
+        "name": "Divide",
+        "description": "The Divide block is a Logic block that performs division using two inputs. It divides the first input by the second input and outputs the result.",
+        "example": "Two Constants can be connected to the Divide block. If the first Constant is 24 and the second Constant is 6, the Divide block calculates 24 / 6 and outputs 4.",
+        "img": 1,
+        "end": "Overall, the Divide block is a simple but useful arithmetic block for performing calculations that require division."
+    },
+
+    {
+        "id": "cylinders",
+        "name": "Cylinders",
+        "description": "A cylinder is a circular 3D part. There are several variations of cylinders, including Hollow Cylinders, Half Cylinders, Half Hollow Cylinders, Quarter Cylinders, and Quarter Hollow Cylinders.",
+        "Cylinder": "A Cylinder is a circular 3D part.",
+        "Half Cylinder": "A Half Cylinder is half of a cylinder, forming a semicircular shape.",
+        "Half Hollow Cylinder": "A Half Hollow Cylinder is half of a cylinder with its inside hollow.",
+        "Hollow Cylinder": "A Hollow Cylinder is a cylinder with its inside empty.",
+        "Quarter Cylinder": "A Quarter Cylinder is one quarter of a cylinder.",
+        "Quarter Hollow Cylinder": "A Quarter Hollow Cylinder is one quarter of a cylinder with its inside hollow."
+    },
+
+    {
+        "id": "studioverse-day",
+        "name": "StudioVerse Day",
+        "description": "StudioVerse Day was a special event held on August 8th, celebrating the public release of StudioVerse. During this milestone, the game officially became available to everyone on Roblox and received an All Ages rating, allowing players of all ages to join the experience."
+    },
+
+    {
+        "id": "subspace-furry-incident",
+        "name": "The Subspace Furry Incident",
+        "description": "The Subspace Furry Incident was an event that took place on October 9, 2026, involving several StudioVerse users and a series of furry-themed artworks depicting Subspace. What began with a few drawings gradually escalated into a server-wide commotion.",
+        "History": "On Friday, October 9, 2026, two individuals known as Micah and Kevin became involved in the events that would eventually lead to the incident. Micah drew furry art depicting her friend, Subspace. Kevin later took inspiration from the artwork and created her own furry-themed drawing of Subspace.\n\nKevin subsequently went online in StudioVerse, where Subspace had joined alongside several friends, including Mooniemoon. During the gathering, Mooniemoon proposed a theory that Subspace was a furry, contributing to the growing tension surrounding the situation.\n\nGarlGoober also created furry art depicting Subspace, prompting further frustration and what was described as a minor 'crashout.'",
+        "Escalation": "Following these events, Kevin visited her own plot and constructed a 3D model based on Micah's furry artwork of Subspace. Micah was not in the game at the time. Kevin's 3D model intensified the situation, triggering widespread reactions throughout the server. Valx subsequently joined in, while other users began creating and sharing images related to the unfolding events.",
+        "Aftermath": "The accumulation of drawings, reactions, and the 3D model brought together a series of seemingly separate events into one larger controversy. This chain reaction ultimately became known as The Subspace Furry Incident."
+    },
+
+    {
+        "id": "most-liked-plots",
+        "name": "Most Liked Plots",
+        "description": "Most Liked Plots are the top 30 most-liked plots in StudioVerse, ranked by the number of likes they have received.",
+        "Location": "You can find the Most Liked Plots section by opening the **Load Plot** tab in the top-left corner of StudioVerse. A bar labeled **Most Liked**, represented by a trophy icon, will appear.",
+        "Example": "An example of a Most Liked Plot is a plot created by **YourDemise68**.",
+        "Statistics": "As of the time this page was written, every plot in the top 30 has over **250 likes**, and **16 out of the 30 plots** have over **500 likes**. These statistics may become outdated as plots receive more likes and the rankings change."
+    },
+
+    {
+        "id": "equals",
+        "name": "Equals",
+        "description": "The Equals part is a logic part that takes two input values of any type, except Player values, and determines whether those values are identical.",
+        "attributes": "The Equals part can be used as a loop by manually making the two values identical, or as a conditional part to check whether two values match. For example, it can output true if two parts have exactly the same position.",
+        "img": 1
+    },
+
+    {
+        "id": "clamp",
+        "name": "Clamp",
+        "description": "The Clamp block is a Logic block that keeps a number within a lower and an upper limit. If the number goes outside that range, Clamp pulls it back to the nearest limit. It is useful for things like keeping a player's health, speed, or a counter from going too low or too high.",
+        "Nodes": "The Clamp block has 3 inputs and 1 output.",
+        "Nodes 1": "- Value is the number you want to restrict (for example, a player's changing health or speed),\n- Min is the floor limit. If Value drops below this number, the output becomes Min,\n- Max is the ceiling limit. If Value goes above this number, the output becomes Max,\n- Output1 is the constrained number, always between Min and Max.",
+        "Logic": "Clamp checks the incoming Value against the two limits:\n- If Value is lower than Min, the output is Min.\n- If Value is higher than Max, the output is Max.\n- If Value is between Min and Max (or equal to either), the output is the same as Value.",
+        "example": "Connect three Constants to the Clamp block, with Min set to 0 and Max set to 100. If Value is 150, the output is 100 because it is above the ceiling. If Value is -20, the output is 0 because it is below the floor. If Value is 55, the output stays 55 because it is already inside the range.",
+        "end": "Overall, the Clamp block is a simple way to make sure a number never leaves a safe range. It is handy for health bars, speed limits, and any build where a value must stay between a minimum and a maximum.",
+        "credit": "Learn Logic/Zaroki"
+    },
+
+    {
+        "id": "logic-button",
+        "name": "Logic Button",
+        "description": "The Logic Button is a basic, single-purpose button in the Logic category. When a player clicks it, it sends a raw Boolean signal straight into your logic blocks. It is a simple way to let a player trigger a logic build, like turning something on, starting a counter, or firing a Random block.",
+        "Nodes": "The Logic Button has 1 output.",
+        "Nodes 1": "- Output1 is a Boolean. It sends a True (1) signal down the wire whenever the button is clicked.",
+        "attributes": "Text - the visual text label displayed directly on the button.",
+        "attributes2": "Duration - sets how long the signal stays active after the button is clicked. If it is set to 0, the button sends an instantaneous 1-tick pulse.",
+        "attributes3": "Color - changes the visual appearance and color of the button block.",
+        "attributes4": "Click Distance (Studs) - sets the maximum range, in studs, from which a player can click the button.",
+        "example": "Connect the Logic Button's output to a Screen. When a player clicks the button, the Screen shows true for as long as the Duration is set to. If Duration is 0, the true signal only lasts for a single tick, so it will flash by very quickly.",
+        "tip": "The Logic Button only responds to player clicks. It cannot be activated by logic wires, touching it, or moving physics parts. If you want a button that works with other systems, check out the (/item.html?id=button)[Button] Advanced Part.",
+        "end": "Overall, the Logic Button is the simplest way to turn a player's click into a Boolean signal. Use Duration to choose between a quick pulse and a signal that stays on for a set time.",
+        "credit": "Learn Logic/Zaroki"
+    },
+
+    {
+        "id": "subtract",
+        "name": "Subtract",
+        "description": "The Subtract block is a Logic block that takes two inputs, A and B, and subtracts B from A. For example, it can subtract 5 from 9 to return 4. It works with Numbers and also with spatial values like Vector3 and CFrame, which makes it useful for health systems, countdowns, and working out the distance between two positions.",
+        "Nodes": "The Subtract block has 2 inputs and 1 output.",
+        "Nodes 1": "- A is the number or value you start with,\n- B is the number or value that gets taken away from A,\n- Output1 is the result of A minus B.",
+        "example": "Connect two (/item.html?id=constant)[Constant] blocks to the Subtract block. If A is 9 and B is 5, the Subtract block returns 4 because 9 - 5 = 4. The same works with Vector3 values: each X, Y, and Z is subtracted separately, so (8, 10, 9) - (3, 3, 4) = (5, 7, 5).",
+        "tip": "Order matters. 9 - 5 is 4, but 5 - 9 is -4. If you need to add values together instead, use the (/item.html?id=add)[Add] block.",
+        "end": "Overall, the Subtract block is a simple arithmetic block for any build that needs to take one value away from another.",
+        "credit": "Learn Logic/Zaroki"
+    },
+
+    {
+        "id": "multiply",
+        "name": "Multiply",
+        "description": "The Multiply block is a Logic block that takes two inputs, A and B, and multiplies them together. For example, it can multiply 6 and 7 to return 42. It works with Numbers and also with spatial values like Vector3 and CFrame, which makes it useful for scaling values, calculating damage, and building upgrade or incremental systems.",
+        "Nodes": "The Multiply block has 2 inputs and 1 output.",
+        "Nodes 1": "- A is the first number or value,\n- B is the second number or value that A gets multiplied by,\n- Output1 is the result of A times B.",
+        "example": "Connect two (/item.html?id=constant)[Constant] blocks to the Multiply block. If A is 6 and B is 7, the Multiply block returns 42 because 6 x 7 = 42. Connect the output to a (/item.html?id=screen)[Screen] to see the result.",
+        "tip": "Multiplying by 2 doubles a value, and multiplying by 0.5 cuts it in half. To do the opposite of multiplying, use the (/item.html?id=divide)[Divide] block.",
+        "end": "Overall, the Multiply block is a simple arithmetic block for any build that needs to scale a value up or down.",
+        "credit": "Learn Logic/Zaroki"
+    },
+
+    {
+        "id": "not-equals",
+        "name": "Not Equals",
+        "description": "The Not Equals block is a Logic block that compares input A and input B. If the two values are different, it outputs True. It does the exact opposite of the (/item.html?id=equals)[Equals] block. Like Equals, it supports almost every wire type, including Numbers, Strings, Colors, and CFrames.",
+        "Nodes": "The Not Equals block has 2 inputs and 1 output.",
+        "Nodes 1": "- A is the first value to compare,\n- B is the second value to compare,\n- Output1 is a Boolean (yellow wire). It is True when A and B are different, and False when they are identical.",
+        "example": "Connect two (/item.html?id=constant)[Constant] blocks to the Not Equals block. If A is 5 and B is 3, the output is True because the numbers are different. If A is 4 and B is 4, the output is False because the numbers are identical. It also works with text: \"hello\" and \"world\" gives True.",
+        "tip": "Not Equals gives the same result as an (/item.html?id=equals)[Equals] block followed by a (/item.html?id=not)[NOT] gate, but in a single block.",
+        "end": "Overall, the Not Equals block is useful for checking whether two values have changed or do not match, such as detecting a wrong answer in a quiz or a part that has moved from its starting position.",
+        "credit": "Learn Logic/Zaroki"
+    },
+
+    {
+        "id": "4b-equals",
+        "name": "4b Equals",
+        "description": "The 4b Equals block (also called 4 Bit Equals, or EQUALS4) is a Logic block that compares four separate inputs, A, B, C, and D, at the same time. It only outputs True if all four inputs are completely identical. It works like the (/item.html?id=equals)[Equals] block, but for four values instead of two. It supports everything from Booleans and Numbers to CFrames and Strings.",
+        "Nodes": "The 4b Equals block has 4 inputs and 1 output.",
+        "Nodes 1": "- A is the first value to compare,\n- B is the second value to compare,\n- C is the third value to compare,\n- D is the fourth value to compare,\n- Output1 is a Boolean. It is True only if A, B, C, and D are all identical, and False if any one of them is different.",
+        "example": "Imagine a puzzle where a player must place four matching colored cubes on four pedestals to open a door. Route all four pedestals into the 4b Equals block. When all four colors are the same, the block outputs True and the door can open. If even one cube is the wrong color, the output stays False.",
+        "tip": "Without 4b Equals, you would need several (/item.html?id=equals)[Equals] blocks and an (/item.html?id=and)[AND] gate to check four values. This block does it in one step.",
+        "end": "Overall, the 4b Equals block is perfect for complex puzzles and any build that needs to check whether four values all match.",
+        "credit": "Learn Logic/Zaroki"
+    },
+
+    {
+        "id": "greater-than",
+        "name": "Greater Than",
+        "description": "The Greater Than block (>) is a Logic block that compares two Numbers, A and B, to see which one is larger. It outputs True if A is strictly larger than B. It is useful for checking things like whether a player's score is high enough, whether a timer has passed a limit, or whether a player is above a certain height.",
+        "Nodes": "The Greater Than block has 2 inputs and 1 output.",
+        "Nodes 1": "- A is the first number to compare,\n- B is the second number to compare,\n- Output1 is a Boolean. It is True if A is strictly larger than B, and False otherwise.",
+        "example": "Connect two (/item.html?id=constant)[Constant] blocks to the Greater Than block. If A is 10 and B is 5, the output is True because 10 is larger than 5. If A is 5 and B is 10, the output is False. If A is 7 and B is 7, the output is also False, because A is not strictly larger than B.",
+        "tip": "Greater Than is the opposite direction of the (/item.html?id=less-than)[Less Than] block. If you want to check that two values are exactly the same, use the (/item.html?id=equals)[Equals] block instead.",
+        "end": "Overall, the Greater Than block is a simple way to check whether one number is bigger than another, such as for score goals, timers, and height checks.",
+        "credit": "Learn Logic/Zaroki"
+    },
+
+    {
+        "id": "less-than",
+        "name": "Less Than",
+        "description": "The Less Than block (<) is a Logic block that compares two Numbers, A and B, to see which one is smaller. It outputs True if A is strictly smaller than B. It is useful for checking things like whether a player's health is low, whether a timer has not run out yet, or whether a player is below a certain height.",
+        "Nodes": "The Less Than block has 2 inputs and 1 output.",
+        "Nodes 1": "- A is the first number to compare,\n- B is the second number to compare,\n- Output1 is a Boolean. It is True if A is strictly smaller than B, and False otherwise.",
+        "example": "Connect two (/item.html?id=constant)[Constant] blocks to the Less Than block. If A is 3 and B is 8, the output is True because 3 is smaller than 8. If A is 8 and B is 3, the output is False. If A is 6 and B is 6, the output is also False, because A is not strictly smaller than B.",
+        "tip": "Less Than is the opposite direction of the (/item.html?id=greater-than)[Greater Than] block. If you want to check that two values are exactly the same, use the (/item.html?id=equals)[Equals] block instead.",
+        "end": "Overall, the Less Than block is a simple way to check whether one number is smaller than another, such as for low health warnings, countdowns, and height checks.",
+        "credit": "Learn Logic/Zaroki"
+    },
+
+    {
+        "id": "impulse-timer",
+        "name": "Impulse Timer",
+        "description": "The Impulse Timer is a Logic block that creates a repeating on/off signal loop. It is useful for clocks, blinking lights, and traps. Once it is turned on, it keeps sending a True pulse over and over, with a set delay between each pulse, until it is turned off.",
+        "Nodes": "The Impulse Timer has 3 inputs and 1 output.",
+        "Nodes 1": "- State is a Boolean that turns the timer loop on or off,\n- Pulse every is a Number. It sets the delay, in seconds, between each pulse,\n- Time pulse is a Number. It sets how long the signal stays True during a pulse,\n- Output1 is a Boolean. It sends out the repeating signal.",
+        "Logic": "When State is true, the Impulse Timer starts its loop. Every time the Pulse every delay passes, the output turns True and stays True for the length of Time pulse. Then it turns False again and waits for the next pulse. When State is false, the loop stops.",
+        "example": "Set State to true, Pulse every to 2, and Time pulse to 0.5. The output turns True for half a second, then False, and repeats every 2 seconds. Connect the output to a (/item.html?id=lamp)[Lamp] and it will blink on and off. Connect it to a (/item.html?id=count)[Count] block's Step input and it will count the pulses.",
+        "tip": "If you only need to wait before sending a single value, use the (/item.html?id=delay)[Delay] block instead. The Impulse Timer is for signals that need to repeat.",
+        "end": "Overall, the Impulse Timer is the easiest way to make a repeating signal, such as a blinking light, a clock, or a trap that fires on a loop.",
+        "credit": "Learn Logic/Zaroki"
+    },
+
+    {
+        "id": "negative",
+        "name": "Negative",
+        "description": "The Negative block (NEG) is a Logic block that takes a Number and flips its mathematical sign. For example, 5 becomes -5, and -10 becomes 10.",
+        "Nodes": "The Negative block has 1 input and 1 output.",
+        "Nodes 1": "- Value is the number you want to flip,\n- Output1 is the same number with its sign reversed.",
+        "example": "Connect a (/item.html?id=constant)[Constant] set to 5 to the Negative block and the output is -5. Connect a Constant set to -10 and the output is 10.",
+        "tip": "A good use case is reversing movement. If a platform is moving at a speed of 20, passing that speed through a Negative block will instantly make it move backward at -20. To subtract two values instead of flipping one, use the (/item.html?id=subtract)[Subtract] block.",
+        "end": "Overall, the Negative block is a quick way to reverse a number, which is handy for movement, direction, and any build that needs to go the opposite way.",
+        "credit": "Learn Logic/Zaroki"
+    },
+
+    {
+        "id": "power",
+        "name": "Power",
+        "description": "The Power block is a Logic block that takes a base Number (A) and raises it to the Power input. This is called an exponent. For example, if A is 3 and Power is 2, it calculates 3 to the power of 2 and outputs 9.",
+        "Nodes": "The Power block has 2 inputs and 1 output.",
+        "Nodes 1": "- A is the base number,\n- Power is the exponent that A is raised to,\n- Output1 is the result of A raised to the Power.",
+        "example": "Connect two (/item.html?id=constant)[Constant] blocks to the Power block. If A is 3 and Power is 2, the output is 9 because 3 x 3 = 9. If A is 2 and Power is 3, the output is 8 because 2 x 2 x 2 = 8.",
+        "tip": "A good use case is exponential scaling, like making each level in an RPG require drastically more XP than the last. For plain multiplication, use the (/item.html?id=multiply)[Multiply] block.",
+        "end": "Overall, the Power block is useful for any build where numbers need to grow very quickly, such as level systems and upgrade costs.",
+        "credit": "Learn Logic/Zaroki"
+    },
+
+    {
+        "id": "math",
+        "name": "Math",
+        "description": "The Math block is a Logic block known as the Multi Variable Calculator. It accepts up to three distinct Number inputs (Value, Value 2, and Value 3). This lets you combine multiple variables into a single block's equation, without having to string together five different (/item.html?id=add)[Add] and (/item.html?id=multiply)[Multiply] blocks.",
+        "Nodes": "The Math block has 3 inputs and 1 output.",
+        "Nodes 1": "- Value is the first number,\n- Value 2 is the second number,\n- Value 3 is the third number,\n- Output1 is the result of the equation.",
+        "example": "A complex damage formula like (Base Damage + Weapon Stat) * Critical Multiplier needs three numbers. Instead of chaining several blocks together, you can send all three into one Math block.",
+        "end": "Overall, the Math block keeps your wiring clean by replacing a long chain of simple math blocks with one block.",
+        "credit": "Learn Logic/Zaroki"
+    },
+
+    {
+        "id": "to-string",
+        "name": "To String",
+        "description": "The To String block is a Logic block that converts any wire type into a purple String output. This lets you display data as text. It is part of the Text Converter group, together with the (/item.html?id=to-number)[To Number] block.",
+        "Nodes": "The To String block has 1 input and 1 output.",
+        "Nodes 1": "- Value is the value you want to convert. It can be any wire type,\n- Output1 is a String (purple wire) containing the value as text.",
+        "example": "Connect a (/item.html?id=count)[Count] block to the To String block, then connect the To String output to a (/item.html?id=screen)[Screen]. The number from Count is turned into text, so it can be shown or used anywhere that expects a String.",
+        "end": "Overall, the To String block is the easy way to turn numbers, Booleans, and other values into text.",
+        "credit": "Learn Logic/Zaroki"
+    },
+
+    {
+        "id": "to-number",
+        "name": "To Number",
+        "description": "The To Number block is a Logic block that accepts any wire type (Value) and a numeric True Value input, outputting a Number or Boolean signal. It is part of the Text Converter group, together with the (/item.html?id=to-string)[To String] block.",
+        "Nodes": "The To Number block has 2 inputs and 1 output.",
+        "Nodes 1": "- Value is the value you want to convert. It can be any wire type,\n- True Value is a Number input,\n- Output1 is a Number or Boolean signal.",
+        "tip": "If you only need to turn a number into a True or False signal, the (/item.html?id=num-to-bool)[Num To Bool] block does that directly.",
+        "end": "Overall, the To Number block is used when a value from one wire type needs to become a number.",
+        "credit": "Learn Logic/Zaroki"
+    },
+
+    {
+        "id": "num-to-bool",
+        "name": "Num To Bool",
+        "description": "The Num To Bool block (To Boolean) is a Logic block that converts a Number into a Boolean signal. Any number above 0 becomes a True (On) signal, and 0 becomes a False (Off) signal.",
+        "Nodes": "The Num To Bool block has 1 input and 1 output.",
+        "Nodes 1": "- Value is the number you want to convert,\n- Output1 is a Boolean. It is True if the number is above 0, and False if it is 0.",
+        "example": "Connect a (/item.html?id=constant)[Constant] set to 5 to the Num To Bool block and the output is True. Set the Constant to 0 and the output is False.",
+        "tip": "This is useful when a number needs to turn something on or off, like using a score or a counter to open a door.",
+        "end": "Overall, the Num To Bool block is the bridge between number signals and on/off signals.",
+        "credit": "Learn Logic/Zaroki"
+    },
+
+    {
+        "id": "num-converter",
+        "name": "Num Converter",
+        "description": "The Num Converter is a Logic block that shortens big inputs by turning your value into thousands (K) or millions (m). This way you don't have to type out long strings of zeros.",
+        "Nodes": "The Num Converter block has 1 input and 1 output.",
+        "Nodes 1": "- Value is the big number you want to shorten,\n- Output1 is the shortened version of the number.",
+        "example": "A number like 2,000,000 can be shown in its short form with an m instead of six zeros. Connect the output to a (/item.html?id=screen)[Screen] to show it to players.",
+        "tip": "This is great for incremental games and leaderboards where numbers get very large.",
+        "end": "Overall, the Num Converter keeps large numbers short and easy to read.",
+        "credit": "Learn Logic/Zaroki"
+    },
+
+    {
+        "id": "sin",
+        "name": "Sin",
+        "description": "The Sin block (Sine) is known as The Wave Maker. It takes a constantly increasing number, like a timer, and turns it into a smooth, repeating wave that oscillates between -1 and 1.",
+        "Nodes": "The Sin block has 1 input and 1 output.",
+        "Nodes 1": "- Value is the number going into the wave, usually a timer that keeps increasing,\n- Output1 is the wave value, always between -1 and 1.",
+        "example": "If you wire a timer into a Sin block and output the result to an object's Y-axis (Up/Down) position, the object will smoothly hover up and down forever.",
+        "tip": "Sin works great together with the (/item.html?id=cos)[Cos] block. Use both on the same timing input to make circular movement.",
+        "end": "Overall, the Sin block is the easiest way to create smooth, repeating motion like hovering, floating, and pulsing.",
+        "credit": "Learn Logic/Zaroki"
+    },
+
+    {
+        "id": "cos",
+        "name": "Cos",
+        "description": "The Cos block (Cosine) is known as The Circle Maker. It does the exact same thing as the (/item.html?id=sin)[Sin] block, but its wave is shifted in timing (a phase shift).",
+        "Nodes": "The Cos block has 1 input and 1 output.",
+        "Nodes 1": "- Value is the number going into the wave, usually a timer that keeps increasing,\n- Output1 is the wave value, always between -1 and 1.",
+        "example": "If you assign Sin to an object's X-axis and Cos to its Z-axis using the same timing input, they combine to move the object in a perfect circle.",
+        "tip": "This is how you create rotating planets, spinning laser traps, or orbital pets.",
+        "end": "Overall, the Cos block is the partner of Sin. Together they make circular and orbiting movement possible.",
+        "credit": "Learn Logic/Zaroki"
+    },
+
+    {
+        "id": "tan",
+        "name": "Tan",
+        "description": "The Tan block (Tangent) is known as The Angle Finder. Tangent compares height to distance (Opposite / Adjacent). Instead of a smooth wave like (/item.html?id=sin)[Sin] and (/item.html?id=cos)[Cos], its value shoots off rapidly to infinity at 90 degrees.",
+        "Nodes": "The Tan block has 1 input and 1 output.",
+        "Nodes 1": "- Value is the angle going into the block,\n- Output1 is the tangent of that angle.",
+        "Logic": "To calculate an actual angle from positions, games use Arctangent (ATAN / ATAN2), which is the inverse of Tangent.",
+        "example": "A common use case is calculating rotation so an object continuously looks at another object. If a security camera needs to track a player's position, ATAN math calculates the exact rotation angle needed to point toward the target.",
+        "end": "Overall, the Tan block is used for angle math, like making turrets and cameras aim at a target.",
+        "credit": "Learn Logic/Zaroki"
+    },
+
+    {
+        "id": "proximity-sensor",
+        "name": "Proximity Sensor",
+        "description": "The Proximity Sensor is a Logic block that creates a 360-degree detection zone around itself, measuring the distance to targets between a minimum radius (Min) and a maximum radius (Max). It is useful for automatic doors, ambient music, and finding where a player is.",
+        "attributes": "Min - the minimum radius of the detection zone.",
+        "attributes2": "Max - the maximum radius of the detection zone.",
+        "attributes3": "Ignore Others - when enabled, it forces the sensor to detect only the local player.",
+        "attributes4": "Ignore NPC - when enabled, the sensor ignores non-player characters.",
+        "example": "Opening automatic doors when a player walks close, triggering ambient music in a room, or detecting how close a player is to an objective. You can also use it to get a player's exact coordinates. For example, wire the sensor's CFrame output to a (/item.html?id=cframe-splitter)[CFrame Splitter] to get the player's position.",
+        "tip": "The (/item.html?id=actuator)[Actuator] tutorial uses a Proximity Sensor to make a part follow a player.",
+        "end": "Overall, the Proximity Sensor is the main block for detecting when a player is nearby.",
+        "credit": "Learn Logic/Zaroki"
+    },
+
+    {
+        "id": "laser-pointer",
+        "name": "Laser Pointer",
+        "description": "The Laser Pointer is a Logic block that functions like an invisible tripwire, detecting targets that cross a straight beam emitted in the direction of its red arrow.",
+        "attributes": "Degrees - changes the angle and direction the beam shoots, rather than altering its thickness.",
+        "attributes2": "Ignore Objects - allows the beam to pass through physical parts to detect targets behind obstacles.",
+        "example": "Use cases include security camera vision cones, straight line laser tripwires, spotlight detection, or measuring the forward distance to an obstacle ahead.",
+        "tip": "If you need a detection zone that covers all directions around the block, use the (/item.html?id=proximity-sensor)[Proximity Sensor] instead.",
+        "end": "Overall, the Laser Pointer is a straight line detector, perfect for tripwires and forward distance checks.",
+        "credit": "Learn Logic/Zaroki"
+    },
+
+    {
+        "id": "key-sensor",
+        "name": "Key Sensor",
+        "description": "The Key Sensor is a Logic block that detects player keybind inputs (keyboard keys or controller buttons) and outputs a Boolean signal (True / False).",
+        "Nodes": "The Key Sensor has 1 output.",
+        "Nodes 1": "- Output1 is a Boolean. It is True or False depending on the Trigger Type and whether the key is pressed.",
+        "modes": "Press - sends a single 1-tick pulse the moment the key is hit.",
+        "modes2": "Hold - outputs True continuously for as long as the key is held down.",
+        "modes3": "Toggle - switches the output state between True and False each time the key is pressed.",
+        "attributes": "Key - lets you choose the exact keybind (for example, 'E', 'Space', or 'ButtonA').",
+        "attributes2": "Game Processed - controls whether the sensor stays active or ignores keypresses made while typing in chat or navigating menus.",
+        "example": "Use cases include custom player controls, hold-to-interact mechanics, sprint toggles, and keybind activated abilities.",
+        "end": "Overall, the Key Sensor lets your builds react to the keys players press.",
+        "credit": "Learn Logic/Zaroki"
+    },
+
+    {
+        "id": "demux-2x1",
+        "name": "DEMUX 2x1",
+        "description": "The DEMUX 2:1 is a Logic block and the exact inverse of a (/item.html?id=mux-2x1)[MUX 2x1]. It takes a single incoming data input and routes it outward to one specific output channel, while leaving unused channels inactive.",
+        "Nodes": "The DEMUX 2x1 has 2 inputs and 2 outputs.",
+        "Nodes 1": "- Input is the data you want to route,\n- Select chooses which output the data goes to,\n- Output 0 receives the data when Select is 0 (False),\n- Output 1 receives the data when Select is 1 (True).",
+        "example": "Directing player input to either walk controls or driving controls.",
+        "tip": "Select Ports only accept Number and Boolean signals to calculate the channel selection.",
+        "end": "Overall, the DEMUX 2:1 sends one signal to one of two places. Use the (/item.html?id=demux-4x2)[DEMUX 4x2] if you need four places.",
+        "credit": "Learn Logic/Zaroki"
+    },
+
+    {
+        "id": "demux-4x2",
+        "name": "DEMUX 4x2",
+        "description": "The DEMUX 4:2 is a Logic block and the exact inverse of a (/item.html?id=mux-4x2)[MUX 4x2]. It directs the incoming signal to a specific output channel chosen by the Select input, while leaving the other channels inactive.",
+        "Nodes": "The DEMUX 4x2 has 4 output channels.",
+        "Nodes 1": "- Input is the data you want to route,\n- Select chooses which of the 4 output channels receives the data.",
+        "example": "Routing power or coordinate data to 4 different thrusters, or to display screens sequentially.",
+        "tip": "Select Ports only accept Number and Boolean signals to calculate the channel selection. For only two outputs, use the (/item.html?id=demux-2x1)[DEMUX 2x1].",
+        "end": "Overall, the DEMUX 4:2 sends one signal to one of four places.",
+        "credit": "Learn Logic/Zaroki"
+    },
+
+    {
+        "id": "vector3-to",
+        "name": "Vector3 To",
+        "description": "The Vector3 To block (VEC3 TO) is a Logic block that performs vector math operations using Vector3 inputs and scalar numbers. It works alongside the (/item.html?id=vector3-combiner)[Vector3 Combiner] and (/item.html?id=vector3-splitter)[Vector3 Splitter].",
+        "modes": "Magnitude - calculates distance or velocity (speed).",
+        "modes2": "Unit - normalizes a vector to a length of 1 for pure direction.",
+        "modes3": "Dot / Cross products - standard vector math operations.",
+        "modes4": "Lerp - smoothly interpolates between two positions.",
+        "modes5": "Rounding math - Floor, Ceil, Absolute, and Sign.",
+        "example": "Use Magnitude to find how far apart two positions are, or Lerp to slide something smoothly from one position to another.",
+        "end": "Overall, the Vector3 To block is the toolbox for distance, direction, and smooth movement math with Vector3 values.",
+        "credit": "Learn Logic/Zaroki"
+    },
+
+    {
+        "id": "cframe-combiner",
+        "name": "CFrame Combiner",
+        "description": "The CFrame Combiner (CFRAME COMB) is a Logic block that merges a Position (Vector3) and a Rotation (Vector3) into a single CFrame output, holding both 3D location and spatial rotation.",
+        "Nodes": "The CFrame Combiner has 2 inputs and 1 output.",
+        "Nodes 1": "- Position is a Vector3 for the 3D location,\n- Rotation is a Vector3 for the spatial rotation,\n- Output1 is the combined CFrame.",
+        "tip": "The (/item.html?id=cframe-splitter)[CFrame Splitter] does the opposite and unpacks a CFrame back into Position and Rotation. To build the Vector3 values first, use the (/item.html?id=vector3-combiner)[Vector3 Combiner].",
+        "end": "Overall, the CFrame Combiner packs a position and rotation into one value, ready for blocks like the (/item.html?id=actuator)[Actuator].",
+        "credit": "Learn Logic/Zaroki"
+    },
+
+    {
+        "id": "cframe-from",
+        "name": "CFrame From",
+        "description": "The CFrame From block (CFRAME FROM) is a Logic block that constructs a CFrame using either Vector3s or raw X, Y, Z numbers, depending on the selected mode.",
+        "modes": "EulerAnglesXYZ / EulerAnglesYXZ - builds a rotation from angles.",
+        "modes2": "LookAt - generates a CFrame positioned at one point while facing toward another.",
+        "example": "LookAt is essential for turrets, homing missiles, and camera tracking, since the result always faces the target.",
+        "tip": "If you already have a Position and a Rotation, the (/item.html?id=cframe-combiner)[CFrame Combiner] is simpler.",
+        "end": "Overall, the CFrame From block builds CFrames in different ways, and is the key block for anything that needs to aim at something.",
+        "credit": "Learn Logic/Zaroki"
+    },
+
+    {
+        "id": "cframe-to",
+        "name": "CFrame To",
+        "description": "The CFrame To block (CFRAME TO) is a Logic block that transforms or extracts direction vectors, positions, and relative spaces from an incoming CFrame.",
+        "Directional Vectors": "Extracts directions from the CFrame:\n- LookVector is the forward direction,\n- UpVector is the top direction,\n- RightVector is the right side direction, relative to orientation.",
+        "Space Conversions": "PointToObjectSpace and PointToWorldSpace translate coordinates between global world positions and local object coordinates.",
+        "example": "Use LookVector to find which way an object is facing, so you can push something forward in that direction.",
+        "tip": "To get just the Position or Orientation of a CFrame, the (/item.html?id=cframe-splitter)[CFrame Splitter] is easier.",
+        "end": "Overall, the CFrame To block is used when you need directions or need to convert between world and object positions.",
+        "credit": "Learn Logic/Zaroki"
+    },
+
+    {
+        "id": "buffer",
+        "name": "Buffer",
+        "description": "The Buffer block is a Logic block that passes any signal or data straight to its output unchanged. Whatever value goes in is exactly what comes out. It accepts any wire type, including Boolean, Number, Color3, Vector3, String, and CFrame.",
+        "Nodes": "The Buffer block has 1 input and 1 output.",
+        "Nodes 1": "- Value is the signal or data you want to pass through. It accepts any wire type (Boolean, Number, Color3, Vector3, String, CFrame),\n- Output1 sends out the exact same value it receives.",
+        "example": "Connect a (/item.html?id=constant)[Constant] set to 25 to the Buffer block, then connect the Buffer output to a (/item.html?id=screen)[Screen]. The Screen shows 25, exactly as it was sent in.",
+        "tip": "Since Buffer does not change the value, it is mostly used to keep wiring tidy, for example to split one long wire into shorter ones or to give a signal a single clean connection point.",
+        "end": "Overall, the Buffer block is the simplest logic block. It copies its input to its output without changing it."
+    },
+
+    {
+        "id": "switch",
+        "name": "Switch",
+        "description": "The Switch is a Logic block that flips between true and false when a player clicks it. It keeps its state until it is clicked again, which makes it useful for turning things on and off, like lights, doors, or machines.",
+        "Nodes": "The Switch block has 1 node.",
+        "Nodes 1": "- State is a Boolean. It is the current state of the Switch, either true or false.",
+        "attributes": "State - a Boolean that shows which state the Switch is currently in, true or false. You can click the Switch to change its state.",
+        "attributes2": "Click Distance (Studs) - a Number that sets the maximum range, in studs, from which a player can click the Switch.",
+        "example": "Connect the Switch to a (/item.html?id=screen)[Screen]. Click the Switch once and the Screen shows true. Click it again and the Screen shows false.",
+        "tip": "The Switch stays on or off after you click it. If you want a button that only sends a short signal while it is pressed, use the (/item.html?id=logic-button)[Logic Button] instead.",
+        "end": "Overall, the Switch is the easiest way to let a player turn a logic build on and off by clicking."
+    },
+
+        {
+        "id": "string",
+        "name": "String",
+        "description": "The String block is a Logic block that takes values, changes them using a chosen text operation, and outputs the result as a String (text). The operation is picked with its Type setting. It is useful for building messages, formatting text, and cleaning up values before they are shown on a (/item.html?id=screen)[Screen].",
+        "Nodes": "The String block has 3 inputs and 1 output.",
+        "Nodes 1": "- Input 1, Input 2, and Input 3 are type Any. This means each input accepts any wire type, such as a Number, String, Boolean, Vector3, Color3, or CFrame,\n- Output is a String containing the result of the selected Type.",
+        "Nodes 2": "Because the inputs accept Any type, you do not need to convert a value first. For example, you can send a Number straight into the String block without using a (/item.html?id=to-string)[To String] block.",
+        "attributes": "Type - chooses which text operation the block performs. The available types are explained below.",
+        "modes": "Uppercase - changes all letters to capital letters. \"hello\" becomes \"HELLO\".",
+        "modes2": "Lowercase / Lower - changes all letters to small letters. \"HELLO\" becomes \"hello\".",
+        "modes3": "Char - converts a number into the character it represents (a character code). For example, 65 becomes \"A\".",
+        "modes4": "Concatenate - joins the inputs together into one longer string. \"Hello\" and \"World\" become \"HelloWorld\".",
+        "modes5": "Gsub - finds a piece of text and replaces it with something else (find and replace). For example, replacing every \"a\" in \"banana\" with \"o\" gives \"bonono\".",
+        "modes6": "Len - gives the length of the text, which is how many characters it has. \"Hello\" has a length of 5.",
+        "modes7": "Rep - repeats the text a number of times. Repeating \"ha\" 3 times gives \"hahaha\".",
+        "modes8": "Reverse - flips the text backwards. \"abc\" becomes \"cba\".",
+        "modes9": "Sub - takes out a smaller part of the text, called a substring, between a start and an end position. For example, taking characters 1 to 3 of \"Hello\" gives \"Hel\".",
+        "example": "Set Type to Concatenate and send in the text \"Score: \" and a Number. Since the inputs accept any type, the output becomes a single piece of text like \"Score: 10\", which you can send to a (/item.html?id=screen)[Screen].",
+        "tip": "If you only need to turn a value into text without changing it, use the (/item.html?id=to-string)[To String] block instead.",
+        "end": "Overall, the String block is a toolbox for working with text, from changing capital letters to joining, repeating, and searching text."
+    },
+
+    {
+        "id": "equals-greater",
+        "name": "Equals greater",
+        "description": "The Equals greater block (>=) is a Logic block that compares two Numbers, A and B. It outputs True if A is greater than B or equal to B. It works like the (/item.html?id=greater-than)[Greater Than] block, but it also counts it as True when the two numbers are the same.",
+        "Nodes": "The Equals greater block has 2 inputs and 1 output.",
+        "Nodes 1": "- A is the first number to compare,\n- B is the second number to compare,\n- Output1 is a Boolean. It is True if A is greater than or equal to B, and False if A is smaller than B.",
+        "example": "Connect two (/item.html?id=constant)[Constant] blocks to the Equals greater block. If A is 10 and B is 5, the output is True. If A is 7 and B is 7, the output is also True, because the numbers are equal. If A is 3 and B is 8, the output is False.",
+        "tip": "The only difference from Greater Than is what happens when A and B are the same. Greater Than gives False for 7 and 7, while Equals greater gives True. For the smaller-than version, use the (/item.html?id=equals-less)[Equals less] block.",
+        "end": "Overall, the Equals greater block is perfect for checks like \"has the player reached at least 100 points?\", where reaching the exact number should also count."
+    },
+
+    {
+        "id": "equals-less",
+        "name": "Equals less",
+        "description": "The Equals less block (<=) is a Logic block that compares two Numbers, A and B. It outputs True if A is smaller than B or equal to B. It works like the (/item.html?id=less-than)[Less Than] block, but it also counts it as True when the two numbers are the same.",
+        "Nodes": "The Equals less block has 2 inputs and 1 output.",
+        "Nodes 1": "- A is the first number to compare,\n- B is the second number to compare,\n- Output1 is a Boolean. It is True if A is smaller than or equal to B, and False if A is larger than B.",
+        "example": "Connect two (/item.html?id=constant)[Constant] blocks to the Equals less block. If A is 3 and B is 8, the output is True. If A is 6 and B is 6, the output is also True, because the numbers are equal. If A is 10 and B is 5, the output is False.",
+        "tip": "The only difference from Less Than is what happens when A and B are the same. Less Than gives False for 6 and 6, while Equals less gives True. For the greater-than version, use the (/item.html?id=equals-greater)[Equals greater] block.",
+        "end": "Overall, the Equals less block is perfect for checks like \"is the player's health 20 or lower?\", where reaching the exact number should also count."
+    },
+
+    {
+        "id": "delta-time",
+        "name": "Delta time",
+        "description": "The Delta time block is a Logic block that gives you Roblox's delta time. Delta time is the amount of time, in seconds, that passed between one frame and the next. At 60 FPS it is about 0.0167 seconds, and at 30 FPS it is about 0.033 seconds. It is useful when you want something to move or change at the same speed on every device, no matter how fast the game is running.",
+        "Nodes": "The Delta time block has 1 input and 1 output.",
+        "Nodes 1": "- State is a Boolean or Number input,\n- Output1 is a Boolean or Number output.",
+        "attributes": "State - a Boolean that controls the block.",
+        "example": "To move a part at a steady speed on any device, multiply your speed by the delta time using a (/item.html?id=multiply)[Multiply] block, then add the result to the part's position every frame. A faster computer gets smaller steps more often, a slower one gets bigger steps less often, and the part ends up moving at the same speed.",
+        "tip": "Because it depends on the frame rate, delta time changes constantly. It is very different from a fixed number set in a (/item.html?id=constant)[Constant] block.",
+        "end": "Overall, the Delta time block is the key to smooth, frame-rate independent movement and timing."
+    }
+]
