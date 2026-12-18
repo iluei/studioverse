@@ -36,5 +36,14 @@
     "category": "Game",
     "username": ["coworealyes"],
     "body": "## Additions\n- Added the **Code Editor**.\n  - You can now write code without leaving the game or using a different website.\n- Added syntax coloring to buffers.\n\n## Fixes & Improvements\n- Fixed the Get block's camera position updating.\n  - It now returns the position of your camera within your plot.\n- Updated the Luau block's model and renamed it to **LuaSv**.\n\n![LuaSv Block](https://media.discordapp.net/attachments/1522499850250354780/1567967712737493053/Screenshot_2026-11-05_214221.png?ex=6aeec3fa&is=6aed727a&hm=be062348ac838fb14adccb03d4b223cfd3f24f16cdcf707d0536f48272f681f8&=&format=webp&quality=lossless&width=512&height=444)\n\n## Major Changes\n- LuaSv now saves its code in a **StringValue**, which is expected to resolve previous saving issues."
+  },
+
+  {
+    "date": "2026-12-06",
+    "version": "v12125",
+    "title": "Marketplace Update",
+    "category": "Game",
+    "username": ["bluddsv"],
+    "body": "## Additions\n- Introduced **SV Coins**, a brand-new in-game currency!\n- Added the **Marketplace**, where players can buy and sell community-created content, including **Presets, Gate Skins, Codes, and more**.\n- **SV Coins** can be earned through **Featured Plots** and **Daily Rewards**.\n- **Custom Gate Skins** are now available and can be purchased using SV Coins.\n- **NPCs are back!**\n- Added the **Emote Trigger** and other new logic features.\n- And much more!"
   }
 ]
