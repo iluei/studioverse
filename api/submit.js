@@ -26,7 +26,7 @@ export default async function handler(req, res) {
 
   await fetch(process.env.DISCORD_WEBHOOK_URL, {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ allowed_mentions: { parse: [] }, content: `**${before.entry ? 'Edit' : 'New page'}: ${id}** by ${s.name} (ID ${s.id})\nhttps://github.com/iluei/svwiki-submissions/blob/HEAD/${file}` })
+    body: JSON.stringify({ allowed_mentions: { parse: [] }, content: `**${before.entry ? 'Edit' : 'New page'}: ${id}** by ${s.name} (ID ${s.id})\n${SITE}/review.html?file=${file.slice('pending/'.length)}` })
   }).catch(() => {});
   res.json({ ok: true });
 }

@@ -34,5 +34,5 @@
 .ed:has(#app[hidden]) { justify-content: center; align-items: center; text-align: center; }
 .ed:has(#app[hidden]) .btn { align-self: center; font-size: .75rem; padding: 16px 22px; }
 #rules { max-width: 46ch; }
-
-/* sorry this was rushed it was in new years i wante to see the cool fireworks :( */
+.shot { width: 100%; height: 70vh; border: 2px solid var(--subtlebordercolor); }
+#actions input { flex: 1; }

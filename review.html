@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+
+    <title>StudioVerse Wiki — Review</title>
+    <link rel="icon" href="assets/favicon.ico">
+
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/item.css">
+    <link rel="stylesheet" href="css/editor.css">
+</head>
+
+<body>
+  
+    <header>
+        <img src="assets/studioviwrse.png" class="studioverse-logo">
+
+        <nav class="head-nav">
+            <a href="index.html" class="head-nav-home">
+                <span class="head-nav-symbol"><span class="head-nav-icon" aria-hidden="true"></span></span>HOME
+            </a>
+            <a href="wiki.html" class="head-nav-wiki active">WIKI</a>
+            <a href="tutorials.html" class="head-nav-tutorials">TUTORIALS</a>
+            <a href="updates.html" class="head-nav-updates">UPDATES</a>
+            <a href="community.html" class="head-nav-community">COMMUNITY</a>
+        </nav>
+    </header>
+
+    <main class="ed">
+        <a href="editor.html">← Editor</a>
+        <h1>REVIEW</h1>
+        <p id="status">Loading…</p>
+
+        <div id="list" class="row"></div>
+
+        <p id="meta"></p>
+        <div id="app" hidden>
+            <div>
+                <h3>Live now</h3>
+                <iframe id="before" class="shot" title="Current page"></iframe>
+            </div>
+            <div>
+                <h3>Submitted</h3>
+                <iframe id="after" class="shot" title="Submitted page"></iframe>
+            </div>
+        </div>
+
+        <div id="actions" class="row" hidden>
+            <input id="reason" placeholder="Reason, if rejecting">
+            <button id="approve" class="btn">Approve</button>
+            <button id="reject">Reject</button>
+        </div>
+    </main>
+
+   
+    <footer>
+        <img src="assets/studioviwrse.png" class="studioverse-logo-footer">
+    </footer>
+
+    <script src="js/review.js"></script>
+</body>
+
+</html>
