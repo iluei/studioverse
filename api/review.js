@@ -13,10 +13,48 @@ const readData = async (name, ref) => {
   const raw = await gh('studioverse', `/contents/data/${name}.json${ref ? `?ref=${ref}` : ''}`, { raw: true });
   return { raw, list: JSON.parse(raw) };
 };
-const write = ({ raw, list }) => {
-  const text = JSON.stringify(list, null, raw.match(/\n([ \t]+)/)?.[1] || 2);
-  return raw.includes('\r\n') ? text.replace(/\n/g, '\r\n') : text;
+// start and end of every entry in the file, so only the edited one gets rewritten
+const spans = raw => {
+  const found = [];
+  let depth = 0, start = 0, quoted = false;
+  for (let i = 0; i < raw.length; i++) {
+    const c = raw[i];
+    if (quoted) { if (c === '\\') i++; else if (c === '"') quoted = false; }
+    else if (c === '"') quoted = true;
+    else if (c === '{') { if (!depth++) start = i; }
+    else if (c === '}' && !--depth) found.push([start, i + 1]);
+  }
+  return found;
 };
+export const upsert = (raw, item, oneLine) => {
+  const eol = raw.includes('\r\n') ? '\r\n' : '\n';
+  const text = oneLine
+    ? `{ ${Object.entries(item).map(([k, v]) => `${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(', ')} }`
+    : JSON.stringify(item, null, 4).split('\n').join(`${eol}    `);
+  const all = spans(raw);
+  const hit = all.find(([a, b]) => JSON.parse(raw.slice(a, b)).id === item.id);
+  const out = hit
+    ? raw.slice(0, hit[0]) + text + raw.slice(hit[1])
+    : raw.slice(0, all.at(-1)[1]) + `,${eol}    ${text}` + raw.slice(all.at(-1)[1]);
+  JSON.parse(out);
+  return out;
+};
+
+async function notify(record, action, reason) {
+  const bot = async (path, body) => {
+    const r = await fetch(`https://discord.com/api/v10${path}`, {
+      method: 'POST', headers: { Authorization: `Bot ${process.env.DISCORD_BOT_TOKEN}`, 'Content-Type': 'application/json' }, body: JSON.stringify(body)
+    });
+    if (!r.ok) throw new Error(`Discord ${r.status}`);
+    return r.json();
+  };
+  const user = record.author.id;
+  const result = action === 'approve'
+    ? `**YOUR PAGE HAS BEEN APPROVED** ✅\n\nHere’s the page! (give it a few minutes to show up)\n${SITE}/item.html?id=${record.id}`
+    : `**YOUR PAGE HAS BEEN REJECTED** ❌\n\nReason: ${String(reason).slice(0, 1000) || 'none given'}`;
+  const channel = await bot('/users/@me/channels', { recipient_id: user });
+  await bot(`/channels/${channel.id}/messages`, { content: `<@${user}>\n${result}`, allowed_mentions: { users: [user] } });
+}
 
 async function publish(record, force) {
   const { id, before, after, images, author } = record;
@@ -48,12 +86,8 @@ async function publish(record, force) {
     tree.push({ path, mode: '100644', type: 'blob', sha: blob.sha });
   }
 
-  for (const [data, item] of [[wiki, after.entry], [infos, info]]) {
-    const at = data.list.findIndex(e => e.id === id);
-    if (at < 0) data.list.push(item); else data.list[at] = item;
-  }
-  tree.push({ path: 'data/wiki.json', mode: '100644', type: 'blob', content: write(wiki) });
-  tree.push({ path: 'data/wikiinfo.json', mode: '100644', type: 'blob', content: write(infos) });
+  tree.push({ path: 'data/wiki.json', mode: '100644', type: 'blob', content: upsert(wiki.raw, after.entry, true) });
+  tree.push({ path: 'data/wikiinfo.json', mode: '100644', type: 'blob', content: upsert(infos.raw, info, false) });
 
   const parent = await gh('studioverse', `/git/commits/${head}`);
   const made = await gh('studioverse', '/git/trees', send('POST', { base_tree: parent.tree.sha, tree }));
@@ -101,14 +135,8 @@ export default async function handler(req, res) {
     const old = await gh('svwiki-submissions', `/contents/pending/${file}`);
     await gh('svwiki-submissions', `/contents/pending/${file}`, send('DELETE', { message: `${folder}: ${record.id}`, sha: old.sha }));
 
-    if (process.env.DISCORD_RESULT_WEBHOOK_URL) {
-      const text = action === 'approve' ? 'was approved ✅' : `was not approved ❌${reason ? `\nReason: ${String(reason).slice(0, 500)}` : ''}`;
-      await fetch(process.env.DISCORD_RESULT_WEBHOOK_URL, {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ allowed_mentions: { users: [record.author.id] }, content: `<@${record.author.id}> your edit to **${record.after.info.name}** ${text}` })
-      }).catch(() => {});
-    }
-    res.json({ ok: true });
+    const dm = await notify(record, action, reason).then(() => true, () => false);
+    res.json({ ok: true, dm });
   } catch (e) {
     res.status(e.status === 409 ? 409 : 502).json({ error: e.message });
   }

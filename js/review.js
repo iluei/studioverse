@@ -24,7 +24,10 @@ async function decide(action, force = false) {
   say('Working…');
   const res = await fetch('/api/review', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ file, action, force, reason: $('reason').value }) });
   const out = await res.json().catch(() => ({ error: 'Something went wrong. Check the Vercel logs.' }));
-  if (res.ok) return location.assign('review.html');
+  if (res.ok) {
+    if (!out.dm) alert('Done, but SV-BOT could not DM the author. Their DMs may be closed.');
+    return location.assign('review.html');
+  }
   say(out.error);
   $('approve').disabled = $('reject').disabled = false;
   if (res.status === 409 && action === 'approve' && confirm(`${out.error}\nOverwrite the live page with this version anyway?`)) decide(action, true);
