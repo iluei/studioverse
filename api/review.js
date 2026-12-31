@@ -13,7 +13,6 @@ const readData = async (name, ref) => {
   const raw = await gh('studioverse', `/contents/data/${name}.json${ref ? `?ref=${ref}` : ''}`, { raw: true });
   return { raw, list: JSON.parse(raw) };
 };
-
 const write = ({ raw, list }) => {
   const text = JSON.stringify(list, null, raw.match(/\n([ \t]+)/)?.[1] || 2);
   return raw.includes('\r\n') ? text.replace(/\n/g, '\r\n') : text;
@@ -72,7 +71,17 @@ export default async function handler(req, res) {
   try {
     if (!file && !post) {
       const list = await gh('svwiki-submissions', '/contents/pending').catch(e => { if (e.status === 404) return []; throw e; });
-      return res.json({ files: list.map(f => f.name) });
+      const items = await Promise.all(list.slice(0, 50).map(async f => {
+        const r = JSON.parse(await gh('svwiki-submissions', `/contents/pending/${f.name}`, { raw: true }));
+        return {
+          file: f.name, id: r.id, author: r.author, submitted: r.submitted, note: r.note,
+          isNew: !r.before.info && !r.before.entry, entry: r.after.entry,
+          description: String(r.after.info.description).slice(0, 200),
+          sections: Object.keys(r.after.info).filter(k => !['id', 'name', 'description'].includes(k)),
+          images: r.images.length
+        };
+      }));
+      return res.json({ items, total: list.length });
     }
     if (!/^\d+-\d+\.json$/.test(file)) return res.status(400).json({ error: 'Bad file name.' });
     const record = JSON.parse(await gh('svwiki-submissions', `/contents/pending/${file}`, { raw: true }));
@@ -85,7 +94,6 @@ export default async function handler(req, res) {
     const { action, reason = '', force } = req.body;
     if (action !== 'approve' && action !== 'reject') return res.status(400).json({ error: 'Unknown action.' });
     if (action === 'approve') await publish(record, force);
-
 
     const folder = action === 'approve' ? 'approved' : 'rejected';
     const done = { ...record, images: record.images.map(i => i.slot), reason, reviewed: new Date().toISOString() };

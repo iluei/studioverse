@@ -8,7 +8,7 @@ export default async function handler(req, res) {
   if (why) return fail(res, 403, why);
 
   const { id, entry, info, base, images = [], note = '' } = req.body || {};
-  if (!/^[a-z0-9-]{1,60}$/.test(id) || !entry?.name || !entry['main-category'] || !info?.description) return fail(res, 400, 'Name, category and description are required.');
+  if (!/^[a-z0-9-]{1,60}$/.test(id) || !entry?.name || !entry['main-category'] || (!entry.category && entry['main-category'] !== 'editor') || !info?.description) return fail(res, 400, 'Name, category, subcategory and description are required.');
   if (images.length > 4 || images.some(i => !/^UklGR[A-Za-z0-9+/=]{1,800000}$/.test(i.data))) return fail(res, 400, 'Images must be WebP, under 600 KB, max 4.');
 
   const [w, i] = await Promise.all(['wiki', 'wikiinfo'].map(f => github('studioverse', `data/${f}.json`)));
@@ -26,7 +26,7 @@ export default async function handler(req, res) {
 
   await fetch(process.env.DISCORD_WEBHOOK_URL, {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ allowed_mentions: { parse: [] }, content: `**${before.entry ? 'Edit' : 'New page'}: ${id}** by ${s.name} (ID ${s.id})\n${SITE}/review.html?file=${file.slice('pending/'.length)}` })
+    body: JSON.stringify({ allowed_mentions: { users: [s.id] }, content: `**${before.entry ? 'Edit' : 'New page'}: ${id}** by <@${s.id}> (${s.name}, ID ${s.id})\n${SITE}/review.html?file=${file.slice('pending/'.length)}` })
   }).catch(() => {});
   res.json({ ok: true });
 }

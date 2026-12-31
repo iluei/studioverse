@@ -36,10 +36,24 @@ async function init() {
   if (!res.ok) return say(out.error);
 
   if (!file) {
-    say(out.files.length ? `${out.files.length} waiting for review` : 'Nothing to review.');
-    $('list').replaceChildren(...out.files.map(name => Object.assign(document.createElement('a'), {
-      className: 'btn', href: `review.html?file=${name}`, textContent: new Date(Number(name.split('-')[0])).toLocaleString()
-    })));
+    say(out.total ? `${out.total} waiting for review` : 'Nothing to review.');
+    $('list').className = 'queue';
+    $('list').replaceChildren(...out.items.map(item => {
+      const line = (tag, text) => Object.assign(document.createElement(tag), { textContent: text });
+      const card = document.createElement('a');
+      card.className = 'ticket';
+      card.href = `review.html?file=${item.file}`;
+      card.append(
+        line('b', `${item.isNew ? 'New page' : 'Edit'}: ${item.entry.name}`),
+        line('span', `By ${item.author.username} (ID ${item.author.id})`),
+        line('span', new Date(item.submitted).toLocaleString()),
+        line('span', `Category: ${item.entry['main-category']} / ${item.entry.category || 'none'}`),
+        line('span', `Description: ${item.description}`),
+        line('span', `Sections: ${item.sections.join(', ') || 'none'}. Images: ${item.images}`),
+        line('span', `Note: ${item.note || 'none'}`)
+      );
+      return card;
+    }));
     return;
   }
 

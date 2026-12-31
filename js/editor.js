@@ -60,7 +60,7 @@ function load(id) {
   const e = wiki.find(x => x.id === id) || {};
   base = infos.find(x => x.id === id) || null;
   $('name').value = base?.name || e.name || '';
-  $('main').value = e['main-category'] || 'parts';
+  $('main').value = e['main-category'] || '';
   $('sub').value = e.category || '';
   $('desc').value = base?.description || '';
   const seen = new Set();
@@ -78,8 +78,18 @@ function load(id) {
   draw();
 }
 
+function toast(text) {
+  const box = el('div', { className: 'toast', textContent: text, role: 'status' });
+  document.body.append(box);
+  setTimeout(() => box.remove(), 6000);
+}
+
 async function submit() {
   const name = $('name').value.trim();
+  const main = $('main').value, sub = $('sub').value.trim();
+  if (!name || !$('desc').value.trim() || !main || (!sub && main !== 'editor')) {
+    return toast('Fill in the name, category, subcategory and description first.');
+  }
   const id = $('page').value || name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const info = { id, name, description: $('desc').value.trim() }, images = [];
   $('submit').disabled = true;
@@ -93,16 +103,18 @@ async function submit() {
       if (s.file) images.push({ slot: key, data: await readWebp(s.file) });
     }
     if ($('thumb').files[0]) images.push({ slot: 'thumbnail', data: await readWebp($('thumb').files[0]) });
-    const entry = { name, 'main-category': $('main').value, category: $('sub').value.trim(), id };
+    const entry = { name, 'main-category': $('main').value, category: sub, id };
     const res = await fetch('/api/submit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, entry, info, base, images, note: $('note').value }) });
     const out = await res.json();
-    say(res.ok ? 'Sent! It goes live after approval.' : out.error);
+    const message = res.ok ? 'Your request has been submitted! It goes live after approval.' : out.error;
+    say(message);
+    toast(message);
     if (!res.ok) $('submit').disabled = false;
   } catch {
     say('Submitting failed. Your text is still here, so try again.');
+    toast('Submitting failed. Try again.');
     $('submit').disabled = false;
   }
-  scrollTo(0, 0);
 }
 
 async function init() {
@@ -118,15 +130,12 @@ async function init() {
     pages.set(e.name.toLowerCase(), e.id);
     $('pages').append(new Option(label));
   });
+  $('main').prepend(new Option('Choose a category', ''));
   $('sub').onfocus = () => {
-    const inMain = wiki.filter(e => e['main-category'] === $('main').value && e.category);
-    const subs = new Set(inMain.map(e => e.category));
+    const subs = new Set(wiki.filter(e => e['main-category'] === $('main').value && e.category).map(e => e.category));
     $('subs').replaceChildren(...[...subs].map(c => new Option(c)));
   };
-  $('main').addEventListener('change', () => {
-    $('sub').value = '';
-    preview();
-  });
+  $('main').addEventListener('change', () => { $('sub').value = ''; preview(); });
   $('pageSearch').oninput = e => {
     const q = e.target.value.trim().toLowerCase();
     const id = q ? pages.get(q) : '';
