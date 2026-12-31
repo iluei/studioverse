@@ -937,5 +937,12 @@
         "example": "To move a part at a steady speed on any device, multiply your speed by the delta time using a (/item.html?id=multiply)[Multiply] block, then add the result to the part's position every frame. A faster computer gets smaller steps more often, a slower one gets bigger steps less often, and the part ends up moving at the same speed.",
         "tip": "Because it depends on the frame rate, delta time changes constantly. It is very different from a fixed number set in a (/item.html?id=constant)[Constant] block.",
         "end": "Overall, the Delta time block is the key to smooth, frame-rate independent movement and timing."
+    },
+    {
+        "id": "tetration",
+        "name": "Tetration",
+        "description": "Tetration is a logic part that is repeated exponentiation. It was previously possible with (item.html?id=luau)[LuaSV].",
+        "How it works": "Tetration takes the Base Num (input 1) and puts it to itselfs power however many times the Height Num (input 2) is.\nExample: 3 tetrated to 3 would be 3^3^3",
+        "img": "1"
     }
 ]
