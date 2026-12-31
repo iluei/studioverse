@@ -9,131 +9,105 @@
         "Community": "StudioVerse has an official Discord server. Fan-made wikis exist too, but some of them are outdated.",
         "Links": "Official website and wiki: https://studioverse-official.vercel.app/\nPlay StudioVerse on Roblox: https://www.roblox.com/games/81344427807301/StudioVerse-Early-Access"
     },
-
     {
         "id": "part",
         "name": "Part",
         "description": "A Part is the basic rectangular building block in SV. You can place and customize it to build the structure of your plot."
     },
-
     {
         "id": "ball",
         "name": "Ball",
         "description": "A Ball is a Basic Part in SV that has a round, spherical shape."
     },
-
     {
         "id": "corner-wedge",
         "name": "Corner Wedge",
         "description": "A Corner Wedge is a Basic Part in SV with two sloped sides, instead of the one slope a normal Wedge has."
     },
-
     {
         "id": "cylinder",
         "name": "Cylinder",
         "description": "A Cylinder is a Basic Part in Studioverse with a cylindrical shape."
     },
-
     {
         "id": "wedge",
         "name": "Wedge",
         "description": "The Wedge is a basic building part with a triangular shape. It can be used to create slopes, angled surfaces, roofs, ramps, and other custom structures."
     },
-
     {
         "id": "truss",
         "name": "Truss",
         "description": "The Truss is a specialized climbable building part that allows player avatars to climb straight up and down its surface like a ladder. It can be used to create supports, towers, bridges, ladders, and other structural builds."
     },
-
-    
-    
     {
-    "id": "luau",
-    "name": "LuaSV",
-    "description": "The LuaSV block is a powerful programmable advanced logic block designed for creating complex behaviors and systems.\nInstead of combining multiple blocks to perform a task, you can use a script to handle the logic within a single block.\nFor example, you could create a counter that increments every second, changes its behavior based on its current value, and displays different text, all from one LuaSV block.\n\nLuaSV also supports UI designing, code editing, and plot editing through its built-in functions.",
-    "img": 1,
-    "description 2": "LuaSV's wire debug view with a player position program",
-    "Nodes": "There are a total of 14 Nodes within this block.",
-    "Nodes 1": "Value 1 - 7, Type: Any",
-    "Nodes 2": "Output 1 - 7, Type: Any",
-    "Nodes 3": "Code: This is where you write or edit your LuaSV code. You can use the built-in Code Editor in the toolbar to write and edit scripts directly within the game.",
-
-    "Getting Inputs": "Inputs 1–7 can be read using getinput(index).",
-    "code": "local value = getinput(3)\n-- This example gets the value of input 3",
-    "Getting Inputs 2": "The index corresponds to the input you want to read, from 1 through 7.",
-
-    "Setting Inputs": "Inputs 1–7 can also be modified using setinput(index, value).",
-    "code2": "setinput(1, \"hello world!\")\n-- This example sets input 1 to \"hello world!\"",
-    "Setting Inputs 2": "This allows the script to send values back into the inputs of the LuaSV block.",
-
-    "Setting Outputs": "Outputs can be controlled using setoutput(index, value).",
-    "code3": "setoutput(7, true)\n-- This example sets output 7 to true",
-    "Setting Outputs 2": "The value can be changed dynamically depending on your script's logic.",
-
-    "UI Designing": "LuaSV supports UI designing through built-in functions, allowing you to create, customize, edit, and interact with UI elements directly through code.",
-
-    "UI Appearance": "UIAppearance() allows you to configure the appearance and properties of UI elements.",
-    "code5": "UIAppearance(name, max amount, ui appearance type, Property name, Property1, Property2)\n-- Configures the appearance of a UI element using the specified properties.",
-    "UI Appearance 2": "You can specify the UI element's name, maximum amount, appearance type, and the properties you want to configure.",
-
-    "Creating UI": "CreateUI() allows you to create UI elements through LuaSV.",
-    "code6": "CreateUI(ui type, max amount, name, pos x, pos y, rotation, color3)\n-- Creates a UI element with the specified type, name, position, rotation, and color.",
-    "Creating UI 2": "The function accepts the UI type, maximum amount, name, X and Y positions, rotation, and Color3 value.",
-
-    "Editing UI": "EditUI() allows you to modify an existing UI element.",
-    "code7": "EditUI(name, pos x, pos y, rotation, color3, Text/ID)\n-- Edits an existing UI element using its name.",
-    "Editing UI 2": "You can modify the element's position, rotation, color, and text or ID.",
-
-    "UI Trigger": "UITrigger() allows your script to interact with UI triggers, such as detecting clicks and controlling UI visibility.",
-    "code8": "local Value = UITrigger(Clicked)\n-- Retrieves a value from a UI trigger.",
-    "UI Trigger 2": "The function can be used with Clicked and Hide/Show UI name parameters to handle UI interactions and visibility.",
-
-    "Plot Editing": "LuaSV also supports plot editing through built-in functions. These allow you to create, modify, apply effects to, and delete parts through code.",
-
-    "Creating Instances": "instance.new() allows you to create a new part within your plot.",
-    "code9": "instance.new(part name, part type, pos x, pos y, pos z)\n-- Creates a part with the specified name, type, and position.",
-    "Creating Instances 2": "You can specify the part's name, type, and X, Y, and Z coordinates.",
-
-    "Editing Instances": "editinstance() allows you to modify an existing part in your plot.",
-    "code10": "editinstance(part name, color3, size x, size y, size z, pos x, pos y, pos z, rotation x, rotation y, rotation z)\n-- Modifies an existing part using its name.",
-    "Editing Instances 2": "You can change the part's Color3, size, position, and rotation along the X, Y, and Z axes.",
-    
-    "Applying Effects": "applyeffect() allows you to apply an effect to an existing part.",
-    "code11": "applyeffect(part name, effect)\n-- Applies the specified effect to the named part.",
-    "Applying Effects 2": "The function requires the name of the target part and the effect you want to apply.",
-
-    "Deleting Instances": "instance.del() allows you to delete an existing part from your plot.",
-    "code12": "instance.del(part name)\n-- Deletes the part with the specified name.",
-    "Deleting Instances 2": "Specify the name of the part you want to delete.",
-
-    "Code Editor": "LuaSV includes a built-in Code Editor, allowing you to write and edit scripts without leaving the game or using an external website. The editor also provides coding tips to help users.",
-
-    "Example": "The following example creates a counter that increases every second. It outputs the current count and displays different messages when the count reaches 5 and 10.",
-    "code4": [
-        "local count = getinput(2) or 0",
-        "",
-        "while true do",
-        "    task.wait(1)",
-        "",
-        "    count = count + 1",
-        "",
-        "    setoutput(1, count)",
-        "    setinput(2, count)",
-        "",
-        "    if count >= 10 then",
-        "        print(\"Count is 10 or higher\")",
-        "        setoutput(2, \"Count is 10 or higher\")",
-        "    elseif count >= 5 then",
-        "        print(\"Count is 5 or higher\")",
-        "        setoutput(2, \"Count is 5 or higher\")",
-        "    end",
-        "end"
-    ],
-
-    "End": "The LuaSV block is one of the most complex and flexible blocks available, providing significantly more control than conventional logic blocks. It can be used to create custom systems, automate behaviors, manipulate values, design user interfaces, and edit plots. Its built-in Code Editor makes scripting more accessible without requiring external editing tools."
+        "id": "luau",
+        "name": "LuaSV",
+        "description": "The LuaSV block is a powerful programmable advanced logic block designed for creating complex behaviors and systems.\nInstead of combining multiple blocks to perform a task, you can use a script to handle the logic within a single block.\nFor example, you could create a counter that increments every second, changes its behavior based on its current value, and displays different text, all from one LuaSV block.\n\nLuaSV also supports UI designing, code editing, and plot editing through its built-in functions.",
+        "img": 1,
+        "description 2": "LuaSV's wire debug view with a player position program",
+        "Nodes": "There are a total of 14 Nodes within this block.",
+        "Nodes 1": "Value 1 - 7, Type: Any",
+        "Nodes 2": "Output 1 - 7, Type: Any",
+        "Nodes 3": "Code: This is where you write or edit your LuaSV code. You can use the built-in Code Editor in the toolbar to write and edit scripts directly within the game.",
+        "Getting Inputs": "Inputs 1–7 can be read using getinput(index).",
+        "code": "local value = getinput(3)\n-- This example gets the value of input 3",
+        "Getting Inputs 2": "The index corresponds to the input you want to read, from 1 through 7.",
+        "Setting Inputs": "Inputs 1–7 can also be modified using setinput(index, value).",
+        "code2": "setinput(1, \"hello world!\")\n-- This example sets input 1 to \"hello world!\"",
+        "Setting Inputs 2": "This allows the script to send values back into the inputs of the LuaSV block.",
+        "Setting Outputs": "Outputs can be controlled using setoutput(index, value).",
+        "code3": "setoutput(7, true)\n-- This example sets output 7 to true",
+        "Setting Outputs 2": "The value can be changed dynamically depending on your script's logic.",
+        "UI Designing": "LuaSV supports UI designing through built-in functions, allowing you to create, customize, edit, and interact with UI elements directly through code.",
+        "UI Appearance": "UIAppearance() allows you to configure the appearance and properties of UI elements.",
+        "code5": "UIAppearance(name, max amount, ui appearance type, Property name, Property1, Property2)\n-- Configures the appearance of a UI element using the specified properties.",
+        "UI Appearance 2": "You can specify the UI element's name, maximum amount, appearance type, and the properties you want to configure.",
+        "Creating UI": "CreateUI() allows you to create UI elements through LuaSV.",
+        "code6": "CreateUI(ui type, max amount, name, pos x, pos y, rotation, color3)\n-- Creates a UI element with the specified type, name, position, rotation, and color.",
+        "Creating UI 2": "The function accepts the UI type, maximum amount, name, X and Y positions, rotation, and Color3 value.",
+        "Editing UI": "EditUI() allows you to modify an existing UI element.",
+        "code7": "EditUI(name, pos x, pos y, rotation, color3, Text/ID)\n-- Edits an existing UI element using its name.",
+        "Editing UI 2": "You can modify the element's position, rotation, color, and text or ID.",
+        "UI Trigger": "UITrigger() allows your script to interact with UI triggers, such as detecting clicks and controlling UI visibility.",
+        "code8": "local Value = UITrigger(Clicked)\n-- Retrieves a value from a UI trigger.",
+        "UI Trigger 2": "The function can be used with Clicked and Hide/Show UI name parameters to handle UI interactions and visibility.",
+        "Plot Editing": "LuaSV also supports plot editing through built-in functions. These allow you to create, modify, apply effects to, and delete parts through code.",
+        "Creating Instances": "instance.new() allows you to create a new part within your plot.",
+        "code9": "instance.new(part name, part type, pos x, pos y, pos z)\n-- Creates a part with the specified name, type, and position.",
+        "Creating Instances 2": "You can specify the part's name, type, and X, Y, and Z coordinates.",
+        "Editing Instances": "editinstance() allows you to modify an existing part in your plot.",
+        "code10": "editinstance(part name, color3, size x, size y, size z, pos x, pos y, pos z, rotation x, rotation y, rotation z)\n-- Modifies an existing part using its name.",
+        "Editing Instances 2": "You can change the part's Color3, size, position, and rotation along the X, Y, and Z axes.",
+        "Applying Effects": "applyeffect() allows you to apply an effect to an existing part.",
+        "code11": "applyeffect(part name, effect)\n-- Applies the specified effect to the named part.",
+        "Applying Effects 2": "The function requires the name of the target part and the effect you want to apply.",
+        "Deleting Instances": "instance.del() allows you to delete an existing part from your plot.",
+        "code12": "instance.del(part name)\n-- Deletes the part with the specified name.",
+        "Deleting Instances 2": "Specify the name of the part you want to delete.",
+        "Code Editor": "LuaSV includes a built-in Code Editor, allowing you to write and edit scripts without leaving the game or using an external website. The editor also provides coding tips to help users.",
+        "Example": "The following example creates a counter that increases every second. It outputs the current count and displays different messages when the count reaches 5 and 10.",
+        "code4": [
+            "local count = getinput(2) or 0",
+            "",
+            "while true do",
+            "    task.wait(1)",
+            "",
+            "    count = count + 1",
+            "",
+            "    setoutput(1, count)",
+            "    setinput(2, count)",
+            "",
+            "    if count >= 10 then",
+            "        print(\"Count is 10 or higher\")",
+            "        setoutput(2, \"Count is 10 or higher\")",
+            "    elseif count >= 5 then",
+            "        print(\"Count is 5 or higher\")",
+            "        setoutput(2, \"Count is 5 or higher\")",
+            "    end",
+            "end"
+        ],
+        "End": "The LuaSV block is one of the most complex and flexible blocks available, providing significantly more control than conventional logic blocks. It can be used to create custom systems, automate behaviors, manipulate values, design user interfaces, and edit plots. Its built-in Code Editor makes scripting more accessible without requiring external editing tools."
     },
-
     {
         "id": "plot",
         "name": "Plots",
@@ -144,14 +118,12 @@
         "description 4": "Each plot has a default limit of 3,000 parts. If you need to place more than 3,000 parts, you can purchase additional part capacity using Robux through the Transactions area.",
         "description 5": "You can also access and edit other players’ plots if they give you permission."
     },
-
     {
         "id": "studioversia-army-corp",
         "name": "StudioVersia Army Corp.",
         "description": "The StudioVersia ARMY corp is a group based on the british army in Studioverse\nHowever it is a fictional army it is well-known\nBeing the first army and country in Studioverse\nSimulating battles war's and events!",
         "img": 1
     },
-
     {
         "id": "count",
         "name": "Count",
@@ -160,7 +132,6 @@
         "Nodes 1": "- Starting Value is the value it counts at,\n- Value is how much the number increases or decreases,\n- Step enables the counting when true and pauses when false,\n- Reset returns the value to the starting value when true each frame.",
         "End": "Note: The count block steps at around 60 times per second which makes it not frame dependent and can skip some steps."
     },
-
     {
         "id": "memory",
         "name": "Memory",
@@ -170,7 +141,6 @@
         "End": "The block is useful for when you want to store data that can be changed at any time.",
         "End 1": "Note: The memory block is affected by framerate, when set is true the value is delayed for exactly 1 frame before setting the actual value."
     },
-
     {
         "id": "and",
         "name": "AND",
@@ -178,7 +148,6 @@
         "description 2": "For example, if input B is true, and input A is false, the AND block will output false.\n\nIf input A is true, and input B is false, the AND block will still output false.\n\nHowever, if both inputs A AND B are true, the AND block will now output true.",
         "img": 1
     },
-
     {
         "id": "hint",
         "name": "Hint",
@@ -188,7 +157,6 @@
         "description 3": "It can be activated through a (/item.html?id=button)[Button] or a (/item.html?id=pressure-plate)[Pressure Plate] with \"activate\" mode on, through prompt (in it's attachments) and \"true\" logic output",
         "description 4": "You can change it's duration, activation type (gear activated/touch activated), click distance (studs), and text (text that appears on your screen) in attributes."
     },
-
     {
         "id": "actuator",
         "name": "Actuator",
@@ -218,63 +186,54 @@
         "Reference Example": "To move a part 5 studs upward from where it is now, set Type to 1 (Position), Mode to 2 (Change), Axis to 1 (Global), and Value to (0, 5, 0). Then set Set to True to start. To instead send the part to an exact spot, set Mode to 1 (Set) and Value to the position you want.",
         "end": "Overall, the Actuator is the main block for moving, rotating, and resizing parts with logic. Match the part's ID, choose a Type, Mode, and Axis, give it a Value, and turn Set on."
     },
-
     {
         "id": "nand",
         "name": "NAND",
         "description": "A NAND gate is the inverse of an (/item.html?id=and)[AND] gate. It returns true only when both A AND B inputs are NOT true. This logic gate can make every other logic gate from itself, so you could call this a universal logic gate.",
         "img": 1
     },
-
     {
         "id": "or",
         "name": "OR",
         "description": "An OR gate returns true only if one OR the other is true. For example, if input B is true, the OR gate is true. If input A is true, the OR gate is true. The OR gate returns true if both are true as well.",
         "img": 1
     },
-    
     {
         "id": "not",
         "name": "NOT",
         "description": "Simply put, the NOT gate inverses the input it is given. For example, if input A is true, the NOT gate is false. Same works vice-versa.",
         "img": 1
     },
-
     {
         "id": "nor",
         "name": "NOR",
         "description": "The NOR gate is the inverse of the (/item.html?id=or)[OR] gate. It will output true only if one OR the other is NOT true. It will turn false when both are true as well.",
         "img": 1
     },
-
     {
         "id": "xor",
         "name": "XOR",
         "description": "The XOR, also known as the exclusive OR, is like the (/item.html?id=or)[OR] gate, except that is strictly one OR the other. Both inputs can not be true, it is only one or the other.",
         "img": 1
     },
-
     {
         "id": "xnor",
         "name": "XNOR",
         "description": "Inverses the (/item.html?id=xor)[XOR] gate. Now, if both inputs are either false or true, the XNOR returns true. All other cases receive false.",
         "img": 1
     },
-
     {
         "id": "vector3-splitter",
         "name": "VECTOR3 SPLITTER",
         "description": "A Vector3 Splitter splits a Vector3 value into its respective X, Y, and Z values. For example, if you would like to split the vector3 value (10, 5, 3) and find its Z value, you can use a Vector3 split to split it into it's X, Y, and Z values and grab the Z output. This can be useful for many things like checking a player's Y position.",
         "img": 1
     },
-
     {
         "id": "vector3-combiner",
         "name": "VECTOR3 COMBINER",
         "description": "The Vector3 Comb (aka Vector3 Combiner) combines 3 numerical values to create a Vector3 value. For example, you could combine numerical values 3, 5, and 6 into a Vector3 value (3, 5, 6).",
         "img": 1
     },
-
     {
         "id": "constant",
         "name": "Constant",
@@ -286,7 +245,6 @@
         "modes5": "CFrame - allows you to set position and rotation values. It is primarily oriented toward positioning objects.",
         "modes6": "Vector3 - uses the same X, Y, and Z layout as CFrame. It can represent position, rotation, and size, and is commonly used in actuator builds."
     },
-    
     {
         "id": "random",
         "name": "Random",
@@ -298,7 +256,6 @@
         "attributes2": "Maximum - determines the highest number that can be chosen.",
         "attributes3": "Set - is a Boolean value that, when enabled, generates and sets a new random number."
     },
-
     {
         "id": "remote",
         "name": "Remote",
@@ -311,7 +268,6 @@
         "attributes5": "Cooldown - controls the delay between Remote activations, limiting how frequently the Remote can be triggered.",
         "attributes6": "Fire - fires the Remote."
     },
-
     {
         "id": "prisms",
         "name": "Prisms",
@@ -324,14 +280,12 @@
         "Octagon": "The Octagon is a prism with 8 straight sides and 8 angles.",
         "Pentagon": "The Pentagon is a prism with 5 straight sides and 5 angles."
     },
-
     {
         "id": "mux-2x1",
         "name": "MUX 2x1",
         "description": "The MUX 2:1 is a Logic block that allows choosing between two inputs using the Select setting. If Select is false, it outputs the first input. If Select is true, it outputs the second input.",
         "attributes3": "Select - determines which input is outputted. If false, the first input is outputted. If true, the second input is outputted."
     },
-
     {
         "id": "mux-4x2",
         "name": "MUX 4x2",
@@ -340,19 +294,16 @@
         "attributes2": "SelectB - determines the second part of the input selection.",
         "attributes3": "Selection - if SelectA and SelectB are false, the first input is outputted. If SelectA is false and SelectB is true, the second input is outputted. If SelectA is true and SelectB is false, the third input is outputted. If SelectA and SelectB are true, the fourth input is outputted."
     },
-
     {
         "id": "beans",
         "name": "Beans",
         "description": "Beans is a mesh based on the Roblox (https://roblox.fandom.com/wiki/Catalog:Tom%27s_Beans)[Tom's Beans] item. It can be used as a decorative object or incorporated into custom builds."
     },
-
     {
         "id": "bloxy-cola",
         "name": "Bloxy Cola",
         "description": "Bloxy Cola is a mesh based on the Roblox (https://roblox.fandom.com/wiki/Catalog:Bloxy_Cola)[Bloxy Cola] item. It can be used as a decorative object or incorporated into custom builds."
     },
-
     {
         "id": "screen",
         "name": "Screen",
@@ -362,7 +313,6 @@
         "attributes": "Value - determines the value that the Screen displays.",
         "attributes2": "Color - determines the background color of the Screen."
     },
-
     {
         "id": "delay",
         "name": "Delay",
@@ -373,7 +323,6 @@
         "Logic": "The Delay block keeps outputting its most recently output value. When the input remains unchanged for the specified number of seconds, the block begins outputting the new input. If the input changes again before the delay finishes, the timer resets. Because of this, short signals cannot be delayed for a long period without chaining multiple Delay blocks.",
         "Timing": "The delay timing is based on the game's heartbeat, meaning the actual delay is aligned to the nearest valid frame interval. For example, at 50 FPS, each frame is 0.02 seconds, so a delay cannot wait exactly 0.01 seconds. Values smaller than one frame, such as 0.0001 seconds, will wait for one frame, making Delay useful for generating one-frame pulses or waiting exactly one frame before performing an action. The timing depends on the current framerate, such as 100, 200, 300 FPS, and so on."
     },
-
     {
         "id": "chat",
         "name": "Chat",
@@ -385,7 +334,6 @@
         "attributes4": "Hidden Transparency - determines the transparency of the Chat part while it is hidden.",
         "attributes5": "Invert - inverts the effect of the Chat part. When enabled, Hidden Time determines how long the part remains visible instead."
     },
-
     {
         "id": "add",
         "name": "Add",
@@ -394,7 +342,6 @@
         "img": 1,
         "img2": 2
     },
-
     {
         "id": "ram",
         "name": "RAM",
@@ -413,13 +360,11 @@
         "img3": 3,
         "conclusion": "Overall, the RAM block is useful for making computers and storing data. It can read and write values using addresses, allowing multiple types of information to be stored and retrieved."
     },
-
     {
         "id": "body",
         "name": "Body",
         "description": "These are Roblox avatar body parts that can be used to build custom characters or for other creative purposes."
     },
-
     {
         "id": "event",
         "name": "Event",
@@ -427,7 +372,6 @@
         "function": "The Event block detects when a player performs the action selected in its mode and outputs a TRUE signal. For example, when set to Swimming, it outputs TRUE when the player is swimming.",
         "notes": "The TRUE signal only remains active while the selected action is being performed. It does not continuously repeat or loop unless the action occurs again."
     },
-
     {
         "id": "cframe-splitter",
         "name": "CFrame Splitter",
@@ -436,7 +380,6 @@
         "img": 1,
         "end": "Overall, the CFrame Splitter is useful for obtaining the Position or Orientation of a specified CFrame. While it may not be needed often, it can be useful for physical projects involving Actuators and other systems that work with CFrames."
     },
-
     {
         "id": "character",
         "name": "Character",
@@ -460,7 +403,6 @@
         "img": 1,
         "end": "Overall, the Character editor provides a wide variety of options for configuring the player. It can be used to increase WalkSpeed or JumpPower, disable emotes, turn off character sounds, and more. Disabling sounds also allows you to create your own running, swimming, or other character sound effects."
     },
-
     {
         "id": "divide",
         "name": "Divide",
@@ -469,7 +411,6 @@
         "img": 1,
         "end": "Overall, the Divide block is a simple but useful arithmetic block for performing calculations that require division."
     },
-
     {
         "id": "cylinders",
         "name": "Cylinders",
@@ -481,13 +422,11 @@
         "Quarter Cylinder": "A Quarter Cylinder is one quarter of a cylinder.",
         "Quarter Hollow Cylinder": "A Quarter Hollow Cylinder is one quarter of a cylinder with its inside hollow."
     },
-
     {
         "id": "studioverse-day",
         "name": "StudioVerse Day",
         "description": "StudioVerse Day was a special event held on August 8th, celebrating the public release of StudioVerse. During this milestone, the game officially became available to everyone on Roblox and received an All Ages rating, allowing players of all ages to join the experience."
     },
-
     {
         "id": "subspace-furry-incident",
         "name": "The Subspace Furry Incident",
@@ -496,7 +435,6 @@
         "Escalation": "Following these events, Kevin visited her own plot and constructed a 3D model based on Micah's furry artwork of Subspace. Micah was not in the game at the time. Kevin's 3D model intensified the situation, triggering widespread reactions throughout the server. Valx subsequently joined in, while other users began creating and sharing images related to the unfolding events.",
         "Aftermath": "The accumulation of drawings, reactions, and the 3D model brought together a series of seemingly separate events into one larger controversy. This chain reaction ultimately became known as The Subspace Furry Incident."
     },
-
     {
         "id": "most-liked-plots",
         "name": "Most Liked Plots",
@@ -505,7 +443,6 @@
         "Example": "An example of a Most Liked Plot is a plot created by **YourDemise68**.",
         "Statistics": "As of the time this page was written, every plot in the top 30 has over **250 likes**, and **16 out of the 30 plots** have over **500 likes**. These statistics may become outdated as plots receive more likes and the rankings change."
     },
-
     {
         "id": "equals",
         "name": "Equals",
@@ -513,7 +450,6 @@
         "attributes": "The Equals part can be used as a loop by manually making the two values identical, or as a conditional part to check whether two values match. For example, it can output true if two parts have exactly the same position.",
         "img": 1
     },
-
     {
         "id": "clamp",
         "name": "Clamp",
@@ -525,7 +461,6 @@
         "end": "Overall, the Clamp block is a simple way to make sure a number never leaves a safe range. It is handy for health bars, speed limits, and any build where a value must stay between a minimum and a maximum.",
         "credit": "Learn Logic/Zaroki"
     },
-
     {
         "id": "logic-button",
         "name": "Logic Button",
@@ -541,7 +476,6 @@
         "end": "Overall, the Logic Button is the simplest way to turn a player's click into a Boolean signal. Use Duration to choose between a quick pulse and a signal that stays on for a set time.",
         "credit": "Learn Logic/Zaroki"
     },
-
     {
         "id": "subtract",
         "name": "Subtract",
@@ -553,7 +487,6 @@
         "end": "Overall, the Subtract block is a simple arithmetic block for any build that needs to take one value away from another.",
         "credit": "Learn Logic/Zaroki"
     },
-
     {
         "id": "multiply",
         "name": "Multiply",
@@ -565,7 +498,6 @@
         "end": "Overall, the Multiply block is a simple arithmetic block for any build that needs to scale a value up or down.",
         "credit": "Learn Logic/Zaroki"
     },
-
     {
         "id": "not-equals",
         "name": "Not Equals",
@@ -577,7 +509,6 @@
         "end": "Overall, the Not Equals block is useful for checking whether two values have changed or do not match, such as detecting a wrong answer in a quiz or a part that has moved from its starting position.",
         "credit": "Learn Logic/Zaroki"
     },
-
     {
         "id": "4b-equals",
         "name": "4b Equals",
@@ -589,7 +520,6 @@
         "end": "Overall, the 4b Equals block is perfect for complex puzzles and any build that needs to check whether four values all match.",
         "credit": "Learn Logic/Zaroki"
     },
-
     {
         "id": "greater-than",
         "name": "Greater Than",
@@ -601,7 +531,6 @@
         "end": "Overall, the Greater Than block is a simple way to check whether one number is bigger than another, such as for score goals, timers, and height checks.",
         "credit": "Learn Logic/Zaroki"
     },
-
     {
         "id": "less-than",
         "name": "Less Than",
@@ -613,7 +542,6 @@
         "end": "Overall, the Less Than block is a simple way to check whether one number is smaller than another, such as for low health warnings, countdowns, and height checks.",
         "credit": "Learn Logic/Zaroki"
     },
-
     {
         "id": "impulse-timer",
         "name": "Impulse Timer",
@@ -626,7 +554,6 @@
         "end": "Overall, the Impulse Timer is the easiest way to make a repeating signal, such as a blinking light, a clock, or a trap that fires on a loop.",
         "credit": "Learn Logic/Zaroki"
     },
-
     {
         "id": "negative",
         "name": "Negative",
@@ -638,7 +565,6 @@
         "end": "Overall, the Negative block is a quick way to reverse a number, which is handy for movement, direction, and any build that needs to go the opposite way.",
         "credit": "Learn Logic/Zaroki"
     },
-
     {
         "id": "power",
         "name": "Power",
@@ -650,7 +576,6 @@
         "end": "Overall, the Power block is useful for any build where numbers need to grow very quickly, such as level systems and upgrade costs.",
         "credit": "Learn Logic/Zaroki"
     },
-
     {
         "id": "math",
         "name": "Math",
@@ -661,7 +586,6 @@
         "end": "Overall, the Math block keeps your wiring clean by replacing a long chain of simple math blocks with one block.",
         "credit": "Learn Logic/Zaroki"
     },
-
     {
         "id": "to-string",
         "name": "To String",
@@ -672,7 +596,6 @@
         "end": "Overall, the To String block is the easy way to turn numbers, Booleans, and other values into text.",
         "credit": "Learn Logic/Zaroki"
     },
-
     {
         "id": "to-number",
         "name": "To Number",
@@ -683,7 +606,6 @@
         "end": "Overall, the To Number block is used when a value from one wire type needs to become a number.",
         "credit": "Learn Logic/Zaroki"
     },
-
     {
         "id": "num-to-bool",
         "name": "Num To Bool",
@@ -695,7 +617,6 @@
         "end": "Overall, the Num To Bool block is the bridge between number signals and on/off signals.",
         "credit": "Learn Logic/Zaroki"
     },
-
     {
         "id": "num-converter",
         "name": "Num Converter",
@@ -707,7 +628,6 @@
         "end": "Overall, the Num Converter keeps large numbers short and easy to read.",
         "credit": "Learn Logic/Zaroki"
     },
-
     {
         "id": "sin",
         "name": "Sin",
@@ -719,7 +639,6 @@
         "end": "Overall, the Sin block is the easiest way to create smooth, repeating motion like hovering, floating, and pulsing.",
         "credit": "Learn Logic/Zaroki"
     },
-
     {
         "id": "cos",
         "name": "Cos",
@@ -731,7 +650,6 @@
         "end": "Overall, the Cos block is the partner of Sin. Together they make circular and orbiting movement possible.",
         "credit": "Learn Logic/Zaroki"
     },
-
     {
         "id": "tan",
         "name": "Tan",
@@ -743,7 +661,6 @@
         "end": "Overall, the Tan block is used for angle math, like making turrets and cameras aim at a target.",
         "credit": "Learn Logic/Zaroki"
     },
-
     {
         "id": "proximity-sensor",
         "name": "Proximity Sensor",
@@ -757,7 +674,6 @@
         "end": "Overall, the Proximity Sensor is the main block for detecting when a player is nearby.",
         "credit": "Learn Logic/Zaroki"
     },
-
     {
         "id": "laser-pointer",
         "name": "Laser Pointer",
@@ -769,7 +685,6 @@
         "end": "Overall, the Laser Pointer is a straight line detector, perfect for tripwires and forward distance checks.",
         "credit": "Learn Logic/Zaroki"
     },
-
     {
         "id": "key-sensor",
         "name": "Key Sensor",
@@ -785,7 +700,6 @@
         "end": "Overall, the Key Sensor lets your builds react to the keys players press.",
         "credit": "Learn Logic/Zaroki"
     },
-
     {
         "id": "demux-2x1",
         "name": "DEMUX 2x1",
@@ -797,7 +711,6 @@
         "end": "Overall, the DEMUX 2:1 sends one signal to one of two places. Use the (/item.html?id=demux-4x2)[DEMUX 4x2] if you need four places.",
         "credit": "Learn Logic/Zaroki"
     },
-
     {
         "id": "demux-4x2",
         "name": "DEMUX 4x2",
@@ -809,7 +722,6 @@
         "end": "Overall, the DEMUX 4:2 sends one signal to one of four places.",
         "credit": "Learn Logic/Zaroki"
     },
-
     {
         "id": "vector3-to",
         "name": "Vector3 To",
@@ -823,7 +735,6 @@
         "end": "Overall, the Vector3 To block is the toolbox for distance, direction, and smooth movement math with Vector3 values.",
         "credit": "Learn Logic/Zaroki"
     },
-
     {
         "id": "cframe-combiner",
         "name": "CFrame Combiner",
@@ -834,7 +745,6 @@
         "end": "Overall, the CFrame Combiner packs a position and rotation into one value, ready for blocks like the (/item.html?id=actuator)[Actuator].",
         "credit": "Learn Logic/Zaroki"
     },
-
     {
         "id": "cframe-from",
         "name": "CFrame From",
@@ -846,7 +756,6 @@
         "end": "Overall, the CFrame From block builds CFrames in different ways, and is the key block for anything that needs to aim at something.",
         "credit": "Learn Logic/Zaroki"
     },
-
     {
         "id": "cframe-to",
         "name": "CFrame To",
@@ -858,7 +767,6 @@
         "end": "Overall, the CFrame To block is used when you need directions or need to convert between world and object positions.",
         "credit": "Learn Logic/Zaroki"
     },
-
     {
         "id": "buffer",
         "name": "Buffer",
@@ -869,7 +777,6 @@
         "tip": "Since Buffer does not change the value, it is mostly used to keep wiring tidy, for example to split one long wire into shorter ones or to give a signal a single clean connection point.",
         "end": "Overall, the Buffer block is the simplest logic block. It copies its input to its output without changing it."
     },
-
     {
         "id": "switch",
         "name": "Switch",
@@ -882,8 +789,7 @@
         "tip": "The Switch stays on or off after you click it. If you want a button that only sends a short signal while it is pressed, use the (/item.html?id=logic-button)[Logic Button] instead.",
         "end": "Overall, the Switch is the easiest way to let a player turn a logic build on and off by clicking."
     },
-
-        {
+    {
         "id": "string",
         "name": "String",
         "description": "The String block is a Logic block that takes values, changes them using a chosen text operation, and outputs the result as a String (text). The operation is picked with its Type setting. It is useful for building messages, formatting text, and cleaning up values before they are shown on a (/item.html?id=screen)[Screen].",
@@ -904,7 +810,6 @@
         "tip": "If you only need to turn a value into text without changing it, use the (/item.html?id=to-string)[To String] block instead.",
         "end": "Overall, the String block is a toolbox for working with text, from changing capital letters to joining, repeating, and searching text."
     },
-
     {
         "id": "equals-greater",
         "name": "Equals greater",
@@ -915,7 +820,6 @@
         "tip": "The only difference from Greater Than is what happens when A and B are the same. Greater Than gives False for 7 and 7, while Equals greater gives True. For the smaller-than version, use the (/item.html?id=equals-less)[Equals less] block.",
         "end": "Overall, the Equals greater block is perfect for checks like \"has the player reached at least 100 points?\", where reaching the exact number should also count."
     },
-
     {
         "id": "equals-less",
         "name": "Equals less",
@@ -926,7 +830,6 @@
         "tip": "The only difference from Less Than is what happens when A and B are the same. Less Than gives False for 6 and 6, while Equals less gives True. For the greater-than version, use the (/item.html?id=equals-greater)[Equals greater] block.",
         "end": "Overall, the Equals less block is perfect for checks like \"is the player's health 20 or lower?\", where reaching the exact number should also count."
     },
-
     {
         "id": "delta-time",
         "name": "Delta time",
@@ -937,5 +840,16 @@
         "example": "To move a part at a steady speed on any device, multiply your speed by the delta time using a (/item.html?id=multiply)[Multiply] block, then add the result to the part's position every frame. A faster computer gets smaller steps more often, a slower one gets bigger steps less often, and the part ends up moving at the same speed.",
         "tip": "Because it depends on the frame rate, delta time changes constantly. It is very different from a fixed number set in a (/item.html?id=constant)[Constant] block.",
         "end": "Overall, the Delta time block is the key to smooth, frame-rate independent movement and timing."
+    },
+    {
+        "id": "studiobot",
+        "name": "StudioBot",
+        "description": "StudioBot is StudioVerse’s friendly AI assistant, equipped with endless knowledge and a passion for learning. He helps creators explore new ideas, understand complex concepts, solve problems and master coding, making every creative journey a little easier!"
+    },
+    {
+        "id": "tetration",
+        "name": "Tetration",
+        "description": "Tetration is a logic part that is repeated exponentiation. While previously only possible with (item.html?id=luau)[LuaSV], Tetration takes a base number and a height values. \nThe base number is exponentiated by itself however many times the height is. Example: 2 tetrated to 3 would be 2^2^2 or 16.",
+        "img": "1"
     }
 ]
