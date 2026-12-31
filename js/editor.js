@@ -56,12 +56,20 @@ function draw() {
   preview();
 }
 
+function fillSubs(selected = '') {
+  const subs = MAIN_CATEGORIES.find(m => m.id === $('main').value)?.subCategories || {};
+  const list = Object.entries(subs);
+  $('sub').replaceChildren(new Option(list.length ? 'Choose a subcategory' : 'None', ''), ...list.map(([id, label]) => new Option(label, id)));
+  $('sub').value = selected in subs ? selected : '';
+  $('sub').disabled = !list.length;
+}
+
 function load(id) {
   const e = wiki.find(x => x.id === id) || {};
   base = infos.find(x => x.id === id) || null;
   $('name').value = base?.name || e.name || '';
   $('main').value = e['main-category'] || '';
-  $('sub').value = e.category || '';
+  fillSubs(e.category);
   $('desc').value = base?.description || '';
   const seen = new Set();
   sections = Object.entries(base || {}).filter(([k]) => !['id', 'name', 'description'].includes(k)).map(([k, v]) => {
@@ -131,11 +139,7 @@ async function init() {
     $('pages').append(new Option(label));
   });
   $('main').prepend(new Option('Choose a category', ''));
-  $('sub').onfocus = () => {
-    const subs = new Set(wiki.filter(e => e['main-category'] === $('main').value && e.category).map(e => e.category));
-    $('subs').replaceChildren(...[...subs].map(c => new Option(c)));
-  };
-  $('main').addEventListener('change', () => { $('sub').value = ''; preview(); });
+  $('main').addEventListener('change', () => { fillSubs(); preview(); });
   $('pageSearch').oninput = e => {
     const q = e.target.value.trim().toLowerCase();
     const id = q ? pages.get(q) : '';
@@ -158,7 +162,7 @@ async function init() {
     document.querySelectorAll('[data-tab]').forEach(x => x.classList.toggle('on', x === t));
     document.querySelectorAll('[data-panel]').forEach(p => { p.hidden = p.dataset.panel !== t.dataset.tab; });
   });
-  $('name').oninput = $('desc').oninput = $('sub').oninput = $('main').onchange = preview;
+  $('name').oninput = $('desc').oninput = $('sub').onchange = preview;
   $('frame').onload = preview;
   document.addEventListener('focusin', e => { if (e.target.tagName === 'TEXTAREA') focused = e.target; });
   $('search').oninput = e => {

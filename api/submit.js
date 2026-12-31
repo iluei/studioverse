@@ -1,4 +1,5 @@
 import { SITE, session, blocked, github } from './_lib.js';
+import '../js/categories.js';
 const fail = (res, code, error) => res.status(code).json({ error });
 export default async function handler(req, res) {
   if (req.method !== 'POST' || req.headers.origin !== SITE) return fail(res, 403, 'Not allowed.');
@@ -9,6 +10,9 @@ export default async function handler(req, res) {
 
   const { id, entry, info, base, images = [], note = '' } = req.body || {};
   if (!/^[a-z0-9-]{1,60}$/.test(id) || !entry?.name || !entry['main-category'] || (!entry.category && entry['main-category'] !== 'editor') || !info?.description) return fail(res, 400, 'Name, category, subcategory and description are required.');
+  const subs = Object.keys(MAIN_CATEGORIES.find(m => m.id === entry['main-category'])?.subCategories ?? {});
+  const known = MAIN_CATEGORIES.some(m => m.id === entry['main-category']);
+  if (!known || (subs.length ? !subs.includes(entry.category) : entry.category)) return fail(res, 400, 'Pick a category and subcategory from the list.');
   if (images.length > 4 || images.some(i => !/^UklGR[A-Za-z0-9+/=]{1,800000}$/.test(i.data))) return fail(res, 400, 'Images must be WebP, under 600 KB, max 4.');
 
   const [w, i] = await Promise.all(['wiki', 'wikiinfo'].map(f => github('studioverse', `data/${f}.json`)));
