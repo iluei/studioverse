@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+
+    <title>StudioVerse Wiki — Editor</title>
+    <link rel="icon" href="assets/favicon.ico">
+
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/item.css">
+    <link rel="stylesheet" href="css/editor.css">
+</head>
+
+<body>
+    
+    <header>
+        <img src="assets/studioviwrse.png" class="studioverse-logo">
+
+        <nav class="head-nav">
+            <a href="index.html" class="head-nav-home">
+                <span class="head-nav-symbol"><span class="head-nav-icon" aria-hidden="true"></span></span>HOME
+            </a>
+            <a href="wiki.html" class="head-nav-wiki active">WIKI</a>
+            <a href="tutorials.html" class="head-nav-tutorials">TUTORIALS</a>
+            <a href="updates.html" class="head-nav-updates">UPDATES</a>
+            <a href="community.html" class="head-nav-community">COMMUNITY</a>
+        </nav>
+    </header>
+
+    <main class="ed">
+        <a href="wiki.html">← Wiki</a>
+        <h1>PAGE EDITOR</h1>
+
+       
+        <p id="status">Checking login…</p>
+        <p id="rules">You need to be in the StudioVerse Discord server, with an account at least 30 days old. Edits are reviewed before they go live.</p>
+        <a id="login" class="btn" href="/api/auth/login" hidden>LOG IN WITH DISCORD</a>
+
+       
+        <div id="app" hidden>
+
+           
+            <div>
+                <section class="card">
+                    <h3>PICK A PAGE</h3>
+                    <label>
+                        Search a page to edit, or leave empty for a new one
+                        <input id="pageSearch" type="search" list="pages" placeholder="Page name, e.g. Luau" autocomplete="off">
+                    </label>
+                    <datalist id="pages"></datalist>
+                    <input type="hidden" id="page">
+                </section>
+
+                <section class="card">
+                    <h3>BASICS</h3>
+                    <label>
+                        Name
+                        <input id="name" placeholder="Mouse Sensor">
+                    </label>
+
+                    <div class="two">
+                        <label>
+                            Category
+                            <select id="main">
+                                <option>plot</option>
+                                <option>parts</option>
+                                <option>editor</option>
+                                <option>miscellaneous</option>
+                            </select>
+                        </label>
+                        <label>
+                            Subcategory
+                            <input id="sub" list="subs" placeholder="logic">
+                        </label>
+                    </div>
+                    <datalist id="subs"></datalist>
+
+                    <label>
+                        Description
+                        <textarea id="desc" placeholder="What is it and what does it do?"></textarea>
+                    </label>
+                </section>
+
+                <section class="card">
+                    <h3>MORE SECTIONS (OPTIONAL)</h3>
+                    <div id="sections"></div>
+
+                    <div class="tabs">
+                        <button data-tab="text" class="on">Text</button>
+                        <button data-tab="code">Code</button>
+                        <button data-tab="img">Image</button>
+                        <button data-tab="link">Link</button>
+                    </div>
+
+                    
+                    <div data-panel="text">
+                        <p>Categories and stuff for the page, call it anything you like</p>
+                        <div class="row">
+                            <input id="title" list="titles" placeholder="Section name, e.g. Nodes">
+                            <button id="addText">+ Add text</button>
+                        </div>
+                        <datalist id="titles">
+                            <option value="Nodes">
+                            <option value="attributes">
+                            <option value="modes">
+                            <option value="tip">
+                            <option value="example">
+                            <option value="credit">
+                        </datalist>
+                    </div>
+
+                  
+                    <div data-panel="code" hidden>
+                        <p>Shown in a code box with a Copy button.</p>
+                        <button id="addCode">+ Add code</button>
+                    </div>
+
+                    
+                    <div data-panel="img" hidden>
+                        <p>
+                            WebP only, under 600 KB.
+                            <a href="https://towebp.io/" target="_blank" rel="noopener">Convert your image to WebP</a>
+                        </p>
+                        <button id="addImg">+ Add image</button>
+                    </div>
+
+                    
+                    <div data-panel="link" hidden>
+                        <p>Click inside a text box first, then pick a page to link.</p>
+                        <input id="search" type="search" placeholder="Search pages…">
+                        <div id="results"></div>
+                    </div>
+                </section>
+
+                <section class="card">
+                    <h3>SEND IT</h3>
+                    <label>
+                        Thumbnail (WebP only, under 600 KB)
+                        <a href="https://towebp.io/" target="_blank" rel="noopener">Convert to WebP</a>
+                        <input type="file" id="thumb" accept="image/webp">
+                    </label>
+                    <label>
+                        Note for the reviewer
+                        <input id="note" placeholder="What did you change?">
+                    </label>
+                    <button id="submit" class="btn">SUBMIT FOR REVIEW</button>
+                </section>
+            </div>
+
+          
+            <div class="side">
+                <h3>PREVIEW</h3>
+                <iframe id="frame" src="item.html?preview=1" title="Page preview"></iframe>
+            </div>
+        </div>
+    </main>
+
+   
+    <footer>
+        <img src="assets/studioviwrse.png" class="studioverse-logo-footer">
+    </footer>
+
+    <script src="js/editor.js"></script>
+</body>
+
+</html>

@@ -165,7 +165,7 @@ function appendTextWithLinks(parent, text) {
 
         const anchor = document.createElement('a');
         anchor.className = 'item-link';
-        anchor.href = match[1];
+        if (/^(https:\/\/|[^:]*$)/i.test(match[1])) anchor.href = match[1];
         anchor.textContent = match[2];
         anchor.target = '_self';
         anchor.rel = 'noopener';
@@ -280,6 +280,12 @@ function renderInfoSections(info, id) {
             .filter(key => !RESERVED_INFO_KEYS.includes(key))
             .forEach(key => {
                 if (isImageKey(key)) {
+                    if (String(info[key]).startsWith('blob:')) {
+                        const added = buildInlineImage(id, 1);
+                        added.querySelector('img').src = info[key];
+                        container.appendChild(added);
+                        return;
+                    }
                     const n = parseInt(info[key], 10);
                     if (Number.isFinite(n) && n > 0) {
                         container.appendChild(buildInlineImage(id, n));
@@ -401,5 +407,38 @@ function setupBackButton() {
     });
 }
 
-setupBackButton();
-initItemPage();
+// the editor loads this page in a frame and sends it the unsaved content
+function initPreview() {
+    document.querySelectorAll('header, footer, .item-back, .item-edit-toggle, .loadingscreen').forEach(el => el.remove());
+    setupGalleryControls();
+    let galleryId = null;
+    let saved = [];
+    let latest = 0;
+
+    window.addEventListener('message', async event => {
+        if (event.origin !== location.origin || event.source !== window.parent) return;
+        const data = event.data;
+        const turn = ++latest;
+
+        document.getElementById('item-title-text').textContent = data.title;
+        renderCrumbs(data.entry);
+        renderInfoSections(data.info, data.id);
+
+        if (data.id !== galleryId) {
+            const slides = data.id ? await buildGallery(data.id) : [];
+            if (turn !== latest) return;
+            galleryId = data.id;
+            saved = slides;
+        }
+        gallerySlides = data.thumb ? [data.thumb, ...saved.filter(url => !url.startsWith(ASSETS_PATH))] : saved;
+        galleryIndex = 0;
+        renderGallery();
+    });
+}
+
+if (new URLSearchParams(location.search).has('preview')) {
+    initPreview();
+} else {
+    setupBackButton();
+    initItemPage();
+}

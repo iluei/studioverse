@@ -397,7 +397,7 @@
     font-family: "Inter", sans-serif;
     font-size: 0.9rem;
     line-height: 1.6;
-    color: var(--secondarytext);
+    color: var(--primarytext);
 
     margin-bottom: 2vh;
 }
