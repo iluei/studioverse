@@ -13,7 +13,7 @@ const readData = async (name, ref) => {
   const raw = await gh('studioverse', `/contents/data/${name}.json${ref ? `?ref=${ref}` : ''}`, { raw: true });
   return { raw, list: JSON.parse(raw) };
 };
-// start and end of every entry in the file, so only the edited one gets rewritten
+
 const spans = raw => {
   const found = [];
   let depth = 0, start = 0, quoted = false;
@@ -135,7 +135,7 @@ export default async function handler(req, res) {
     const old = await gh('svwiki-submissions', `/contents/pending/${file}`);
     await gh('svwiki-submissions', `/contents/pending/${file}`, send('DELETE', { message: `${folder}: ${record.id}`, sha: old.sha }));
 
-    const dm = await notify(record, action, reason).then(() => true, () => false);
+    const dm = await notify(record, action, reason).then(() => true, e => { console.error(e.message); return false; });
     res.json({ ok: true, dm });
   } catch (e) {
     res.status(e.status === 409 ? 409 : 502).json({ error: e.message });
