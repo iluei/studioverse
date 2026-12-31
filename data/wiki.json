@@ -259,7 +259,7 @@
     { "name": "Major Hacking Incidents", "main-category": "miscellaneous", "category": "events", "id": "major-hacking-incidents" },
     { "name": "StudioVerse Day", "main-category": "miscellaneous", "category": "events", "id": "studioverse-day" },
     { "name": "Subspace Furry Incident", "main-category": "miscellaneous", "category": "events", "id": "subspace-furry-incident" },
-    { "name": "StudioVersia ARMY Corp.", "main-category": "miscellaneous", "category": "groups", "id": "studioversia-army-corp" },
+    { "name": "StudioVersia Army Corp.", "main-category": "miscellaneous", "category": "groups", "id": "studioversia-army-corp" },
     { "name": "Liminark", "main-category": "miscellaneous", "category": "groups", "id": "liminark" },
     { "name": "Studioverse Overview", "main-category": "miscellaneous", "category": "groups", "id": "studioverse"},
     { "name": "Tetration", "main-category": "parts", "category": "logic", "id": "tetration" }
