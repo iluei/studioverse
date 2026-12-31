@@ -845,11 +845,5 @@
         "id": "studiobot",
         "name": "StudioBot",
         "description": "StudioBot is StudioVerse’s friendly AI assistant, equipped with endless knowledge and a passion for learning. He helps creators explore new ideas, understand complex concepts, solve problems and master coding, making every creative journey a little easier!"
-    },
-    {
-        "id": "tetration",
-        "name": "Tetration",
-        "description": "Tetration is a logic part that is repeated exponentiation. While previously only possible with (item.html?id=luau)[LuaSV], Tetration takes a base number and a height values. \nThe base number is exponentiated by itself however many times the height is. Example: 2 tetrated to 3 would be 2^2^2 or 16.",
-        "img": "1"
     }
 ]

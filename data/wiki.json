@@ -898,11 +898,5 @@
         "main-category": "miscellaneous",
         "category": "Character",
         "id": "studiobot"
-    },
-    {
-        "name": "Tetration",
-        "main-category": "parts",
-        "category": "",
-        "id": "tetration"
     }
 ]
