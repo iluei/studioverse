@@ -32,7 +32,7 @@ const WIKI_DATA_PATH = 'data/wiki.json';
 const ASSETS_PATH = 'assets/thumbnail/';
 
 const IMAGE_EXT = 'webp';
-const ASSET_VERSION = 2;
+const ASSET_VERSION = 3;
 
 let allEntries = [];
 let view = 'root';

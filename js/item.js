@@ -18,7 +18,7 @@ const ASSETS_PATH = 'assets/thumbnail/';
 const GALLERY_PATH = 'assets/gallery/';
 
 const IMAGE_EXT = 'webp';
-const ASSET_VERSION = 2;
+const ASSET_VERSION = 3;
 const MAX_GALLERY_IMAGES = 30;
 
 const RESERVED_INFO_KEYS = ['id', 'name', 'description'];
