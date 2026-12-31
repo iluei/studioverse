@@ -76,7 +76,8 @@ const MAIN_CATEGORIES = [
         description: 'Random Information about Random Stuff', 
         subCategories: {
             events: 'Events',
-            groups: 'Groups'
+            groups: 'Groups',
+            others: 'Others'
         } 
     }
 ];
