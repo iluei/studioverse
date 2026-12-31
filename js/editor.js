@@ -1,3 +1,18 @@
+// hai
+// TODO - 
+
+
+
+
+
+
+
+
+
+
+
+
+
 const $ = id => document.getElementById(id);
 let wiki, infos, sections = [], base = null, focused;
 

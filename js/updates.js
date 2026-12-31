@@ -1,6 +1,7 @@
 // かっこいいでしょ？
 
 
+/* TODO - somehow automate update logs with some roblox api */
 
 
 
