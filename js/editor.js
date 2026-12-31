@@ -118,7 +118,15 @@ async function init() {
     pages.set(e.name.toLowerCase(), e.id);
     $('pages').append(new Option(label));
   });
-  new Set(wiki.map(e => e.category)).forEach(c => $('subs').append(new Option(c)));
+  $('sub').onfocus = () => {
+    const inMain = wiki.filter(e => e['main-category'] === $('main').value && e.category);
+    const subs = new Set(inMain.map(e => e.category));
+    $('subs').replaceChildren(...[...subs].map(c => new Option(c)));
+  };
+  $('main').addEventListener('change', () => {
+    $('sub').value = '';
+    preview();
+  });
   $('pageSearch').oninput = e => {
     const q = e.target.value.trim().toLowerCase();
     const id = q ? pages.get(q) : '';
