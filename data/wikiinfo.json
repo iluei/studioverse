@@ -950,5 +950,25 @@
         "name": "StudioBot",
         "description": "Studiobot is StudioVerse’s friendly assistant, equipped with endless knowledge and a passion for learning. He helps creators explore new ideas, understand complex concepts, solve problems and master coding, making every creative journey a little easier!",
         "img": "1"
+    },
+    {
+        "id": "button",
+        "name": "Button",
+        "description": "Buttons are a advanced part and are very important when coming to creating a plot with certain mechanics or features with the downside of a limit to how many you can use",
+        "modes": "The button has three different modes varied on what the use for said button is for, said modes are the following:\n\n1. Activate\n2. Modify (Set by default)\n3. Reset",
+        "Activate (Mode)": "Activate as its label states is used for activating certain parts such as: Move Part, Spin Part, Teleport, Music and etcetera.\n\nUses for activate for example could be a working door or a moving entity",
+        "Modify (Mode)": "Modify as stated, modifies parts and is the default option used for buttons. \n\nModify can be used to make parts disappear or re-appear for a certain amount of time with certain properties remaining or disable a certain part.",
+        "Rest (Mode)": "Reset is the most simple mode of the 3, that being it resets certain parts e.g: Move Parts, Spin Parts, Physics Parts and more.\n\nReset is mostly used/can be used to reset a puzzle or reset a move part door",
+        "attributes": "A quick summary of attributes are that they are certain properties/actions a certain part can change/do, some attributes can be set to true/false while some may require a number and/or a decimal\n\nThe attributes of the button change between modes and extra information will be stated in brackets '()'\n\nTargets - Select targets/a target for the button\nSelect Targets - Select the targets of a buttons\n\nButton Type - Varies on what mode you choose\nActivate for everyone - Whether or not the button activates for all players (true/false)\n\nTimer - How long the button takes effect for\nTime Visible - Whether or not the timer is visible on screen (true or false)\nTimer Font - What font the timer uses\nTimer Gradient - Whether or not a timer has a gradient\nTimer Gradient Rotation - Whether or not the timer is rotated in a way\nTimer Position - Where the time is on the screen (the default being: 0.5, 0)\nTimer Size - What size said timer will be on the screen (the default being: 50)\nTimer transparency - Whether or not the timer will be transparent\nTimer DP - Whether or not the timer has a certain amount of decimal places\nTimer Direction - What direction the timer counts in (e.g: Down or Up)\n\nClick Distance - How many studs away the player can click a button (disabled at 0)\n\nDisable Parts - If the targets of a button becomes unable to interact with\nShow Random - Decides if and how many a random parts is chosen\nAdjust Effects - Decides whether or not the button can adjust the effects of a part\nInvert Effects - Decides if the button can invert Effects of a part (Modify only)\n\nButton Animation - Chooses if the button becomes NEON when activated\nFire On Enter - Chooses if the button activated upon entering the plot\n\nTouch Interaction - Decides if when a player touches it that it activates the button\nPhysics Interaction - Decides if a physics part touches it that it activates the button\nNPC Interaction - Decides if when a NPC touches it that it activates the button\nGear Interaction - Decides if when a Item/Gear touches it that it activates the button",
+        "img": "1",
+        "captions": {
+            "img": "Top 3 Attributes (In defaults)",
+            "img2": "Timer Attributes (In defaults)",
+            "img3": "Modification/Value Attributes (In defaults)",
+            "img4": "Interaction Attributed (In defaults)"
+        },
+        "img2": "2",
+        "img3": "3",
+        "img4": "4"
     }
 ]
