@@ -36,6 +36,7 @@ const ASSET_VERSION = 4;
 
 let allEntries = [];
 let pageDates = {};
+let filledPages = null;
 let view = 'root';
 let subCategory = 'all';
 
@@ -126,7 +127,14 @@ function buildCard(entry) {
     cell('item-title', entry.name || 'Untitled');
     cell('item-meta', entry.category ? subCategoryLabel(entry['main-category'], entry.category) : '—');
     cell('item-meta', formatDate(dates.added));
-    cell('item-meta item-outdated', isOutdated(dates.updated) ? '! POTENTIALLY OUTDATED' : '');
+    if (filledPages && entry.id && !filledPages.has(entry.id)) {
+        cell('item-meta item-outdated item-empty', '! EMPTY, NEEDS EDITING').addEventListener('click', event => {
+            event.preventDefault();
+            location.assign(`editor.html?id=${encodeURIComponent(entry.id)}`);
+        });
+    } else {
+        cell('item-meta item-outdated', isOutdated(dates.updated) ? '! POTENTIALLY OUTDATED' : '');
+    }
     const thumb = cell('item-thumb');
 
     if (entry.id) {
@@ -365,6 +373,7 @@ async function initWiki() {
 
         allEntries = await response.json();
         pageDates = await fetch('data/dates.json').then(r => r.ok ? r.json() : {}).catch(() => ({}));
+        filledPages = await fetch('data/wikiinfo.json').then(r => r.ok ? r.json() : null).then(list => list && new Set(list.map(i => i.id))).catch(() => null);
         setupSearch();
         renderAll();
     } catch (err) {

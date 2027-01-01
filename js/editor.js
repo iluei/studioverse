@@ -201,5 +201,12 @@ async function init() {
   $('app').hidden = false;
   say(`Logged in as ${me.name}`);
   load('');
+  const wanted = new URLSearchParams(location.search).get('id');
+  const page = wiki.find(w => w.id === wanted);
+  if (page) {
+    $('pageSearch').value = page.name;
+    $('page').value = page.id;
+    load(page.id);
+  }
 }
 init();

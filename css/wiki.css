@@ -471,3 +471,6 @@
 .item-title { font-size: 0.75rem; }
 .item-meta { font-size: 0.82rem; }
 .item-letter { font-size: 1.3rem; }
+.item-empty:hover {
+    text-decoration: underline;
+}
