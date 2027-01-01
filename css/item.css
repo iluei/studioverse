@@ -13,17 +13,6 @@
 
 
 
-
-
-
-
-
-
-
-
-
-
-
 .item-page {
     --c: var(--accent);
 
@@ -533,4 +522,13 @@ a.item-crumb:hover {
     margin-top: 8px;
     font-size: 0.85rem;
     opacity: 0.7;
+}
+
+.item-inline-image-section > .item-inline-image,
+.item-inline-image-section > .item-image-caption {
+    grid-column: -2 / -1;
+}
+
+.item-image-caption {
+    color: var(--primarytext);
 }
