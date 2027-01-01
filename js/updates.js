@@ -37,17 +37,25 @@ function escapeHtml(text) {
 }
 
 function renderInline(text) {
+    const held = [];
+    const hold = html => `\u0000${held.push(html) - 1}\u0000`;
+    const link = (url, label) => hold(`<a href="${url}" target="_blank" rel="noopener">${label}</a>`);
     let out = escapeHtml(text);
 
-    out = out.replace(/`([^`]+)`/g, '<code>$1</code>');
-    out = out.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
-    out = out.replace(/(^|[\s(])(https?:\/\/[^\s<)]+)/g, '$1<a href="$2" target="_blank" rel="noopener">$2</a>');
+    out = out.replace(/`([^`]+)`/g, (_, code) => hold(`<code>${code}</code>`));
+    out = out.replace(/!\[([^\]]*)\]\(((?:https?:\/\/|assets\/)[^\s)]+)\)/g, (_, alt, url) =>
+        link(url, `<img src="${url}" alt="${alt}" loading="lazy" style="max-width:100%;height:auto">`));
+    out = out.replace(/\[([^\]]+)\]\(((?:https?:\/\/|assets\/)[^\s)]+)\)/g, (_, label, url) => link(url, label));
+    out = out.replace(/https?:\/\/(?:(?!&lt;|&gt;|&quot;)[^\s<\u0000])+/g, match => {
+        const url = match.replace(/[.,!?:;*_~|)\]]+$/, '');
+        return link(url, url) + match.slice(url.length);
+    });
     out = out.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
     out = out.replace(/__(.+?)__/g, '<u>$1</u>');
     out = out.replace(/(^|[^*\w])\*(?!\s)(.+?)\*(?!\w)/g, '$1<em>$2</em>');
     out = out.replace(/(^|[^\w])_(?!\s)(.+?)_(?!\w)/g, '$1<em>$2</em>');
 
-    return out;
+    return out.replace(/\u0000(\d+)\u0000/g, (_, i) => held[i]);
 }
 
 function renderBody(body) {
@@ -93,6 +101,16 @@ function renderBody(body) {
 }
 
 function formatDate(iso) {
+    if (String(iso).includes('T')) {
+        return new Date(iso).toLocaleString('en-US', {
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric',
+            hour: 'numeric',
+            minute: '2-digit'
+        });
+    }
+
     const parts = String(iso || '').split('-').map(Number);
     if (parts.length !== 3 || parts.some(Number.isNaN)) return iso || '';
 
@@ -118,14 +136,17 @@ function fetchProfile(username) {
     return profileCache[username];
 }
 
-function buildDevCard(rawUsername) {
-    const username = String(rawUsername).replace(/^@/, '');
+function buildDevCard(dev) {
+    const discord = dev.discord;
+    const username = String(discord || dev).replace(/^@/, '');
 
-    const card = document.createElement('a');
+    const card = document.createElement(discord ? 'div' : 'a');
     card.className = 'dev-card';
-    card.href = `https://www.roblox.com/search/users?keyword=${encodeURIComponent(username)}`;
-    card.target = '_blank';
-    card.rel = 'noopener';
+    if (!discord) {
+        card.href = `https://www.roblox.com/search/users?keyword=${encodeURIComponent(username)}`;
+        card.target = '_blank';
+        card.rel = 'noopener';
+    }
 
     const avatar = document.createElement('div');
     avatar.className = 'dev-card-avatar';
@@ -136,7 +157,7 @@ function buildDevCard(rawUsername) {
 
     const label = document.createElement('span');
     label.className = 'dev-card-label';
-    label.textContent = 'Developer';
+    label.textContent = discord ? 'Discord' : 'Developer';
 
     const name = document.createElement('span');
     name.className = 'dev-card-name';
@@ -149,7 +170,7 @@ function buildDevCard(rawUsername) {
     info.append(label, name, handle);
     card.append(avatar, info);
 
-    fetchProfile(username).then(p => {
+    if (!discord) fetchProfile(username).then(p => {
         name.textContent = p.displayName || p.name;
         if (p.profile) card.href = p.profile;
         handle.textContent = `@${p.name}`;
@@ -179,13 +200,6 @@ function buildCard(entry) {
     const meta = document.createElement('div');
     meta.className = 'update-card-meta';
 
-    if (entry.version) {
-        const version = document.createElement('span');
-        version.className = 'update-version';
-        version.textContent = `v${String(entry.version).replace(/^v/i, '')}`;
-        meta.appendChild(version);
-    }
-
     if (entry.category) {
         const cat = document.createElement('span');
         cat.className = 'update-category';
@@ -202,7 +216,7 @@ function buildCard(entry) {
 
     const title = document.createElement('h2');
     title.className = 'update-card-title';
-    title.textContent = entry.title || 'Untitled';
+    title.textContent = entry.title || formatDate(entry.date);
 
     const body = document.createElement('div');
     body.className = 'update-card-body';
@@ -213,7 +227,7 @@ function buildCard(entry) {
     card.appendChild(body);
 
     const devs = [].concat(entry.developers || entry.username || [])
-        .map(d => (typeof d === 'string' ? d : d && d.username))
+        .map(d => (typeof d === 'string' ? d : d && (d.discord ? d : d.username)))
         .filter(Boolean);
 
     if (devs.length) {
