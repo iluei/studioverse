@@ -13,6 +13,17 @@
 
 
 
+
+
+
+
+
+
+
+
+
+
+
 .item-page {
     --c: var(--accent);
 
@@ -531,4 +542,19 @@ a.item-crumb:hover {
 
 .item-image-caption {
     color: var(--primarytext);
+}
+
+.item-log {
+    margin-top: 32px;
+    padding-top: 20px;
+    border-top: 1px solid var(--subtlebordercolor);
+    font-size: 0.85rem;
+    color: var(--secondarytext);
+}
+
+.item-log ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    line-height: 1.8;
 }

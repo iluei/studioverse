@@ -345,6 +345,18 @@ function renderCrumbs(entry) {
     });
 }
 
+async function renderUpdateLog(id) {
+    const dates = await fetch('data/dates.json').then(r => r.ok ? r.json() : {}).catch(() => ({}));
+    const log = dates[id]?.log || [];
+    document.getElementById('item-log-list').replaceChildren(...log.map(({ by, at }) => {
+        const row = document.createElement('li');
+        const when = new Date(at).toLocaleString('en-US', { month: '2-digit', day: '2-digit', year: 'numeric', hour: 'numeric', minute: '2-digit' });
+        row.textContent = `${by} — ${when}`;
+        return row;
+    }));
+    document.getElementById('item-log').hidden = !log.length;
+}
+
 async function initItemPage() {
     const titleEl = document.getElementById('item-title-text');
 
@@ -358,6 +370,7 @@ async function initItemPage() {
     }
 
     setupGalleryControls();
+    renderUpdateLog(id);
 
     try {
         const [wikiRes, infoRes] = await Promise.all([

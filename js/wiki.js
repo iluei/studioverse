@@ -99,8 +99,7 @@ function getCard(entry) {
 function formatDate(value) {
     if (!value) return '—';
     const date = new Date(value);
-    const day = date.toLocaleDateString('en-US', { month: '2-digit', day: '2-digit', year: 'numeric' });
-    return day;
+    return date.toLocaleString('en-US', { month: '2-digit', day: '2-digit', year: 'numeric', hour: 'numeric', minute: '2-digit' });
 }
 
 function isOutdated(value) {
@@ -126,7 +125,7 @@ function buildCard(entry) {
     const dates = pageDates[entry.id] || {};
     cell('item-title', entry.name || 'Untitled');
     cell('item-meta', entry.category ? subCategoryLabel(entry['main-category'], entry.category) : '—');
-    cell('item-meta', formatDate(dates.added));
+    cell('item-meta', `Last Updated: ${formatDate(dates.updated)}`);
     if (filledPages && entry.id && !filledPages.has(entry.id)) {
         cell('item-meta item-outdated item-empty', '! EMPTY, NEEDS EDITING').addEventListener('click', event => {
             event.preventDefault();

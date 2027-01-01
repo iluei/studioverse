@@ -91,7 +91,7 @@ async function publish(record, force) {
 
   const dates = await readData('dates', head).then(d => d.list, e => { if (e.status === 404) return {}; throw e; });
   const now = new Date().toISOString();
-  dates[id] = { added: dates[id]?.added || now, updated: now };
+  dates[id] = { added: dates[id]?.added || now, updated: now, log: [{ by: author.username, at: now }, ...(dates[id]?.log || [])].slice(0, 10) };
   tree.push({ path: 'data/dates.json', mode: '100644', type: 'blob', content: JSON.stringify(dates, null, 4) });
 
   const parent = await gh('studioverse', `/git/commits/${head}`);
