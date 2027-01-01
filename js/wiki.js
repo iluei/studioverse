@@ -35,6 +35,7 @@ const IMAGE_EXT = 'webp';
 const ASSET_VERSION = 4;
 
 let allEntries = [];
+let pageDates = {};
 let view = 'root';
 let subCategory = 'all';
 
@@ -94,15 +95,40 @@ function getCard(entry) {
     return card;
 }
 
+function formatDate(value) {
+    if (!value) return '—';
+    const date = new Date(value);
+    const day = date.toLocaleDateString('en-US', { month: '2-digit', day: '2-digit', year: 'numeric' });
+    const time = date.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+    return `${day} -- ${time}`;
+}
+
+function isOutdated(value) {
+    if (!value) return false;
+    const limit = new Date(value);
+    limit.setMonth(limit.getMonth() + 1);
+    return Date.now() >= limit.getTime();
+}
+
 function buildCard(entry) {
     const card = document.createElement('a');
     card.className = 'item-card';
     card.href = entry.id ? `item.html?id=${encodeURIComponent(entry.id)}` : '#';
-    card.dataset.mainCategory = entry['main-category'] || '';
-    card.dataset.category = entry.category || '';
 
-    const thumb = document.createElement('div');
-    thumb.className = 'item-thumb';
+    const cell = (className, text = '') => {
+        const el = document.createElement('span');
+        el.className = className;
+        el.textContent = text;
+        card.appendChild(el);
+        return el;
+    };
+
+    const dates = pageDates[entry.id] || {};
+    cell('item-title', entry.name || 'Untitled');
+    cell('item-meta', entry.category ? subCategoryLabel(entry['main-category'], entry.category) : '—');
+    cell('item-meta', formatDate(dates.added));
+    cell('item-meta item-outdated', isOutdated(dates.updated) ? '! POTENTIALLY OUTDATED' : '');
+    const thumb = cell('item-thumb');
 
     if (entry.id) {
         const img = document.createElement('img');
@@ -111,18 +137,6 @@ function buildCard(entry) {
         attachImage(img, entry.id);
         thumb.appendChild(img);
     }
-
-    const title = document.createElement('span');
-    title.className = 'item-title';
-    title.textContent = entry.name || 'Untitled';
-
-    const meta = document.createElement('span');
-    meta.className = 'item-meta';
-    meta.textContent = entry.category ? subCategoryLabel(entry['main-category'], entry.category) : '';
-
-    card.appendChild(thumb);
-    card.appendChild(title);
-    card.appendChild(meta);
 
     return card;
 }
@@ -140,7 +154,7 @@ function renderTitle() {
 
 function toggleSearchBar() {
     const searchBar = document.getElementById('wiki-search-bar');
-    searchBar.style.display = view === 'root' ? 'none' : '';
+    searchBar.style.display = '';
 }
 
 function makeBackButton() {
@@ -154,9 +168,7 @@ function makeBackButton() {
 
     btn.appendChild(label);
     btn.addEventListener('click', () => {
-        view = 'root';
-        subCategory = 'all';
-        renderAll();
+        switchView('root');
     });
 
     return btn;
@@ -168,38 +180,60 @@ function renderCategoryRow() {
     row.classList.remove('is-leaving');
     row.classList.toggle('category-row-root', view === 'root');
 
+    clearInterval(renderCategoryRow.timer);
+
     if (view === 'root') {
+        const rotators = [];
         MAIN_CATEGORIES.forEach(main => {
+            const pages = allEntries.filter(e => e['main-category'] === main.id);
             const btn = document.createElement('button');
             btn.className = 'main-category-card';
             btn.dataset.mainCategory = main.id;
 
-            const header = document.createElement('span');
-            header.className = 'card-headers';
-            header.textContent = main.label;
+            const add = (className, text = '') => {
+                const el = document.createElement('span');
+                el.className = className;
+                el.textContent = text;
+                btn.appendChild(el);
+                return el;
+            };
 
-            const description = document.createElement('span');
-            description.className = 'card-description';
-            description.textContent = main.description || '';
+            add('card-headers', main.label);
+            add('card-description', main.description || '');
+            add('card-count', `${pages.length} ${pages.length === 1 ? 'page' : 'pages'}`);
+            rotators.push({ box: add('card-thumbs'), pages });
 
-            const link = document.createElement('span');
-            link.className = 'card-link';
-            link.textContent = 'Take a Lookie →';
-
-            const mark = document.createElement('span');
-            mark.className = 'card-watermark';
-            mark.setAttribute('aria-hidden', 'true');
-            mark.textContent = main.label;
-
-            btn.appendChild(mark);
-            btn.appendChild(header);
-            btn.appendChild(description);
-            btn.appendChild(link);
-
-            btn.addEventListener('click', () => chooseCategory(btn, main.id));
+            btn.addEventListener('click', () => {
+                switchView(main.id);
+            });
 
             row.appendChild(btn);
         });
+
+        const shuffle = () => rotators.forEach(rotator => {
+            const { box, pages } = rotator;
+            if (pages.length === 1 && box.firstChild) return;
+            const picks = pages.filter(p => p !== rotator.last).sort(() => Math.random() - 0.5).slice(0, 1);
+            if (!picks.length) picks.push(...pages);
+            rotator.last = picks[0];
+            box.replaceChildren(...picks.map(entry => {
+                const img = document.createElement('img');
+                img.alt = '';
+                attachImage(img, entry.id);
+                img.loading = 'eager';
+                return img;
+            }));
+        });
+        shuffle();
+        renderCategoryRow.timer = setInterval(() => {
+            rotators.forEach(({ box, pages }) => {
+                if (pages.length > 1) box.classList.add('fading');
+            });
+            setTimeout(() => {
+                shuffle();
+                rotators.forEach(({ box }) => box.classList.remove('fading'));
+            }, 400);
+        }, 2500);
         return;
     }
 
@@ -257,18 +291,14 @@ function renderItems() {
     const grid = document.getElementById('item-grid');
     grid.replaceChildren();
 
-    if (view === 'root') {
-        const empty = document.createElement('p');
-        empty.className = 'item-grid-empty';
-        empty.textContent = 'come pick a category above to browse';
-        grid.appendChild(empty);
-        return;
-    }
+    const query = document.querySelector('.wiki-search-box input').value.trim();
+    document.getElementById('category-row').hidden = view === 'root' && query !== '';
+    if (view === 'root' && !query) return;
 
     const entries = currentFilteredEntries();
 
     if (entries.length === 0) {
-        const hasAny = allEntries.some(e => e['main-category'] === view);
+        const hasAny = view === 'root' || allEntries.some(e => e['main-category'] === view);
         const empty = document.createElement('p');
         empty.className = 'item-grid-empty';
         empty.textContent = hasAny ? 'No entries match your search.' : 'Coming soon.';
@@ -292,28 +322,20 @@ function playEnter() {
     playEnter.timer = setTimeout(() => grid.classList.remove('entering'), 1400);
 }
 
-function chooseCategory(btn, id) {
-    const row = document.getElementById('category-row');
-    if (row.classList.contains('is-leaving')) return;
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    row.querySelectorAll('.main-category-card').forEach(card => {
-        card.getAnimations().forEach(animation => animation.finish());
-    });
-    void row.offsetWidth;
-    row.classList.add('is-leaving');
-    btn.classList.add('is-chosen');
-    clearTimeout(chooseCategory.timer);
-    chooseCategory.timer = setTimeout(() => {
-        view = id;
+function switchView(next) {
+    const parts = ['wiki-title-text', 'category-row', 'item-grid'].map(id => document.getElementById(id));
+    parts.forEach(el => el.classList.add('view-fade', 'view-out'));
+    clearTimeout(switchView.timer);
+    switchView.timer = setTimeout(() => {
+        view = next;
         subCategory = 'all';
         renderAll();
-        playEnter();
         window.scrollTo({ top: 0 });
-    }, reduce ? 0 : 600);
+        parts.forEach(el => el.classList.remove('view-out'));
+    }, 250);
 }
 
 function renderAll() {
-    clearTimeout(chooseCategory.timer);
     renderTitle();
     toggleSearchBar();
     renderCategoryRow();
@@ -333,6 +355,7 @@ async function initWiki() {
         if (!response.ok) throw new Error(`Failed to load ${WIKI_DATA_PATH}`);
 
         allEntries = await response.json();
+        pageDates = await fetch('data/dates.json').then(r => r.ok ? r.json() : {}).catch(() => ({}));
         setupSearch();
         renderAll();
     } catch (err) {

@@ -42,15 +42,21 @@ function extractYoutubeId(url) {
     return null;
 }
 
-async function fetchYoutubeTitle(videoId) {
+async function fetchYoutubeInfo(videoId) {
     try {
         const res = await fetch(`https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v=${videoId}`);
-        if (!res.ok) return null;
-        const data = await res.json();
-        return data.title || null;
+        return res.ok ? await res.json() : {};
     } catch (err) {
-        return null;
+        return {};
     }
+}
+
+function addCell(parent, className, text) {
+    const el = document.createElement('span');
+    el.className = className;
+    el.textContent = text;
+    parent.appendChild(el);
+    return el;
 }
 
 function closeModal() {
@@ -63,7 +69,8 @@ function handleModalKeydown(event) {
     if (event.key === 'Escape') closeModal();
 }
 
-function openModal(videoId, title) {
+function openModal(videoId, entry) {
+    const title = entry.title || 'Untitled';
     const overlay = document.createElement('div');
     overlay.id = 'tutorial-modal-overlay';
     overlay.className = 'tutorial-modal-overlay';
@@ -90,13 +97,19 @@ function openModal(videoId, title) {
 
     player.appendChild(iframe);
 
-    const caption = document.createElement('span');
-    caption.className = 'tutorial-modal-title';
-    caption.textContent = title || '';
+    const info = document.createElement('div');
+    info.className = 'tutorial-modal-info';
+    addCell(info, 'tutorial-title', title);
+    addCell(info, 'tutorial-meta', entry.creator || '—');
 
-    modal.appendChild(closeBtn);
-    modal.appendChild(player);
-    modal.appendChild(caption);
+    const link = document.createElement('a');
+    link.className = 'tutorial-modal-link';
+    link.href = `https://www.youtube.com/watch?v=${videoId}`;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.textContent = 'view on youtube';
+
+    modal.append(closeBtn, player, info, link);
     overlay.appendChild(modal);
 
     overlay.addEventListener('click', event => {
@@ -114,36 +127,21 @@ function buildCard(entry) {
     card.className = 'tutorial-card';
     card.type = 'button';
 
-    const media = document.createElement('div');
-    media.className = 'tutorial-media';
+    addCell(card, 'tutorial-title', entry.title || 'Untitled');
+    addCell(card, 'tutorial-meta', entry.creator || '—');
+    const media = addCell(card, 'tutorial-media', '');
 
     if (videoId) {
         const thumb = document.createElement('img');
         thumb.className = 'tutorial-thumb';
-        thumb.src = `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`;
-        thumb.alt = entry.title || '';
+        thumb.src = `https://img.youtube.com/vi/${videoId}/mqdefault.jpg`;
+        thumb.alt = '';
         media.appendChild(thumb);
     }
 
-    const overlay = document.createElement('div');
-    overlay.className = 'tutorial-overlay';
-    media.appendChild(overlay);
-
-    const playIcon = document.createElement('span');
-    playIcon.className = 'tutorial-play-icon';
-    playIcon.textContent = '▶';
-    media.appendChild(playIcon);
-
-    const title = document.createElement('span');
-    title.className = 'tutorial-title';
-    title.textContent = entry.title || 'Untitled';
-    media.appendChild(title);
-
-    card.appendChild(media);
-
     card.addEventListener('click', () => {
         if (!videoId) return;
-        openModal(videoId, entry.title);
+        openModal(videoId, entry);
     });
 
     return card;
@@ -195,10 +193,11 @@ async function initTutorials() {
         }
 
         await Promise.all(allTutorials.map(async entry => {
-            if (entry.title) return;
             const videoId = extractYoutubeId(entry.youtube);
             if (!videoId) return;
-            entry.title = await fetchYoutubeTitle(videoId) || 'Untitled';
+            const info = await fetchYoutubeInfo(videoId);
+            entry.title = entry.title || info.title || 'Untitled';
+            entry.creator = entry.creator || info.author_name;
         }));
 
         setupSearch();

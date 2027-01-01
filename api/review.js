@@ -89,6 +89,11 @@ async function publish(record, force) {
   tree.push({ path: 'data/wiki.json', mode: '100644', type: 'blob', content: upsert(wiki.raw, after.entry, true) });
   tree.push({ path: 'data/wikiinfo.json', mode: '100644', type: 'blob', content: upsert(infos.raw, info, false) });
 
+  const dates = await readData('dates', head).then(d => d.list, e => { if (e.status === 404) return {}; throw e; });
+  const now = new Date().toISOString();
+  dates[id] = { added: dates[id]?.added || now, updated: now };
+  tree.push({ path: 'data/dates.json', mode: '100644', type: 'blob', content: JSON.stringify(dates, null, 4) });
+
   const parent = await gh('studioverse', `/git/commits/${head}`);
   const made = await gh('studioverse', '/git/trees', send('POST', { base_tree: parent.tree.sha, tree }));
   const commit = await gh('studioverse', '/git/commits', send('POST', { message: `Wiki: ${id} by ${author.username} (${author.id})`, tree: made.sha, parents: [head] }));

@@ -56,9 +56,7 @@
 
     let pos = reduce ? 0 : -1.8;
     let target = 0;
-    let R = 600;
-    let gap = 34;
-    let tx = 0, ty = 0, cx = 0, cy = 0;
+    let spacing = 400;
     let dragging = false, startX = 0, startPos = 0, moved = 0, lastX = 0, lastT = 0, vel = 0;
     let leave = 0, leaving = false, leaveHref = null;
 
@@ -70,9 +68,7 @@
         panW = Math.round(panH * ratio);
         ww = world.clientWidth;
         if (pano) pano.style.backgroundSize = panW + 'px ' + panH + 'px';
-        const w = slots[0].offsetWidth;
-        gap = window.innerWidth < 700 ? 40 : 34;
-        R = w / (2 * Math.tan(gap * Math.PI / 360)) * 1.2;
+        spacing = slots[0].offsetWidth * (window.innerWidth < 700 ? 0.92 : 1.02);
     }
 
     function go(i) {
@@ -85,20 +81,19 @@
     }
 
     function render() {
-        const dolly = leave * (R + 380);
-        ring.style.transform = `translateZ(${-R + dolly}px) rotateX(${cy * -3}deg) rotateY(${cx * 4}deg)`;
+        ring.style.transform = `scale(${1 + leave})`;
 
         slots.forEach((slot, i) => {
             const o = wrap(i - pos);
             const d = Math.abs(o);
-            slot.style.transform = `translate(-50%, -50%) rotateY(${o * gap}deg) translateZ(${R}px)`;
-            const alpha = Math.max(0, Math.min(1, 1.9 - d * 0.95));
+            const scale = 1 - Math.min(d, 1) * 0.18;
+            slot.style.transform = `translate(-50%, -50%) translateX(${o * spacing}px) scale(${scale})`;
+            const alpha = d <= 1 ? 1 - d * 0.45 : Math.max(0, 0.55 * (1.8 - d) / 0.8);
             slot.style.opacity = alpha.toFixed(3);
-            slot.style.visibility = alpha < 0.2 ? 'hidden' : 'visible';
+            slot.style.visibility = alpha < 0.05 ? 'hidden' : 'visible';
             slot.style.zIndex = String(100 - Math.round(d * 10));
-            slot.style.setProperty('--dim', Math.min(d, 1).toFixed(3));
             slot.classList.toggle('is-active', d < 0.5);
-            slot.style.pointerEvents = d > 1.6 ? 'none' : 'auto';
+            slot.style.pointerEvents = d > 1.4 ? 'none' : 'auto';
         });
 
         const active = mod(Math.round(pos));
@@ -135,9 +130,6 @@
             if (Math.abs(target - pos) < 0.0004) pos = target;
         }
 
-        cx += (tx - cx) * 0.08;
-        cy += (ty - cy) * 0.08;
-
         if (leaving) {
             leave += (1 - leave) * 0.09;
             if (leave > 0.985 && leaveHref) {
@@ -163,9 +155,6 @@
     });
 
     window.addEventListener('pointermove', event => {
-        const rect = world.getBoundingClientRect();
-        tx = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
-        ty = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
         if (!dragging) return;
         const dx = event.clientX - startX;
         moved = Math.max(moved, Math.abs(dx));
