@@ -944,5 +944,11 @@
         "description": "Tetration is a logic part that is repeated exponentiation. It was previously possible with (item.html?id=luau)[LuaSV].",
         "How it works": "Tetration takes the Base Num (input 1) and puts it to itselfs power however many times the Height Num (input 2) is.\nExample: 3 tetrated to 3 would be 3^3^3",
         "img": "1"
+    },
+    {
+        "id": "studiobot",
+        "name": "StudioBot",
+        "description": "Studiobot is StudioVerse’s friendly assistant, equipped with endless knowledge and a passion for learning. He helps creators explore new ideas, understand complex concepts, solve problems and master coding, making every creative journey a little easier!",
+        "img": "1"
     }
 ]
