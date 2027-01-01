@@ -1,6 +1,7 @@
 // tutoriaial palge
 
 // TODO - remove the stupid comments below during a large commit
+// TODO - remove https://www.youtube.com/watch?v=0yaFR9eUhvU off the tutorials page after a commit
 
 
 

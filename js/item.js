@@ -1,6 +1,6 @@
 // page handler thingy
 
-
+// TODO - comments page on each pages
 
 
 
