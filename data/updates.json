@@ -1,103 +1,123 @@
-
 [
   {
     "date": "2026-10-09",
     "version": "v19798",
     "title": "Added mouse sensor, device sensor, dropdown search and more",
     "category": "Game",
-    "username": ["coworealyes", "impastta"],
+    "username": [
+      "coworealyes",
+      "impastta"
+    ],
     "body": "## Additions\n- Added **Direction** and **Euler Angle** to the Get block.\n- Added a new shape: **Flat Corner Wedge** (Shapes > Triangular).\n- Added the **Mouse Sensor**, which outputs your mouse position on screen, the 3D position it's pointing at, and its distance from the center of the screen.\n- Added the **Device Sensor**. Output 1 identifies the device you're playing on (PC, mobile, console, or VR), while Output 2 returns TRUE if it matches the device selected in its settings.\n- Added a **Reset** input to the Clone Part. Turning it on destroys every clone created by that Clone Part.\n- Added a **Keep Pulses** option to Delay. When enabled, each change is delayed independently, allowing even one-frame pulses to pass through.\n- Added a new world setting: **Reset Logic on Enter** (off by default). When enabled, every logic block returns to its starting values when someone enters your obby, preventing counts, memory, and other values from carrying over from previous visits.\n- Added a **Viewer Avatar** option to mannequins, allowing each player to see the mannequin wearing their own avatar, including clothes, accessories, colors, face, and special head meshes.\n\n## Fixes\n- Fixed an error that could occur when switching edit tools immediately after entering edit mode.\n- Applied many other minor fixes.\n\nSpecial thanks to **@cowo** (*myself*) and **@TotallyPasta** for working on this update!"
   },
-
   {
     "date": "2026-10-10",
     "version": "v19850",
     "title": "Added Displayer block",
     "category": "Game",
-    "username":["coworealyes"],
+    "username": [
+      "coworealyes"
+    ],
     "body": "## Additions\n- Added the **Displayer** block, which draws pixels on a **6×6 display** using X and Y coordinates.\n- **X** controls the horizontal position, while **Y** controls the vertical position. Both coordinates range from `0` to `6`.\n- Set the **Draw** input to `true` to draw a pixel at the specified coordinates.\n- Use the **Erase** input to erase the pixel at the specified coordinates.\n- The **Color** input determines the pixel's color.\n\n## Notes\n- The **Luau block** is the recommended way to use the Displayer block.\n- I think I'll start working on StudioVerse again!\n\n## Sneak Peek\n- The next logic update may introduce a feature that allows the **Luau block to create GUIs/UI** 👀"
   },
-
-  
   {
     "date": "2026-10-31",
     "version": "v20591",
     "title": "The long awaited update is here — NPCs and Presets!",
     "category": "Game",
-    "username": ["coworealyes"],
+    "username": [
+      "coworealyes"
+    ],
     "body": "## NPCs... and Presets!\n\n## Additions\n- Added **4 new logic blocks**.\n- **NPC Parts** released as SV+.\n- Some skyboxes are now SV+.\n- **Presets** are now available!\n- Screen is now resizable.\n- Tokens are now earnable and can be used to purchase presets.\n- **Physics Enabler** released.\n- Gifting is now available for Developer Products and Game Passes.\n- Added `Landed` to the Event logic block.\n- Introduced a new logic type: **Vector2**.\n- Actuator now supports **Transparency** and **Color3** editing.\n- And so much more!\n\n## Known Issues\n- Saving currently doesn't work for some reason. A patch will be released soon.\n- Expect bugs. Patches will be released gradually as issues are reported.\n\n## IMPORTANT\n**THIS IS ONLY PART 1 OF THE UPDATE!**"
   },
-
-  
   {
     "date": "2026-11-05",
     "version": "v21097",
     "title": "Coding Update & Logic Update",
     "category": "Game",
-    "username": ["coworealyes"],
+    "username": [
+      "coworealyes"
+    ],
     "body": "## Additions\n- Added the **Code Editor**.\n  - You can now write code without leaving the game or using a different website.\n- Added syntax coloring to buffers.\n\n## Fixes & Improvements\n- Fixed the Get block's camera position updating.\n  - It now returns the position of your camera within your plot.\n- Updated the Luau block's model and renamed it to **LuaSv**.\n\n![LuaSv Block](https://media.discordapp.net/attachments/1522499850250354780/1567967712737493053/Screenshot_2026-11-05_214221.png?ex=6aeec3fa&is=6aed727a&hm=be062348ac838fb14adccb03d4b223cfd3f24f16cdcf707d0536f48272f681f8&=&format=webp&quality=lossless&width=512&height=444)\n\n## Major Changes\n- LuaSv now saves its code in a **StringValue**, which is expected to resolve previous saving issues."
   },
-
   {
     "date": "2026-12-06",
     "version": "v21231",
     "title": "Marketplace Update",
     "category": "Game",
-    "username": ["bluddsv"],
+    "username": [
+      "bluddsv"
+    ],
     "body": "## Additions\n- Introduced **SV Coins**, a brand-new in-game currency!\n- Added the **Marketplace**, where players can buy and sell community-created content, including **Presets, Gate Skins, Codes, and more**.\n- **SV Coins** can be earned through **Featured Plots** and **Daily Rewards**.\n- **Custom Gate Skins** are now available and can be purchased using SV Coins.\n- **NPCs are back!**\n- Added the **Emote Trigger** and other new logic features.\n- And much more!"
   },
-
   {
     "date": "2026-12-26",
     "version": "v21285",
     "title": "Social Update",
     "category": "Game",
-    "username": ["bluddsv"],
+    "username": [
+      "bluddsv"
+    ],
     "body": "## Additions\n- Added the **Data Block**, which permanently saves data even after leaving. It has three modes:\n  - **Mode 1:** Saves 16-character strings.\n  - **Mode 2:** Saves 6 booleans.\n  - **Mode 3:** Creates a leaderboard.\n- Added a **Lounge** in the middle of the map for socializing and playing games.\n- Added two new effects: **Beam** and **Trail**.\n- Added three new gears: **Trowel**, **Blow Dryer**, and **Boombox**.\n- Added **Stickers**, allowing players to select chat presets through the emote wheel.\n- Added **Emote Pairing**, allowing players to perform emotes together through the prompt above another player's head.\n- Added **7 new emotes**: Randy Dance (500), Singing (750, microphone prop), Reflux (750), Moon Walk (650, fedora prop), High Five (500, emote pair), Dinnerbone (100), and Bear Walk (100).\n- Added **6 new gate skins**: Potato, Racky, Idiot, Edit, Floppa, and StudioVerse (Japanese).\n- Added pitch and real-time control inputs to the Music Part.\n- Added **Votekicking** using `/votekick` or `/vk`, followed by a username and optional reason. Has a 5-minute server cooldown.\n- Added server and global messages and polls for moderators.\n- Added a new OST: **StudioVerse OST - Track 2 (Jolly)**, made by @aydiekoi.\n- Added loading screen music, also made by @aydiekoi.\n- Added audio previews to the Audio Searcher plugin.\n- Added the ability to purchase an additional plot slot for 500 coins.\n- Added the **Marketplace Plugin**, allowing players to search for accessories and clothing without leaving the game.\n- Added the **Chat Plugin**, allowing players without available chat access to activate the Chat Part through settings.\n- Added a **Rejoin Button** in settings to return to the same server.\n- Added new meshes: Squid, Slingshot, Gilla, and Bloxiade.\n- Added the **Ragdolled** property to ragdoll characters.\n- Added the **Player Scale** property, allowing character scaling from 0.1 to 10.\n- Added two new world configurations: **Freeze Physics Until Loaded World** and **Logic Performance Mode**.\n- Added a new genre: **Find The**.\n- Added the **Lobby Time** setting.\n- Added emote music previews through the Marketplace.\n- Added the ability to purchase SV Coins using Robux and gift them to other players.\n- Added **Daily Rewards**, with increasing rewards for consecutive daily logins. Streaks reset after 48 hours, and maintaining a 7-day streak grants 250 coins daily.\n- Added a logic cap to prevent events from dropping.\n- Added confirmation buttons when moving teleport and frame positions.\n- Added a **Diamond Chat Tag** for SV+ users.\n\n## Changes\n- Revamped the UI to be more minimal and modern.\n- Made Dance1, Dance2, and Dance3 emotes free.\n- Disabled streaming due to issues where physics parts would not function properly. Low-end devices may experience increased lag.\n- Event plots now display their thumbnails.\n- Moved the new slot button to the front for easier access.\n- Changed the Talented tag color to pastel pink (#ff79c6).\n- Enabled Virtual Cursor Mode for console users.\n\n## Fixes\n- Fixed moving parts misbehaving in edit mode.\n- Fixed the Teleport Part CFrame.\n- Fixed attachments on physics parts not being server-sided.\n- Fixed physics blocks being moved by other players.\n- Fixed wiring getting jammed after placing a part.\n- Fixed true/false values getting stuck, particularly in the Configuration Part.\n- Fixed incorrect default values.\n- Fixed selecting and deselecting parts stacking multiple listeners.\n- Fixed the Configuration Part stacking multiple listeners.\n- Fixed timed parts stacking multiple listeners.\n- Fixed deleted logic continuing to run event loops.\n- Fixed the Delta Time Block never stopping after deletion.\n- Fixed the logic block system retaining deleted blocks in memory.\n- Fixed being unable to retrieve an NPC's position.\n- Fixed the LuaSV text box allowing code insertion.\n- Fixed NPCs stopping upon entering edit mode, regardless of ownership.\n- Fixed featured flags activating outside the plot."
   },
-
   {
     "date": "2026-12-27",
     "version": "v21296",
     "title": "Private Server Commands",
     "category": "Game",
-    "username": ["bluddsv"],
+    "username": [
+      "bluddsv"
+    ],
     "body": "**ADDITIONS**\n\n- Added private server commands exclusively for SV+ users, with a variety of commands to choose from. *(NOTE: Featured plot runs will not count while a command is active.)*\n  - Access the commands through Settings or by typing `/cmds` in chat.\n- Added Tetration logic block.\n- GUI elements created by logic can now detect clicking and dragging.\n- Added a votekick plugin for users without chat access.\n- Added Disable VIP Commands configuration.\n- Added Sinister Pumpkin mesh.\n- Added a way to push physics parts using the Blow Dryer.\n- Added SV+ information to the Daily Rewards screen.\n- Added Texture ID property to Bloxy Cola and Bloxiade.\n- Added Ragdoll on Death configuration.\n- Added Hide SV+ Tag setting.\n- Added Hide Colored Tags setting.\n- Added Entity.\n\n**CHANGES**\n\n- Increased the new slot price to 1,000 coins. SV+ users can purchase slots for 500 coins.\n- SV+ users now receive 1.2x more coins from Daily Rewards.\n- Moved Bloxiade to the meshes section.\n- Made ragdolling server-sided.\n- Re-enabled streaming after it caused crashes for some users.\n- Moved the Hide Tags setting to the Social category.\n- Removed the Instant Transition setting.\n- Shortened the votekick message.\n- Made event plot thumbnails slightly brighter.\n- Changed the minimum and maximum freecam speeds to match flying speeds.\n\n**FIXES**\n\n- Fixed Trowel bricks being able to go out of bounds.\n- Fixed player scale not appearing for other players.\n- Fixed Chat Part not activating when using a colored chat tag.\n- Fixed the emote wheel not closing after using a paired emote.\n- Fixed flying deactivating when going out of bounds."
   },
-
   {
     "date": "2026-12-29",
     "version": "v21321",
     "title": "Billboard GUI, Customizable Prompts & Team Part",
     "category": "Game",
-    "username": ["bluddsv"],
+    "username": [
+      "bluddsv"
+    ],
     "body": "**ADDITIONS**\n\n- Added the Billboard logic block (SV+ exclusive), an advanced editor for creating more polished GUIs.\n  - Supports up to 50 layers.\n  - Includes GUI instances such as gradients and strokes.\n  - Limited to 8 buttons per block.\n- Added Team Part, which assigns players to teams (up to 8 teams).\n  - Includes settings for team outlines, names, and tags.\n- Added highly customizable prompts.\n- Added 6 new gates: Seal, Snow Estate, Etag, Mouse, Puzzle, and DiamondGurt.\n- Added timer, timer DP, and click distance to button inputs.\n- Added custom names and icons for gears.\n- Added limited gear uses and team kill settings.\n- Added new Hyperlaser Gun settings: damage, reload time, laser speed, and range.\n- Added new Bomb settings: damage, fuse time, knockback, and cooldown.\n- Added new Superball settings: cooldown, speed, size, and color.\n- Added new Paintball Gun and Slingshot settings: cooldown and speed.\n- Added a speed multiplier setting to the Speed Coil.\n- Changed the Hyperlaser Gun so it only destroys players when the hit is lethal.\n- Added Hide Far Plots setting to hide distant builds and improve performance.\n- Added an SV Coins Displayer at the bottom-left of the screen, toggleable in Settings > Display.\n- Added physics interaction to Teleport Part.\n- Added NPC Path Action, allowing NPCs to walk through up to 8 parts, either looping or moving back and forth.\n- Added NPC body part size, material, and transparency settings.\n- Added avatar and mannequin customization for NPCs.\n- Added effects for NPCs.\n- Added NPC interactions with advanced parts, allowing them to press buttons, teleport, morph, and more.\n- Added per-plot gate skins, configurable through Edit Details.\n- Added seeds to the Random Block, allowing identical seeds to produce identical numbers, with a Reset Seed input.\n- Added Snap to Parts setting, making inserted parts snap to the edges and centers of other parts.\n- Added HSV Combiner and HSV Splitter logic blocks.\n- Added Cat logic block (SV+ exclusive).\n- Added Speed Sensor logic block, which outputs the player's horizontal and vertical speed.\n- Added Row Gate logic block.\n- Added Optimized Gates setting to hide extra gate details and improve performance.\n- Added Hide Gate Effects setting to hide particles, beams, trails, and other effects.\n- Added settings to reposition or disable notifications.\n- Added interactable NPCs throughout the map, featuring their own lore.\n- Added Kicker.\n\n**CHANGES**\n\n- NPCs now take the damage configured in gear settings.\n- Larger plots now load more smoothly with less lag.\n- Loading screen now displays how many builds remain to load.\n- Preset previews no longer load when joining.\n- Disabled streaming.\n- Made SV+ exclusive parts appear first in the Insert menu.\n- Changed the typewriter sound.\n- Replaced the SV+ chat tag with the Gem Stone tag.\n- Removed the enemy limit for admins (previously 50).\n- Removed Stalker.\n\n**FIXES**\n\n- Fixed gears with different names replacing one another.\n- Fixed configuration parts changing when edited without activation.\n- Fixed players falling into the void when joining.\n- Fixed cases where the game would never finish loading.\n- Fixed lobby conveyors not working after dying.\n- Fixed Move and Rotate not snapping to 0.001.\n- Fixed dying in the void while loading yielding scripts.\n- Fixed the camera interfering with the teleport camera.\n- Fixed the Bomb radius setting not working.\n- Fixed Bomb and Slingshot not working on other players' plots.\n- Fixed Slingshot lifetime only changing its visual effect.\n- Fixed water not following moving parts.\n- Fixed the color picker losing mouse control when dragging outside of it."
   },
-
   {
     "date": "2026-12-30",
     "version": "v21326",
     "title": "Mesh Update",
     "category": "Game",
-    "username": ["bluddsv", "impastta"],
+    "username": [
+      "bluddsv",
+      "impastta"
+    ],
     "body": "**MESH ADDITIONS**\n\n- Added 30 classic food meshes.\n- Added 10 tool meshes: Pizza, Ice Cream, Sandwich, Taco, Bomb, Skateboard, Gravity Coil, Speed Coil, Blow Dryer, and Trowel.\n- Added 6 Skeleton parts.\n- Added 5 Mr. Roboto parts.\n- Added Cloud, Goblet, Toxic Urchin, Gold Crown, Chainsaw, Mummy Hand, Domino Crown, Money Bag, Statue of Liberty Crown, Oozing Oscar, Cat Food, and Knife meshes.\n  - Domino Crown allows its dots and crown to be colored separately.\n\n**ADDITIONS**\n\n- Added 4 new gate skins: Illusion, Churro, Arcade, and Machine.\n- Added `{Player}`, `{DisplayPlayer}`, and `{PlayerId}` variables to all text elements.\n- Added 24 sword skins for the Sword mesh and gear, including Crescendo, Venomshank, Ice Dagger, and Knife.\n- Added text gradients and stroke gradients.\n- Added stroke thickness and gradient rotation settings for text.\n- Added NPC dialogue customization.\n  - Customize the dialogue box image, portrait, choice image, font, and dialogue sound.\n  - Adjust the dialogue box size and position.\n- Added Button Image property to prompts.\n- Added Float in Water property to physics parts.\n- Added Fire on Enter property to buttons.\n- Added continuous damage for lava.\n- Added Entities setting, disabled by default.\n\n**CHANGES**\n\n- Screens can now be transparent and support all text properties, using the same settings as Text Attachments.\n- Cats can now use Morph Parts.\n- Plots now load and unload more smoothly with less lag.\n- Moved the Shop menu.\n- Made plot border checks more precise for meshes.\n\n**FIXES**\n\n- Fixed prompt properties not saving.\n- Fixed lava, buttons, and other touch blocks not working when activated while a player is already inside them.\n- Fixed buttons firing when entering a plot.\n- Fixed respawning not working in Event Blocks.\n- Fixed mannequins and NPCs having bent necks when using the Cat morph."
   },
-
   {
     "date": "2026-12-31",
     "version": "v21333",
     "title": "Negate Update",
     "category": "Game",
-    "username": ["bluddsv"],
+    "username": [
+      "bluddsv"
+    ],
     "body": "## Additions\n- Added the **Negate** property, allowing parts to cut holes into other parts.\n- Added gradients to every text part.\n- Added a new **Gradient Editor** with up to 16 colors and rotation.\n- Added 2 new emotes:\n  - **Unstuck** (500)\n  - **Im Talking To You** (750)\n- Added custom team names to the Team part.\n- Added custom equip and attack sounds for gears.\n- Added new event types:\n  - Fly\n  - Holding Gear\n  - Using Gear\n- Added customization options to button timers, including font, position, size, rotation and transparency.\n- Added a mesh render distance setting.\n- Added a leaderboard to the lounge displaying likes, coins and playtime.\n- Added an option to hide button timers.\n\n## Changes\n- Trowel can now build on non-collidable parts.\n- Mannequins and NPCs can now have a different bundle for each body part.\n- Votekicking now requires SV+.\n- Button timers now stay on screen when using the camera button.\n- Improved logic performance significantly.\n- Developer messages now stay visible until they finish typing.\n- Changed the Illusion gate skin.\n- Removed the Knife and Chainsaw due to Roblox TOS.\n\n## Fixes\n- Fixed sky rotation resetting when changing the skybox.\n- Fixed neon gates glowing after leaving a plot.\n- Fixed long developer messages getting cut off.\n\n## Billboard Additions\n- Added **Text Box**.\n- Added **Canvas Group**.\n- Added UIGradient, UIShadow, UIPadding, UIScale, UIGridLayout and UIPageLayout.\n- Added a see-through-walls option.\n\n## Billboard Changes\n- Buttons can now flip pages.\n- Increased the button limit from 8 to 20.\n- Made the Billboard block wider to display all 20 outputs.\n\n## Billboard Fixes\n- Fixed the add menu and layers list not scrolling all the way.\n- Fixed text occasionally getting cut off."
   },
-
   {
     "date": "2027-01-01",
     "version": "v21338",
     "title": "Improvements & Fixes",
     "category": "Game",
-    "username": ["impastta"],
+    "username": [
+      "impastta"
+    ],
     "body": "## Additions\n- Added the **Small Knife** sword skin.\n- Added an **Unload Far Meshes** setting.\n- Added a **Far Mesh Distance** setting.\n- Added a **Break on Non-Collide** setting for the Paintball Gun.\n- Added a countdown for server restarts.\n- Added an **Only NPC ID** option to the Proximity Sensor, allowing it to follow a specific NPC.\n\n## New Gate Skin\n- Added **Deadplant**.\n\n## New Meshes\n- Added Seal.\n- Added **Blåhaj**, with customizable body and tummy colors.\n- Added Maxwell.\n\n## Improvements\n- The lobby leaderboard now scrolls and displays the top 50 players.\n- Saving and loading no longer freeze the game.\n- Far builds now load in smoothly.\n- Servers now use less memory.\n- Failed loads can now recover automatically.\n- Improved the Featured Obby anti-cheat system to be more forgiving.\n- Cats can no longer normal jump while Pounce is enabled. Tap to perform a small pounce or hold to charge it.\n- Gears, balls and lasers can no longer leave the plot.\n- The camera now stays still when posing NPCs on mobile.\n\n## Fixes\n- Fixed Featured runs not counting.\n- Fixed one broken block preventing an entire plot from loading.\n- Fixed pies, Cat Food, Mummy Hand and other meshes not being editable.\n- Fixed moving parts resetting after reloading.\n- Fixed being able to duplicate Spin parts.\n- Fixed constants and GUI images breaking after rejoining.\n- Fixed GUI image and GUI text clicks not working when Drag is enabled.\n- Fixed logic blocks producing errors when given incorrect inputs.\n- Fixed players getting pushed into the ground when changing size or teleporting.\n- Fixed size changes pulling players back when experiencing high ping.\n- Fixed random deaths when ragdolling.\n- Fixed text not appearing while typing in the Lua editor.\n- Fixed Billboard arrows and X-axis scrolling.\n- Fixed liked plots not loading.\n- Fixed lounge NPCs not talking.\n- Fixed the **Im Talking To You** emote freezing players.\n- Fixed UV Sphere 8x16 not being placeable."
+  },
+  {
+    "id": "1588633947045240885",
+    "date": "2027-01-01T19:04:08+00:00",
+    "category": "Server",
+    "username": [
+      "mrpotat055"
+    ],
+    "body": "/test/"
   }
 ]
