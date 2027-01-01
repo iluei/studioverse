@@ -127,7 +127,6 @@ function buildCard(entry) {
     return card;
 }
 
-// renderi shi (avici hell)
 
 function renderTitle() {
     const titleEl = document.getElementById('wiki-title-text');

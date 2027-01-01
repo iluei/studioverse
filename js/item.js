@@ -59,7 +59,6 @@ async function buildGallery(id) {
     return slides;
 }
 
-// ring around the rosies
 
 let gallerySlides = [];
 let galleryIndex = 0;
@@ -139,10 +138,7 @@ function getRequestedId() {
     return params.get('id');
 }
 
-// turns an arbitrary wikiinfo.json key into a section title:
-// splits camelCase, replaces hyphens/underscores with spaces, then the
-// item-section-label class uppercases it for display
-// genuinely unreadable without omments
+
 function formatSectionTitle(key) {
     return key
         .replace(/([a-z0-9])([A-Z])/g, '$1 $2')

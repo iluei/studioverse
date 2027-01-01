@@ -45,4 +45,7 @@ globalThis.MAIN_CATEGORIES = [
             others: 'Others'
         } 
     }
+
+    // TODO - characters subcat at misc
+    // TODO - editor subcategories
 ];

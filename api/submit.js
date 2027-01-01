@@ -15,6 +15,12 @@ export default async function handler(req, res) {
   if (!known || (subs.length ? !subs.includes(entry.category) : entry.category)) return fail(res, 400, 'Pick a category and subcategory from the list.');
   if (images.length > 4 || images.some(i => !/^UklGR[A-Za-z0-9+/=]{1,800000}$/.test(i.data))) return fail(res, 400, 'Images must be WebP, under 600 KB, max 4.');
 
+  if (!images.some(i => i.slot === 'thumbnail')) {
+    const thumb = await github('studioverse', `assets/thumbnail/${id}.webp`);
+    if (thumb.status === 404) return fail(res, 400, 'Add a thumbnail image before submitting');
+    if (!thumb.ok) return fail(res, 502, 'Could not check the thumbnail, try again');
+  }
+
   const [w, i] = await Promise.all(['wiki', 'wikiinfo'].map(f => github('studioverse', `data/${f}.json`)));
   if (!w.ok || !i.ok) return fail(res, 502, 'Could not read the live wiki.');
   const before = {

@@ -24,28 +24,9 @@
 
 
 
-    // le important
     const PANO_OFFSET_DEG = 80;  
     const PANO_Y = 100;        
     
-    
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
