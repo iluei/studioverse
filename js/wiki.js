@@ -99,8 +99,7 @@ function formatDate(value) {
     if (!value) return '—';
     const date = new Date(value);
     const day = date.toLocaleDateString('en-US', { month: '2-digit', day: '2-digit', year: 'numeric' });
-    const time = date.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
-    return `${day} -- ${time}`;
+    return day;
 }
 
 function isOutdated(value) {
@@ -306,7 +305,17 @@ function renderItems() {
         return;
     }
 
+    let group = '';
     entries.forEach((entry, i) => {
+        const first = (entry.name || '#').charAt(0).toUpperCase();
+        const letter = /[A-Z]/.test(first) ? first : '#';
+        if (letter !== group) {
+            group = letter;
+            const heading = document.createElement('h2');
+            heading.className = 'item-letter';
+            heading.textContent = letter;
+            grid.appendChild(heading);
+        }
         const card = getCard(entry);
         card.style.setProperty('--i', Math.min(i, 14));
         grid.appendChild(card);
