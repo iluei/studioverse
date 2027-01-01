@@ -448,6 +448,10 @@
 .item-card > .item-outdated {
     color: #ff5c5c;
     font-family: 'Press Start 2P', cursive;
+    font-size: clamp(0.5rem, 0.4rem + 0.25vw, 0.625rem);
+    line-height: 1.5;
+    margin-top: 4px;
+    overflow-wrap: break-word;
 }
 
 .item-card > .item-outdated:empty {
