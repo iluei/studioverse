@@ -447,6 +447,7 @@
 
 .item-card > .item-outdated {
     color: #ff5c5c;
+    font-family: 'Press Start 2P', cursive;
 }
 
 .item-card > .item-outdated:empty {
