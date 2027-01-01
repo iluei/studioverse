@@ -102,13 +102,6 @@ function formatDate(value) {
     return date.toLocaleString('en-US', { month: '2-digit', day: '2-digit', year: 'numeric', hour: 'numeric', minute: '2-digit' });
 }
 
-function isOutdated(value) {
-    if (!value) return false;
-    const limit = new Date(value);
-    limit.setMonth(limit.getMonth() + 1);
-    return Date.now() >= limit.getTime();
-}
-
 function buildCard(entry) {
     const card = document.createElement('a');
     card.className = 'item-card';
@@ -131,8 +124,6 @@ function buildCard(entry) {
             event.preventDefault();
             location.assign(`editor.html?id=${encodeURIComponent(entry.id)}`);
         });
-    } else {
-        cell('item-meta item-outdated', isOutdated(dates.updated) ? '! POTENTIALLY OUTDATED' : '');
     }
     const thumb = cell('item-thumb');
 
