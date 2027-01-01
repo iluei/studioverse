@@ -111,7 +111,7 @@ export default async function handler(req, res) {
           file: f.name, id: r.id, author: r.author, submitted: r.submitted, note: r.note,
           isNew: !r.before.info && !r.before.entry, entry: r.after.entry,
           description: String(r.after.info.description).slice(0, 200),
-          sections: Object.keys(r.after.info).filter(k => !['id', 'name', 'description'].includes(k)),
+          sections: Object.keys(r.after.info).filter(k => !['id', 'name', 'description', 'captions'].includes(k)),
           images: r.images.length
         };
       }));

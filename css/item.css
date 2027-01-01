@@ -528,3 +528,9 @@ a.item-crumb:hover {
         animation: none;
     }
 }
+.item-image-caption {
+    max-width: 520px;
+    margin-top: 8px;
+    font-size: 0.85rem;
+    opacity: 0.7;
+}

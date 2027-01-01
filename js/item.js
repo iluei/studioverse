@@ -18,10 +18,10 @@ const ASSETS_PATH = 'assets/thumbnail/';
 const GALLERY_PATH = 'assets/gallery/';
 
 const IMAGE_EXT = 'webp';
-const ASSET_VERSION = 3;
+const ASSET_VERSION = 4;
 const MAX_GALLERY_IMAGES = 30;
 
-const RESERVED_INFO_KEYS = ['id', 'name', 'description'];
+const RESERVED_INFO_KEYS = ['id', 'name', 'description', 'captions'];
 
 window.addEventListener('load', () => {
     setTimeout(() => {
@@ -202,7 +202,7 @@ function sectionBaseName(key) {
     return key.replace(/[-_ ]?\d+$/, '').trim().toLowerCase();
 }
 
-function buildInlineImage(id, n) {
+function buildInlineImage(id, n, caption) {
     const wrapper = document.createElement('section');
     wrapper.className = 'item-section item-inline-image-section';
 
@@ -214,6 +214,12 @@ function buildInlineImage(id, n) {
     img.src = `${GALLERY_PATH}${id}/${n}.${IMAGE_EXT}?v=${ASSET_VERSION}`;
 
     wrapper.appendChild(img);
+    if (caption) {
+        const text = document.createElement('p');
+        text.className = 'item-image-caption';
+        text.textContent = caption;
+        wrapper.appendChild(text);
+    }
     return wrapper;
 }
 
@@ -277,14 +283,14 @@ function renderInfoSections(info, id) {
             .forEach(key => {
                 if (isImageKey(key)) {
                     if (String(info[key]).startsWith('blob:')) {
-                        const added = buildInlineImage(id, 1);
+                        const added = buildInlineImage(id, 1, info.captions?.[key]);
                         added.querySelector('img').src = info[key];
                         container.appendChild(added);
                         return;
                     }
                     const n = parseInt(info[key], 10);
                     if (Number.isFinite(n) && n > 0) {
-                        container.appendChild(buildInlineImage(id, n));
+                        container.appendChild(buildInlineImage(id, n, info.captions?.[key]));
                     } else {
                         console.warn(`wikiinfo.json entry "${id}": "${key}" must be a gallery image number (1, 2, 3...).`);
                     }

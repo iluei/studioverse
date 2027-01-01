@@ -29,11 +29,11 @@ function checkFile(input) {
   const f = input.files[0];
   if (f && (f.type !== 'image/webp' || f.size > 600000)) {
     input.value = '';
-    alert('Images must be .webp and under 600 KB. You can convert them at https://towebp.io/');
+    toast('Images must be .webp and under 600 KB. You can convert them at https://towebp.io/');
   }
   return input.files[0];
 }
-const badName = n => !n || /^(id|name|description)$/i.test(n) || /^img|^code[-_ ]?\d*$|^\d+$/i.test(n);
+const badName = n => !n || /^(id|name|description|captions)$/i.test(n) || /^img|^code[-_ ]?\d*$|^\d+$/i.test(n);
 
 function preview() {
   const info = {};
@@ -43,6 +43,7 @@ function preview() {
     let key = s.type, c = 1;
     while (key in info || key === 'description') key = s.type + ++c;
     info[key] = value;
+    if (s.type === 'img' && s.caption?.trim()) (info.captions ||= {})[key] = s.caption.trim();
   }
   info.description = $('desc').value;
   const thumb = $('thumb').files[0];
@@ -62,8 +63,9 @@ function draw() {
     if (s.type !== 'img') field = el('textarea', { value: s.text, oninput: e => { s.text = e.target.value; preview(); } });
     else if (s.text) field = el('span', { textContent: `Existing gallery image ${s.text}` });
     else field = el('input', { type: 'file', accept: 'image/webp', onchange: e => { s.file = checkFile(e.target); s.url = s.file && URL.createObjectURL(s.file); preview(); } });
+    const caption = s.type === 'img' ? [el('input', { placeholder: 'Caption (optional)', maxLength: 200, value: s.caption || '', oninput: e => { s.caption = e.target.value; preview(); } })] : [];
     const label = { img: 'Image', code: 'Code' }[s.type] || s.type;
-    return el('div', { className: 'sec' }, el('b', {}, label), field, el('div', { className: 'row' },
+    return el('div', { className: 'sec' }, el('b', {}, label), field, ...caption, el('div', { className: 'row' },
       el('button', { textContent: '↑', onclick: move(-1) }),
       el('button', { textContent: '↓', onclick: move(1) }),
       el('button', { textContent: 'Remove', onclick: () => { sections.splice(i, 1); draw(); } })));
@@ -87,7 +89,7 @@ function load(id) {
   fillSubs(e.category);
   $('desc').value = base?.description || '';
   const seen = new Set();
-  sections = Object.entries(base || {}).filter(([k]) => !['id', 'name', 'description'].includes(k)).map(([k, v]) => {
+  sections = Object.entries(base || {}).filter(([k]) => !['id', 'name', 'description', 'captions'].includes(k)).map(([k, v]) => {
     let type = k;
     if (/^img/i.test(k)) type = 'img';
     else if (/^code[-_ ]?\d*$/i.test(k)) type = 'code';
@@ -96,13 +98,14 @@ function load(id) {
       if (seen.has(stem.toLowerCase()) || stem.toLowerCase() === 'description') type = stem;
       seen.add(stem.toLowerCase());
     }
-    return { type, text: Array.isArray(v) ? v.join('\n') : String(v) };
+    return { type, text: Array.isArray(v) ? v.join('\n') : String(v), caption: base.captions?.[k] || '' };
   });
   draw();
 }
 
 function toast(text) {
   const box = el('div', { className: 'toast', textContent: text, role: 'status' });
+  document.querySelector('.toast')?.remove();
   document.body.append(box);
   setTimeout(() => box.remove(), 6000);
 }
@@ -113,6 +116,7 @@ async function submit() {
   if (!name || !$('desc').value.trim() || !main || (!sub && main !== 'editor')) {
     return toast('Fill in the name, category, subcategory and description first.');
   }
+  if (!confirm('Submit this page for review?')) return;
   const id = $('page').value || name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const info = { id, name, description: $('desc').value.trim() }, images = [];
   $('submit').disabled = true;
@@ -123,6 +127,7 @@ async function submit() {
       let key = s.type, c = 1;
       while (key in info || key === 'description') key = s.type + ++c;
       info[key] = s.file ? `upload:${images.length}` : s.text;
+      if (s.type === 'img' && s.caption?.trim()) (info.captions ||= {})[key] = s.caption.trim();
       if (s.file) images.push({ slot: key, data: await readWebp(s.file) });
     }
     if ($('thumb').files[0]) images.push({ slot: 'thumbnail', data: await readWebp($('thumb').files[0]) });
@@ -132,7 +137,8 @@ async function submit() {
     const message = res.ok ? 'Your request has been submitted! It goes live after approval.' : out.error;
     say(message);
     toast(message);
-    if (!res.ok) $('submit').disabled = false;
+    if (res.ok) setTimeout(() => location.assign('wiki.html'), 2000);
+    else $('submit').disabled = false;
   } catch {
     say('Submitting failed. Your text is still here, so try again.');
     toast('Submitting failed. Try again.');
@@ -166,7 +172,7 @@ async function init() {
   const add = type => { sections.push({ type, text: '' }); draw(); };
   $('addText').onclick = () => {
     const name = $('title').value.trim();
-    if (badName(name)) return alert('Pick another section name. It can’t be empty, only numbers, “name”, “id”, “description”, “code” or start with “img”.');
+    if (badName(name)) return toast('Pick another section name. It can’t be empty, only numbers, “name”, “id”, “description”, “code” or start with “img”.');
     add(name);
     $('title').value = '';
   };
@@ -184,7 +190,7 @@ async function init() {
     const q = e.target.value.trim().toLowerCase();
     const hits = q ? wiki.filter(w => w.name.toLowerCase().includes(q)).slice(0, 8) : [];
     $('results').replaceChildren(...hits.map(w => el('button', { textContent: w.name, onclick: () => {
-      if (!focused?.isConnected) return alert('Click inside a text box first.');
+      if (!focused?.isConnected) return toast('Click inside a text box first.');
       focused.setRangeText(`(item.html?id=${w.id})[${w.name}]`, focused.selectionStart, focused.selectionEnd, 'end');
       focused.dispatchEvent(new Event('input'));
       focused.focus();

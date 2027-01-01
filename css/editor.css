@@ -40,4 +40,4 @@
 .ed a.ticket { display: grid; gap: 6px; flex-shrink: 0; padding: 14px; text-decoration: none; overflow-wrap: anywhere; color: var(--secondarytext); border: 2px solid var(--subtlebordercolor); background: var(--cardnpanels); }
 .ed a.ticket:hover { border-color: var(--bordercolor); }
 .ticket b { color: var(--primarytext); }
-.toast { position: fixed; right: 16px; bottom: 16px; z-index: 100; max-width: min(360px, calc(100% - 32px)); padding: 14px 16px; background: var(--primarytext); color: var(--bgmaincolor); box-shadow: 4px 4px 0 #000; }
+.toast { position: fixed; left: 16px; top: 16px; z-index: 100; max-width: min(360px, calc(100% - 32px)); padding: 14px 16px; background: var(--primarytext); color: var(--bgmaincolor); box-shadow: 4px 4px 0 #000; }
