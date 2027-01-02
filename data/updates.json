@@ -110,5 +110,16 @@
       "impastta"
     ],
     "body": "## Additions\n- Added the **Small Knife** sword skin.\n- Added an **Unload Far Meshes** setting.\n- Added a **Far Mesh Distance** setting.\n- Added a **Break on Non-Collide** setting for the Paintball Gun.\n- Added a countdown for server restarts.\n- Added an **Only NPC ID** option to the Proximity Sensor, allowing it to follow a specific NPC.\n\n## New Gate Skin\n- Added **Deadplant**.\n\n## New Meshes\n- Added Seal.\n- Added **Blåhaj**, with customizable body and tummy colors.\n- Added Maxwell.\n\n## Improvements\n- The lobby leaderboard now scrolls and displays the top 50 players.\n- Saving and loading no longer freeze the game.\n- Far builds now load in smoothly.\n- Servers now use less memory.\n- Failed loads can now recover automatically.\n- Improved the Featured Obby anti-cheat system to be more forgiving.\n- Cats can no longer normal jump while Pounce is enabled. Tap to perform a small pounce or hold to charge it.\n- Gears, balls and lasers can no longer leave the plot.\n- The camera now stays still when posing NPCs on mobile.\n\n## Fixes\n- Fixed Featured runs not counting.\n- Fixed one broken block preventing an entire plot from loading.\n- Fixed pies, Cat Food, Mummy Hand and other meshes not being editable.\n- Fixed moving parts resetting after reloading.\n- Fixed being able to duplicate Spin parts.\n- Fixed constants and GUI images breaking after rejoining.\n- Fixed GUI image and GUI text clicks not working when Drag is enabled.\n- Fixed logic blocks producing errors when given incorrect inputs.\n- Fixed players getting pushed into the ground when changing size or teleporting.\n- Fixed size changes pulling players back when experiencing high ping.\n- Fixed random deaths when ragdolling.\n- Fixed text not appearing while typing in the Lua editor.\n- Fixed Billboard arrows and X-axis scrolling.\n- Fixed liked plots not loading.\n- Fixed lounge NPCs not talking.\n- Fixed the **Im Talking To You** emote freezing players.\n- Fixed UV Sphere 8x16 not being placeable."
+  },
+  {
+    "id": "1588914287806517369",
+    "date": "2027-01-02T13:38:06+00:00",
+    "category": "Game",
+    "username": [
+      {
+        "discord": "femstal"
+      }
+    ],
+    "body": "v21346\nReleased 2 new gate skin\n\n- Dreamcore \n- Ocean\n-# unobtainable for now.."
   }
 ]
